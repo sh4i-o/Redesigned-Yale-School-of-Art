@@ -877,7 +877,7 @@ const SCHOOL_NEWS = [
         title: '"Devotional Alchemy" open at 63 Audubon through November 19',
         date: '2026-11-04',
         displayDate: 'Nov. 04, 2026',
-        image: '../assets/devo-alchemy.webp',
+        image: '../assets/devo-alchemy-1.webp',
         imageAlt: 'Devotional Alchemy gallery exhibition view',
         shortDescription: 'Featuring artists for whom creative practice is an act of devotion.',
         fullText: [

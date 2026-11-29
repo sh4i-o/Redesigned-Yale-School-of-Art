@@ -145,7 +145,6 @@ function initContactDirectorySearch() {
     searchInput.addEventListener('input', () => {
         const query = searchInput.value.trim().toLowerCase();
 
-        // Reset section filter pills to "All" while searching
         if (query) {
             filterBtns.forEach((btn) => {
                 const isAll = btn.dataset.utilityFilter === 'all';
@@ -293,10 +292,11 @@ function initSettingsPage() {
         accent: 'blue',
         announcements: true,
         events: false,
-        language: 'en'
+        language: 'en',
+        manualLanguage: false
     };
 
-    function loadPrefs() {
+    function loadSavedPrefs() {
         try {
             const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
             return { ...defaults, ...saved };
@@ -305,37 +305,15 @@ function initSettingsPage() {
         }
     }
 
-    function applyPrefs(prefs, message = '') {
-        const root = document.documentElement;
+    function setStatus(message, state = 'default') {
+        if (!statusText) return;
+        statusText.textContent = message;
+        statusText.classList.toggle('is-dirty', state === 'dirty');
+        statusText.classList.toggle('is-saved', state === 'saved');
+    }
 
-        // Font scale
-        if (prefs.fontScale === 'normal') {
-            delete root.dataset.fontScale;
-        } else {
-            root.dataset.fontScale = prefs.fontScale;
-        }
-
-        // Theme (Light / Dark)
-        if (prefs.theme === 'dark') {
-            root.dataset.theme = 'dark';
-        } else {
-            delete root.dataset.theme;
-        }
-
-        // Color Preference (Blue / Orange)
-        if (prefs.accent === 'orange') {
-            root.dataset.accent = 'orange';
-        } else {
-            delete root.dataset.accent;
-        }
-
-        // Accessibility switches
-        root.dataset.highContrast = String(Boolean(prefs.highContrast));
-        root.dataset.reduceMotion = String(Boolean(prefs.reduceMotion));
-        root.dataset.underlineLinks = String(Boolean(prefs.underlineLinks));
-        root.lang = prefs.language || 'en';
-
-        // Sync segmented buttons
+    // Updates only the form controls on settings.html without applying site-wide yet
+    function renderFormControls(prefs) {
         fontBtns.forEach((btn) => {
             const active = btn.dataset.settingFont === prefs.fontScale;
             btn.classList.toggle('active', active);
@@ -354,7 +332,6 @@ function initSettingsPage() {
             btn.setAttribute('aria-pressed', String(active));
         });
 
-        // Sync switches & ARIA states
         const switches = [
             [contrastToggle, prefs.highContrast],
             [motionToggle, prefs.reduceMotion],
@@ -371,84 +348,98 @@ function initSettingsPage() {
         if (languageSelect) {
             languageSelect.value = prefs.language || 'en';
         }
+    }
 
+    // Persists to localStorage and applies across the whole website
+    function commitAndApplyPrefs(prefs, message) {
         try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
         } catch (_) {
             // Ignore storage errors
         }
 
+        renderFormControls(prefs);
+
         if (typeof window.syncYaleSoAPreferences === 'function') {
             window.syncYaleSoAPreferences();
         }
 
-        if (statusText && message) {
-            statusText.textContent = message;
-        }
+        setStatus(message, 'saved');
     }
 
-    let currentPrefs = loadPrefs();
-    applyPrefs(currentPrefs);
+    function markDirty() {
+        renderFormControls(draftPrefs);
+        setStatus('You have unsaved changes. Click "Save Changes" to apply them across the site.', 'dirty');
+    }
+
+    let savedPrefs = loadSavedPrefs();
+    let draftPrefs = { ...savedPrefs };
+
+    renderFormControls(draftPrefs);
+    setStatus('Adjust your preferences above, then click "Save Changes" to apply them across all pages.', 'default');
 
     fontBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            currentPrefs.fontScale = btn.dataset.settingFont || 'normal';
-            applyPrefs(currentPrefs, 'Text size updated across all pages.');
+            draftPrefs.fontScale = btn.dataset.settingFont || 'normal';
+            markDirty();
         });
     });
 
     themeBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            currentPrefs.theme = btn.dataset.settingTheme || 'light';
-            applyPrefs(currentPrefs, `Switched to ${currentPrefs.theme === 'dark' ? 'Dark' : 'Light'} theme.`);
+            draftPrefs.theme = btn.dataset.settingTheme || 'light';
+            markDirty();
         });
     });
 
     accentBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-            currentPrefs.accent = btn.dataset.settingAccent || 'blue';
-            applyPrefs(currentPrefs, `Accent color set to ${currentPrefs.accent === 'orange' ? 'Orange' : 'Blue'}.`);
+            draftPrefs.accent = btn.dataset.settingAccent || 'blue';
+            markDirty();
         });
     });
 
     contrastToggle?.addEventListener('change', () => {
-        currentPrefs.highContrast = contrastToggle.checked;
-        applyPrefs(currentPrefs, `High contrast ${contrastToggle.checked ? 'enabled' : 'disabled'}.`);
+        draftPrefs.highContrast = contrastToggle.checked;
+        markDirty();
     });
 
     motionToggle?.addEventListener('change', () => {
-        currentPrefs.reduceMotion = motionToggle.checked;
-        applyPrefs(currentPrefs, `Reduced motion ${motionToggle.checked ? 'enabled' : 'disabled'}.`);
+        draftPrefs.reduceMotion = motionToggle.checked;
+        markDirty();
     });
 
     underlineToggle?.addEventListener('change', () => {
-        currentPrefs.underlineLinks = underlineToggle.checked;
-        applyPrefs(currentPrefs, `Link underlines ${underlineToggle.checked ? 'enabled' : 'disabled'}.`);
+        draftPrefs.underlineLinks = underlineToggle.checked;
+        markDirty();
     });
 
     announcementsToggle?.addEventListener('change', () => {
-        currentPrefs.announcements = announcementsToggle.checked;
-        applyPrefs(currentPrefs, 'Announcement preferences updated.');
+        draftPrefs.announcements = announcementsToggle.checked;
+        markDirty();
     });
 
     eventsToggle?.addEventListener('change', () => {
-        currentPrefs.events = eventsToggle.checked;
-        applyPrefs(currentPrefs, 'Event notification preferences updated.');
+        draftPrefs.events = eventsToggle.checked;
+        markDirty();
     });
 
     languageSelect?.addEventListener('change', () => {
-        currentPrefs.language = languageSelect.value;
-        const label = languageSelect.options[languageSelect.selectedIndex]?.text || 'English';
-        applyPrefs(currentPrefs, `Display language set to ${label}.`);
+        draftPrefs.language = languageSelect.value;
+        draftPrefs.manualLanguage = true;
+        markDirty();
     });
 
     saveBtn?.addEventListener('click', () => {
-        applyPrefs(currentPrefs, 'All settings saved and applied across the Yale School of Art website.');
+        savedPrefs = { ...draftPrefs };
+        commitAndApplyPrefs(savedPrefs, 'Changes saved and applied across the Yale School of Art website.');
     });
 
     resetBtn?.addEventListener('click', () => {
-        currentPrefs = { ...defaults };
-        applyPrefs(currentPrefs, 'All settings reset to defaults.');
+        sessionStorage.removeItem('yale_soa_vpn_country');
+        savedPrefs = { ...defaults };
+        draftPrefs = { ...defaults };
+        commitAndApplyPrefs(savedPrefs, 'All settings reset to defaults and applied across the website.');
     });
 }
 

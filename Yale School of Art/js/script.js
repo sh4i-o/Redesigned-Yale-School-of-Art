@@ -1,32 +1,21 @@
 // ==========================================================================
-// 0. Global Site Preferences Loader & Real-Time Notice Bars (Synced with settings.html & calendar-news.js)
+// Global Site Preferences, Whole-Site Translation & Real-Time Notice Bars
 // ==========================================================================
-const yaleSoATranslations = {
-    en: {
-        about: 'About', apply: 'Apply', calendar: 'Calendar', programs: 'Programs',
-        news: 'News', resources: 'Resources', facilities: 'Facilities', faculty: 'Faculty',
-        support: 'Support', visit: 'Visit', contact: 'Contact', newsletter: 'Newsletter',
-        settings: 'Settings', search: 'Search'
-    },
-    es: {
-        about: 'Acerca de', apply: 'Solicitar', calendar: 'Calendario', programs: 'Programas',
-        news: 'Noticias', resources: 'Recursos', facilities: 'Instalaciones', faculty: 'Profesorado',
-        support: 'Apoyar', visit: 'Visitar', contact: 'Contacto', newsletter: 'Boletín',
-        settings: 'Configuración', search: 'Buscar'
-    },
-    fr: {
-        about: 'À propos', apply: 'Postuler', calendar: 'Calendrier', programs: 'Programmes',
-        news: 'Actualités', resources: 'Ressources', facilities: 'Installations', faculty: 'Corps professoral',
-        support: 'Soutenir', visit: 'Visiter', contact: 'Contact', newsletter: 'Infolettre',
-        settings: 'Paramètres', search: 'Rechercher'
-    },
-    zh: {
-        about: '关于学院', apply: '申请入学', calendar: '日程表', programs: '专业项目',
-        news: '新闻动态', resources: '学院资源', facilities: '教学设施', faculty: '师资团队',
-        support: '支持学院', visit: '参观访问', contact: '联系我们', newsletter: '电子简报',
-        settings: '页面设置', search: '搜索'
-    }
+
+const COUNTRY_TO_LANG = {
+    // Spanish-speaking regions
+    ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es',
+    EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es',
+    SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es',
+    // French-speaking regions
+    FR: 'fr', BE: 'fr', CH: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr',
+    CM: 'fr', MG: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', HT: 'fr',
+    // Chinese-speaking regions
+    CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh'
 };
+
+const SUPPORTED_LANGS = new Set(['en', 'es', 'fr', 'zh']);
+const GOOGLE_LANG_MAP = { en: 'en', es: 'es', fr: 'fr', zh: 'zh-CN' };
 
 // Default Snapshot of School Events & News (Automatically refreshed when calendar.html / news.html loads)
 const DEFAULT_SOA_EVENTS = [
@@ -55,19 +44,19 @@ const DEFAULT_SOA_NEWS = [
     {
         id: 'news-sculpture-adjunct-job',
         date: '2026-11-11',
-        displayDate: 'Nov 11, 2026',
+        displayDate: 'Nov. 11, 2026',
         title: 'Yale School of Art Seeks Associate Adjunct Professor in Sculpture'
     },
     {
         id: 'news-devotional-alchemy',
         date: '2026-11-04',
-        displayDate: 'Nov 04, 2026',
+        displayDate: 'Nov. 04, 2026',
         title: '"Devotional Alchemy" open at 63 Audubon through November 19'
     },
     {
         id: 'news-alumni-tours-oct-2026',
         date: '2026-10-31',
-        displayDate: 'Oct 31, 2026',
+        displayDate: 'Oct. 31, 2026',
         title: 'Alums gather in New York and Philadelphia for exhibition tours'
     }
 ];
@@ -175,41 +164,170 @@ function applyGlobalNotificationBars(prefs) {
     }
 }
 
-function applyGlobalLanguage(lang) {
-    const dict = yaleSoATranslations[lang] || yaleSoATranslations.en;
-    document.documentElement.lang = lang || 'en';
+// ==========================================================================
+// Whole-Site Automatic Translation Engine (Google Translate + VPN Geolocation)
+// ==========================================================================
 
-    const routeMap = {
-        'index.html': dict.about,
-        'apply.html': dict.apply,
-        'calendar.html': dict.calendar,
-        'programs.html': dict.programs,
-        'news.html': dict.news,
-        'resources.html': dict.resources,
-        'facilities.html': dict.facilities,
-        'faculty.html': dict.faculty,
-        'support.html': dict.support,
-        'visit.html': dict.visit,
-        'contact.html': dict.contact,
-        'newsletter.html': dict.newsletter,
-        'settings.html': dict.settings
+let targetSiteLang = 'en';
+let translateScriptRequested = false;
+
+function setGoogTransCookie(googleCode) {
+    const val = googleCode === 'en' ? '' : `/en/${googleCode}`;
+    const host = window.location.hostname;
+
+    if (!val) {
+        document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+        if (host) {
+            document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+            document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=.${host};`;
+        }
+    } else {
+        document.cookie = `googtrans=${val}; path=/;`;
+        if (host) {
+            document.cookie = `googtrans=${val}; path=/; domain=${host};`;
+        }
+    }
+}
+
+function triggerGoogleTranslateCombo(googleCode, attempts = 0) {
+    const combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+        if (combo.value !== googleCode) {
+            combo.value = googleCode;
+            combo.dispatchEvent(new Event('change'));
+        }
+        return;
+    }
+    if (attempts < 25) {
+        setTimeout(() => triggerGoogleTranslateCombo(googleCode, attempts + 1), 200);
+    }
+}
+
+window.googleTranslateElementInit = function googleTranslateElementInit() {
+    if (!window.google || !window.google.translate) return;
+    new window.google.translate.TranslateElement(
+        {
+            pageLanguage: 'en',
+            includedLanguages: 'en,es,fr,zh-CN',
+            autoDisplay: false
+        },
+        'google_translate_element'
+    );
+    const googleCode = GOOGLE_LANG_MAP[targetSiteLang] || 'en';
+    triggerGoogleTranslateCombo(googleCode);
+};
+
+function ensureGoogleTranslateLoaded() {
+    if (translateScriptRequested) return;
+    translateScriptRequested = true;
+
+    const mount = () => {
+        if (!document.body) return;
+        if (!document.getElementById('google_translate_element')) {
+            const container = document.createElement('div');
+            container.id = 'google_translate_element';
+            container.style.display = 'none';
+            container.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(container);
+        }
+        const script = document.createElement('script');
+        script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        script.async = true;
+        document.head.appendChild(script);
     };
 
-    document.querySelectorAll('.primary-nav .primary-link, .utility-nav a.utility-link').forEach((link) => {
-        const href = link.getAttribute('href') || '';
-        const file = href.split('/').pop();
-        if (file && routeMap[file]) {
-            const labelSpan = link.querySelector('span');
-            if (labelSpan) {
-                labelSpan.textContent = routeMap[file];
-            } else {
-                link.textContent = routeMap[file];
+    if (document.body) {
+        mount();
+    } else {
+        document.addEventListener('DOMContentLoaded', mount, { once: true });
+    }
+}
+
+function applyWholeSiteLanguage(lang) {
+    const normalized = SUPPORTED_LANGS.has(lang) ? lang : 'en';
+    const googleCode = GOOGLE_LANG_MAP[normalized] || 'en';
+    const previousLang = targetSiteLang;
+    targetSiteLang = normalized;
+
+    document.documentElement.lang = normalized;
+    setGoogTransCookie(googleCode);
+
+    if (normalized === 'en') {
+        // Restore original English cleanly if user switched back from another language
+        if (previousLang !== 'en' || document.documentElement.classList.contains('translated-ltr')) {
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = 'en';
+                combo.dispatchEvent(new Event('change'));
+            }
+            setTimeout(() => {
+                if (document.documentElement.classList.contains('translated-ltr')) {
+                    window.location.reload();
+                }
+            }, 250);
+        }
+        return;
+    }
+
+    ensureGoogleTranslateLoaded();
+    triggerGoogleTranslateCombo(googleCode);
+}
+
+async function detectLocationLanguageForVPN() {
+    try {
+        const raw = localStorage.getItem('yale_soa_preferences');
+        const saved = raw ? JSON.parse(raw) : {};
+        // Respect explicit manual language selection if already saved
+        if (saved.manualLanguage) return;
+
+        let countryCode = '';
+        try {
+            const res = await fetch('https://ipapi.co/json/', { cache: 'no-store' });
+            if (res.ok) {
+                const data = await res.json();
+                countryCode = (data.country_code || '').toUpperCase();
+            }
+        } catch (_) {
+            // Fallback geolocation endpoint
+        }
+
+        if (!countryCode) {
+            const res2 = await fetch('https://ipwho.is/', { cache: 'no-store' });
+            if (res2.ok) {
+                const data2 = await res2.json();
+                countryCode = (data2.country_code || '').toUpperCase();
             }
         }
-    });
 
-    const searchLabel = document.querySelector('#search-toggle span');
-    if (searchLabel) searchLabel.textContent = dict.search;
+        const detectedLang = COUNTRY_TO_LANG[countryCode] || 'en';
+        const lastDetectedCountry = sessionStorage.getItem('yale_soa_vpn_country');
+
+        // Apply automatically when visiting or when switching VPN country
+        if (countryCode && countryCode !== lastDetectedCountry) {
+            sessionStorage.setItem('yale_soa_vpn_country', countryCode);
+            const updatedPrefs = {
+                fontScale: 'normal',
+                highContrast: false,
+                reduceMotion: false,
+                underlineLinks: false,
+                theme: 'light',
+                accent: 'blue',
+                announcements: true,
+                events: false,
+                ...saved,
+                language: detectedLang
+            };
+            localStorage.setItem('yale_soa_preferences', JSON.stringify(updatedPrefs));
+            window.syncYaleSoAPreferences();
+
+            const langSelect = document.getElementById('setting-language');
+            if (langSelect) {
+                langSelect.value = detectedLang;
+            }
+        }
+    } catch (_) {
+        // Offline or blocked geolocation: keep current language
+    }
 }
 
 window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
@@ -243,8 +361,8 @@ window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
         root.dataset.underlineLinks = String(Boolean(prefs.underlineLinks));
         root.dataset.reduceMotion = String(Boolean(prefs.reduceMotion));
 
-        // Language & Real-Time Notification Bars
-        applyGlobalLanguage(prefs.language || 'en');
+        // Whole-Site Language & Real-Time Notification Bars
+        applyWholeSiteLanguage(prefs.language || 'en');
         applyGlobalNotificationBars(prefs);
     } catch (_) {
         // Ignore storage restrictions
@@ -258,6 +376,7 @@ function escapeHtml(str) {
 }
 
 window.syncYaleSoAPreferences();
+detectLocationLanguageForVPN();
 
 // ==========================================================================
 // 1. DOM References & Site Index
