@@ -204,6 +204,47 @@ button.utility-link {
     filter: brightness(0) invert(1);
 }
 
+/* Exact CSS-Masked Search Icon so it ALWAYS matches var(--blue) across every theme */
+#search-toggle .icon,
+#mobile-search-toggle .icon {
+    opacity: 0;
+}
+
+#search-toggle,
+#mobile-search-toggle {
+    position: relative;
+}
+
+#search-toggle::before,
+#mobile-search-toggle::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+    -webkit-mask-image: url('../assets/search.svg');
+    mask-image: url('../assets/search.svg');
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    pointer-events: none;
+}
+
+#search-toggle::before {
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+#mobile-search-toggle::before {
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
 /* Desktop Primary Navigation & Dropdowns */
 .primary-nav-separator {
     height: 1px;
@@ -699,6 +740,14 @@ blockquote {
     flex-direction: column;
     align-items: center;
     gap: 4px;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.degree:hover,
+.degree:focus-visible {
+    transform: translateY(-2px);
+    text-decoration: none;
 }
 
 .degree .name {
@@ -706,11 +755,14 @@ blockquote {
     font-size: 22px;
     line-height: 1.2;
     white-space: nowrap;
+    text-decoration: none;
+    transition: color 0.2s ease;
 }
 
 .degree:hover .name,
 .degree:focus-visible .name {
     color: var(--hover);
+    text-decoration: none;
 }
 
 .degree .label {
@@ -971,12 +1023,6 @@ html[data-accent="orange"] {
     --blue-overlay: rgba(74, 44, 26, 0.78);
 }
 
-/* Light Mode + Orange: Recolor blue Search SVG icon to Espresso Brown (#4a2c1a) */
-html[data-accent="orange"]:not([data-theme="dark"]) #search-toggle:not(.active) .icon,
-html[data-accent="orange"]:not([data-theme="dark"]) #mobile-search-toggle:not(.active) .icon {
-    filter: brightness(0) saturate(100%) invert(18%) sepia(24%) saturate(1345%) hue-rotate(343deg) brightness(93%) contrast(91%);
-}
-
 /* Pastel Orange Quote Band on Light Theme (Pastel Apricot Surface + Espresso Ink) */
 html[data-accent="orange"]:not([data-theme="dark"]) .quote-band {
     background: #f7c588;
@@ -1004,6 +1050,8 @@ html[data-theme="dark"] {
     --muted: #b8c2cf;
     --blue: #7cb8ff;
     --navy: #0a192f;
+    --red: #f2a394;
+    --hover: #b8dcff;
     --blue-tint-06: rgba(124, 184, 255, 0.10);
     --blue-tint-08: rgba(124, 184, 255, 0.14);
     --blue-tint-10: rgba(124, 184, 255, 0.18);
@@ -1025,7 +1073,8 @@ html[data-theme="dark"][data-accent="orange"] {
     --muted: #cfc4b8;
     --blue: #f7c588;
     --navy: #261911;
-    --hover: #b794f4;
+    --red: #f7b279;
+    --hover: #e9d5ff;
     --blue-tint-06: rgba(247, 197, 136, 0.10);
     --blue-tint-08: rgba(247, 197, 136, 0.14);
     --blue-tint-10: rgba(247, 197, 136, 0.18);
@@ -1039,18 +1088,7 @@ html[data-theme="dark"][data-accent="orange"] {
     --blue-overlay: rgba(38, 25, 17, 0.84);
 }
 
-/* Dark Mode: Make Search SVG Icon Bright & Crisp on Dark Header */
-html[data-theme="dark"] #search-toggle:not(.active) .icon,
-html[data-theme="dark"] #mobile-search-toggle:not(.active) .icon {
-    filter: brightness(0) invert(80%) sepia(25%) saturate(600%) hue-rotate(185deg) brightness(102%);
-}
-
-html[data-theme="dark"][data-accent="orange"] #search-toggle:not(.active) .icon,
-html[data-theme="dark"][data-accent="orange"] #mobile-search-toggle:not(.active) .icon {
-    filter: brightness(0) invert(86%) sepia(24%) saturate(580%) hue-rotate(340deg) brightness(102%);
-}
-
-/* Dark Mode Footer Brand Title & Text (Fixes black "Yale School of Art" in footer) */
+/* Dark Mode Footer Brand Title (Fixes black "Yale School of Art" in footer) */
 html[data-theme="dark"] .footer-brand-name {
     color: #f3f5f8;
 }
@@ -1059,60 +1097,101 @@ html[data-theme="dark"][data-accent="orange"] .footer-brand-name {
     color: #f7f3ee;
 }
 
-/* Solid Opaque Dark Mode Navigation, Sticky Filter Bars, Gallery Controls & Arrows */
-html[data-theme="dark"] .topbar,
-html[data-theme="dark"] .topbar-inner,
-html[data-theme="dark"] .utility-row,
-html[data-theme="dark"] .primary-nav,
+/* Dark Mode Glow ONLY on Main Top Navigation Bar (.topbar) */
+html[data-theme="dark"] .topbar {
+    box-shadow: 0 0 28px var(--blue-tint-16), 0 1px 0 var(--blue-tint-22) !important;
+}
+
+/* Clean Grounded Dark Surfaces on All Page Sticky Filter Bars (No competing glow) */
 html[data-theme="dark"] .utility-nav-bar,
 html[data-theme="dark"] .about-nav-bar,
 html[data-theme="dark"] .history-nav-bar,
 html[data-theme="dark"] .programs-nav-bar,
+html[data-theme="dark"] .calendar-nav-bar,
 html[data-theme="dark"] .news-nav-bar,
 html[data-theme="dark"] .faculty-filter-bar,
-html[data-theme="dark"] .programs-filter-bar,
-html[data-theme="dark"] .gallery-tabs,
+html[data-theme="dark"] .resources-nav-bar,
+html[data-theme="dark"] .facilities-nav-bar,
 html[data-theme="dark"] .gallery-filters,
 html[data-theme="dark"] .gallery-filter-bar,
-html[data-theme="dark"] .gallery-controls-bar,
-html[data-theme="dark"] .era-tabs,
-html[data-theme="dark"] .era-filter-group,
 html[data-theme="dark"] [class*="-nav-bar"],
 html[data-theme="dark"] [class*="-filter-bar"] {
     background: var(--white) !important;
     border-color: var(--blue-tint-22) !important;
+    box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
 
-/* Dark Mode Gallery Prev/Next Arrow Buttons (Fixes washed-out pastel arrows on white squares) */
+/* Dark Mode Gallery, History & Page Filter Pills + Arrow Buttons (Kills white squares) */
+html[data-theme="dark"] .gallery-filter-btn,
+html[data-theme="dark"] .gallery-tab,
+html[data-theme="dark"] .era-filter-btn,
+html[data-theme="dark"] .history-filter-btn,
+html[data-theme="dark"] .about-filter-btn,
+html[data-theme="dark"] .calendar-filter-btn,
+html[data-theme="dark"] .news-filter-btn,
+html[data-theme="dark"] .resource-filter-btn {
+    color: var(--blue) !important;
+    background: transparent !important;
+    border-color: var(--blue-tint-22) !important;
+}
+
+html[data-theme="dark"] .gallery-filter-btn:hover,
+html[data-theme="dark"] .gallery-tab:hover,
+html[data-theme="dark"] .era-filter-btn:hover,
+html[data-theme="dark"] .history-filter-btn:hover,
+html[data-theme="dark"] .about-filter-btn:hover,
+html[data-theme="dark"] .calendar-filter-btn:hover,
+html[data-theme="dark"] .news-filter-btn:hover,
+html[data-theme="dark"] .resource-filter-btn:hover {
+    background: var(--blue-tint-10) !important;
+}
+
+html[data-theme="dark"] .gallery-filter-btn .count,
+html[data-theme="dark"] .gallery-filter-btn .filter-count,
+html[data-theme="dark"] .gallery-tab .count {
+    background: var(--blue-tint-14) !important;
+    color: var(--blue) !important;
+}
+
+html[data-theme="dark"] .gallery-filter-btn.active .count,
+html[data-theme="dark"] .gallery-filter-btn.active .filter-count,
+html[data-theme="dark"] .gallery-tab.active .count {
+    background: rgba(22, 19, 17, 0.18) !important;
+    color: #161311 !important;
+}
+
+html[data-theme="dark"] .gallery-stage button:not(.gallery-inspect):not(.inspect-badge),
+html[data-theme="dark"] .gallery-frame button:not(.gallery-inspect):not(.inspect-badge),
 html[data-theme="dark"] .gallery-arrow,
+html[data-theme="dark"] .gallery-nav,
 html[data-theme="dark"] .gallery-btn,
 html[data-theme="dark"] .gallery-prev,
 html[data-theme="dark"] .gallery-next,
 html[data-theme="dark"] .carousel-arrow,
 html[data-theme="dark"] .carousel-btn,
 html[data-theme="dark"] [class*="gallery-arrow"],
-html[data-theme="dark"] [class*="gallery-nav-btn"] {
+html[data-theme="dark"] [class*="gallery-nav"] {
     background: var(--white) !important;
     color: var(--blue) !important;
     border: 1px solid var(--blue) !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
 }
 
+html[data-theme="dark"] .gallery-stage button:not(.gallery-inspect):not(.inspect-badge):hover,
 html[data-theme="dark"] .gallery-arrow:hover,
+html[data-theme="dark"] .gallery-nav:hover,
 html[data-theme="dark"] .gallery-btn:hover,
 html[data-theme="dark"] .gallery-prev:hover,
 html[data-theme="dark"] .gallery-next:hover,
 html[data-theme="dark"] .carousel-arrow:hover,
-html[data-theme="dark"] .carousel-btn:hover,
-html[data-theme="dark"] [class*="gallery-arrow"]:hover,
-html[data-theme="dark"] [class*="gallery-nav-btn"]:hover {
+html[data-theme="dark"] .carousel-btn:hover {
     background: var(--blue) !important;
     color: #161311 !important;
 }
 
-/* Gallery Bottom-Middle Counter Pill (.gallery-meta) & Photo "Inspect" Badge Across All Themes */
+/* Gallery Bottom-Middle Counter Pill (.gallery-meta) & Photo "Inspect" Badge */
 .gallery-meta {
     background: var(--blue) !important;
     color: var(--white) !important;
@@ -1129,26 +1208,117 @@ html[data-theme="dark"] .gallery-meta,
 html[data-theme="dark"] .inspect-badge,
 html[data-theme="dark"] .photo-inspect,
 html[data-theme="dark"] .gallery-inspect,
+html[data-theme="dark"] .history-inspect-btn,
 html[data-theme="dark"] .lightbox-trigger,
-html[data-theme="dark"] [class*="inspect-badge"],
-html[data-theme="dark"] [class*="photo-inspect"] {
+html[data-theme="dark"] [class*="inspect"] {
     background: var(--blue) !important;
     color: #161311 !important;
     border-color: var(--blue) !important;
     font-weight: 600 !important;
 }
 
-html[data-theme="dark"] .gallery-meta .meta-label,
-html[data-theme="dark"] .gallery-meta .meta-counter,
-html[data-theme="dark"] .gallery-meta span,
+html[data-theme="dark"] .gallery-meta *,
 html[data-theme="dark"] .inspect-badge *,
 html[data-theme="dark"] .photo-inspect *,
-html[data-theme="dark"] [class*="inspect-badge"] *,
-html[data-theme="dark"] [class*="photo-inspect"] * {
+html[data-theme="dark"] .gallery-inspect *,
+html[data-theme="dark"] .history-inspect-btn *,
+html[data-theme="dark"] [class*="inspect"] * {
     color: #161311 !important;
 }
 
-/* Dark Mode Hero & Editorial Quote Band Readability (Fixes invisible text in Dark + Orange) */
+/* Dark Mode Apply Page: Note Containers & Accordion Dropdown Titles (Fixes dark text & rectangles) */
+html[data-theme="dark"] .apply-note,
+html[data-theme="dark"] .apply-callout,
+html[data-theme="dark"] .apply-notice,
+html[data-theme="dark"] .apply-card,
+html[data-theme="dark"] .apply-step-card,
+html[data-theme="dark"] .apply-accordion,
+html[data-theme="dark"] .apply-accordion-item,
+html[data-theme="dark"] [class*="apply-note"],
+html[data-theme="dark"] [class*="apply-callout"] {
+    background: var(--white) !important;
+    color: var(--text) !important;
+    border-color: var(--blue-tint-22) !important;
+}
+
+html[data-theme="dark"] .apply-accordion-header,
+html[data-theme="dark"] .apply-accordion-trigger,
+html[data-theme="dark"] .apply-accordion-btn,
+html[data-theme="dark"] .accordion-header,
+html[data-theme="dark"] .accordion-trigger,
+html[data-theme="dark"] .apply-item-header,
+html[data-theme="dark"] summary {
+    background: var(--white) !important;
+    color: var(--blue) !important;
+}
+
+html[data-theme="dark"] .apply-accordion.open .apply-accordion-header,
+html[data-theme="dark"] .apply-accordion-item.open .apply-accordion-trigger,
+html[data-theme="dark"] .apply-accordion-item.open .apply-accordion-header,
+html[data-theme="dark"] .apply-accordion-trigger[aria-expanded="true"],
+html[data-theme="dark"] .accordion-trigger[aria-expanded="true"],
+html[data-theme="dark"] .apply-item.open .apply-item-header,
+html[data-theme="dark"] details[open] > summary {
+    background: var(--blue-tint-10) !important;
+    color: var(--blue) !important;
+}
+
+html[data-theme="dark"] .apply-accordion-header *,
+html[data-theme="dark"] .apply-accordion-trigger *,
+html[data-theme="dark"] .accordion-header *,
+html[data-theme="dark"] .accordion-trigger *,
+html[data-theme="dark"] .apply-item-header *,
+html[data-theme="dark"] summary * {
+    background: transparent !important;
+    color: var(--blue) !important;
+}
+
+/* Dark Mode Calendar, News, Resources & Facilities Cards */
+html[data-theme="dark"] .event-card,
+html[data-theme="dark"] .calendar-card,
+html[data-theme="dark"] .calendar-event,
+html[data-theme="dark"] .calendar-item,
+html[data-theme="dark"] .calendar-panel,
+html[data-theme="dark"] .news-card,
+html[data-theme="dark"] .news-item,
+html[data-theme="dark"] .news-featured,
+html[data-theme="dark"] .announcement-card,
+html[data-theme="dark"] .resource-card,
+html[data-theme="dark"] .facility-card {
+    background: var(--white) !important;
+    color: var(--text) !important;
+    border-color: var(--blue-tint-22) !important;
+}
+
+html[data-theme="dark"] .event-card h3,
+html[data-theme="dark"] .calendar-card h3,
+html[data-theme="dark"] .calendar-event h3,
+html[data-theme="dark"] .news-card h3,
+html[data-theme="dark"] .news-featured h2,
+html[data-theme="dark"] .resource-card h3,
+html[data-theme="dark"] .facility-card h3 {
+    color: var(--blue) !important;
+}
+
+/* Faculty Directory Search: Remove search icon AND close the left padding gap */
+.faculty-search-icon,
+.faculty-search-wrap img,
+.faculty-search-wrap svg,
+.directory-search-icon {
+    display: none !important;
+}
+
+.faculty-filter-bar input[type="search"],
+.faculty-filter-bar input[type="text"],
+.faculty-search-wrap input,
+#faculty-search,
+#faculty-directory-search,
+.faculty-search-input {
+    padding-left: 16px !important;
+    background-image: none !important;
+}
+
+/* Dark Mode Hero & Editorial Quote Band Readability (No underlines on hover) */
 html[data-theme="dark"] .hero h1 {
     color: #f3f5f8;
 }
@@ -1176,6 +1346,12 @@ html[data-theme="dark"] .quote-band .degree .label {
     opacity: 1;
 }
 
+html[data-theme="dark"] .quote-band .degree:hover .name,
+html[data-theme="dark"] .quote-band .degree:focus-visible .name {
+    color: #b8dcff !important;
+    text-decoration: none !important;
+}
+
 html[data-theme="dark"][data-accent="orange"] .quote-band {
     background: #211710;
     color: #f7f3ee;
@@ -1193,6 +1369,12 @@ html[data-theme="dark"][data-accent="orange"] .quote-band .degree .label {
     opacity: 0.9;
 }
 
+html[data-theme="dark"][data-accent="orange"] .quote-band .degree:hover .name,
+html[data-theme="dark"][data-accent="orange"] .quote-band .degree:focus-visible .name {
+    color: #e9d5ff !important;
+    text-decoration: none !important;
+}
+
 html[data-theme="dark"] .utility-link.active,
 html[data-theme="dark"] .primary-item.active,
 html[data-theme="dark"] .mobile-icon-btn.active,
@@ -1204,6 +1386,11 @@ html[data-theme="dark"] .gallery-filter.active,
 html[data-theme="dark"] .gallery-filter-btn.active,
 html[data-theme="dark"] .gallery-tab.active,
 html[data-theme="dark"] .era-filter-btn.active,
+html[data-theme="dark"] .history-filter-btn.active,
+html[data-theme="dark"] .about-filter-btn.active,
+html[data-theme="dark"] .calendar-filter-btn.active,
+html[data-theme="dark"] .news-filter-btn.active,
+html[data-theme="dark"] .resource-filter-btn.active,
 html[data-theme="dark"] .support-primary-btn {
     color: #161311 !important;
     font-weight: 600;
@@ -1267,6 +1454,7 @@ html[data-theme="dark"][data-high-contrast="true"] {
     --muted: #ffffff;
     --blue: #99caff;
     --line: #ffffff;
+    --red: #ffb4a6;
     --blue-tint-15: #99caff;
     --blue-tint-20: #99caff;
     --blue-tint-22: #99caff;
@@ -1280,6 +1468,7 @@ html[data-theme="dark"][data-accent="orange"][data-high-contrast="true"] {
     --muted: #ffffff;
     --blue: #fbd6a8;
     --line: #ffffff;
+    --red: #ffc491;
     --blue-tint-15: #fbd6a8;
     --blue-tint-20: #fbd6a8;
     --blue-tint-22: #fbd6a8;
