@@ -40,6 +40,28 @@
 
     /* Shadows */
     --shadow-elevated: 0 8px 24px #00142d29;
+
+    /* Component tokens (swapped per theme; page stylesheets must use these, never raw colours) */
+    --accent-fill: var(--blue);
+    --accent-fill-hover: var(--navy);
+    --on-accent: var(--white);
+    --hover-text: var(--navy);
+    --white-tint-95: #fffffff2;
+    --gallery-bg: #d8dbd4;
+    --gallery-bg-2: #e7e9e4;
+    --blue-badge: #00356beb;
+    --deadline: #933030;
+    --cell-outside-bg: var(--cream-tint-40);
+    --outline: var(--blue);
+    --outline-soft: var(--blue-tint-65);
+    --ok-bg: #e7f4ec;
+    --ok-text: #145a32;
+    --ok-border: #b7dec6;
+    --ok-dot: #1e8449;
+    --bad-bg: #fbeaea;
+    --bad-text: #8b1e1e;
+    --bad-border: #ecc2c2;
+    --bad-dot: #b02a2a;
 }
 
 /* Base Reset & Globals */
@@ -92,7 +114,7 @@ a {
     top: 0;
     z-index: 1000;
     background: var(--white);
-    border-bottom: 1px solid var(--blue);
+    border-bottom: 1px solid var(--outline);
     box-shadow: var(--shadow-elevated);
 }
 
@@ -125,7 +147,7 @@ a {
 
 .brand-name {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.2;
     letter-spacing: -0.6px;
     color: var(--blue);
@@ -149,7 +171,7 @@ a {
     gap: 8px;
     min-height: 44px;
     color: var(--blue);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
 }
 
@@ -195,8 +217,8 @@ button.utility-link {
 }
 
 .utility-link.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .utility-link.active svg,
@@ -270,15 +292,15 @@ button.utility-link {
     min-width: 88px;
     height: 36px;
     color: var(--blue);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     border-radius: 8px;
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .primary-item.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .primary-item:not(.active):hover {
@@ -348,7 +370,7 @@ button.utility-link {
     display: block;
     padding: 9px 12px;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.4;
     color: var(--blue);
     white-space: nowrap;
@@ -397,9 +419,9 @@ button.utility-link {
 }
 
 .mobile-icon-btn.active {
-    background: var(--blue);
+    background: var(--accent-fill);
     border-color: var(--blue);
-    color: var(--white);
+    color: var(--on-accent);
 }
 
 .mobile-icon-btn.active img {
@@ -467,7 +489,7 @@ button.utility-link {
     display: flex;
     align-items: center;
     background: var(--white);
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     padding: 0 14px;
 }
@@ -479,7 +501,7 @@ button.utility-link {
     outline: none;
     background: transparent;
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     color: var(--blue);
 }
 
@@ -487,7 +509,7 @@ button.utility-link {
     background: none;
     border: none;
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     font-weight: 500;
     color: var(--blue-tint-65);
     cursor: pointer;
@@ -512,7 +534,7 @@ button.utility-link {
     background: none;
     border: none;
     color: var(--blue);
-    font-size: 18px;
+    font-size: 1.125rem;
     cursor: pointer;
     padding: 8px;
 }
@@ -569,7 +591,7 @@ button.utility-link {
 .eyebrow {
     margin: 0 0 20px;
     color: var(--cream-tint-70);
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 2.4px;
     text-transform: uppercase;
     font-weight: 600;
@@ -579,7 +601,7 @@ h1 {
     margin: 0;
     color: var(--cream);
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(48px, 6vw, 96px);
+    font-size: clamp(3rem, 6vw, 6rem);
     line-height: 1.05;
     letter-spacing: -2px;
     font-weight: 300;
@@ -589,7 +611,7 @@ h1 {
     max-width: 680px;
     margin: 24px 0 0;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(22px, 2.1vw, 28px);
+    font-size: clamp(1.375rem, 2.1vw, 1.75rem);
     line-height: 1.4;
     color: var(--cream-tint-70);
     font-weight: 300;
@@ -611,7 +633,7 @@ h1 {
 }
 
 .scroll-cue-label {
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     color: var(--cream-tint-70);
@@ -641,7 +663,7 @@ h1 {
 .intro-line {
     margin: 0;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(22px, 2.1vw, 26px);
+    font-size: clamp(1.375rem, 2.1vw, 1.625rem);
     color: var(--text);
     line-height: 1.65;
     letter-spacing: -0.3px;
@@ -651,7 +673,7 @@ h1 {
 .intro-body {
     margin: 0;
     max-width: 960px;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.75;
     color: var(--muted);
     text-align: center;
@@ -680,7 +702,7 @@ h1 {
     flex: 1 1 0;
     min-width: 0;
     color: var(--blue);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -689,8 +711,8 @@ h1 {
 /* Quote Band & Degree List */
 .quote-band {
     margin-top: 80px;
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
     padding: 80px 64px 160px;
 }
 
@@ -708,17 +730,17 @@ blockquote {
     max-width: 900px;
     font-family: 'Newsreader', Georgia, serif;
     font-weight: 300;
-    font-size: clamp(36px, 3vw, 52px);
+    font-size: clamp(2.25rem, 3vw, 3.25rem);
     line-height: 1.15;
     letter-spacing: -1px;
-    color: var(--white);
+    color: var(--on-accent);
 }
 
 .quote-author {
     margin-top: 30px;
     margin-bottom: 40px;
     color: var(--white-tint-50);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -752,7 +774,7 @@ blockquote {
 
 .degree .name {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.2;
     white-space: nowrap;
     text-decoration: none;
@@ -766,7 +788,7 @@ blockquote {
 }
 
 .degree .label {
-    font-size: 12px;
+    font-size: 0.75rem;
     letter-spacing: 1px;
     text-transform: uppercase;
     opacity: 0.5;
@@ -817,14 +839,14 @@ blockquote {
 
 .footer-brand-name {
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.2;
-    color: var(--white);
+    color: var(--on-accent);
     white-space: nowrap;
 }
 
 .footer-address {
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
     color: var(--cream-tint-60);
 }
@@ -836,7 +858,7 @@ blockquote {
 .footer-title {
     margin: 0 0 20px;
     color: var(--cream-tint-45);
-    font-size: 11px;
+    font-size: 0.6875rem;
     letter-spacing: 2px;
     text-transform: uppercase;
     font-weight: 600;
@@ -846,7 +868,7 @@ blockquote {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: clamp(24px, 3vw, 48px);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
 }
 
@@ -857,7 +879,7 @@ blockquote {
 .footer-links p,
 .footer-column p {
     margin: 0 0 10px;
-    font-size: 14px;
+    font-size: 0.875rem;
     color: var(--cream-tint-80);
 }
 
@@ -908,7 +930,7 @@ blockquote {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
     color: var(--cream-tint-80);
     cursor: pointer;
@@ -964,7 +986,7 @@ blockquote {
 
 .footer-sublinks li {
     margin: 0 0 6px;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.5;
     color: var(--cream-tint-60);
 }
@@ -986,7 +1008,7 @@ blockquote {
 }
 
 .footer-copy {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--cream-tint-40);
 }
 
@@ -1063,6 +1085,26 @@ html[data-theme="dark"] {
     --blue-tint-22: rgba(124, 184, 255, 0.40);
     --blue-tint-65: rgba(124, 184, 255, 0.78);
     --blue-overlay: rgba(10, 25, 47, 0.84);
+    --accent-fill: #264f80;
+    --accent-fill-hover: #2f5f99;
+    --on-accent: #f3f5f8;
+    --hover-text: #b8dcff;
+    --white-tint-95: rgba(22, 27, 34, 0.95);
+    --gallery-bg: #222b37;
+    --gallery-bg-2: #1a212b;
+    --blue-badge: rgba(13, 17, 23, 0.9);
+    --deadline: #ff9b9b;
+    --cell-outside-bg: rgba(13, 17, 23, 0.45);
+    --outline: rgba(124, 184, 255, 0.42);
+    --outline-soft: rgba(124, 184, 255, 0.30);
+    --ok-bg: #12301f;
+    --ok-text: #8fd9ae;
+    --ok-border: #1f5a3a;
+    --ok-dot: #3fb27a;
+    --bad-bg: #3a1717;
+    --bad-text: #ffb4b4;
+    --bad-border: #6b2a2a;
+    --bad-dot: #e06666;
 }
 
 /* Dark Theme + Pastel Orange Accent (Solid Opaque Surfaces, WCAG AAA >= 9:1 Contrast) */
@@ -1086,6 +1128,17 @@ html[data-theme="dark"][data-accent="orange"] {
     --blue-tint-22: rgba(247, 197, 136, 0.40);
     --blue-tint-65: rgba(247, 197, 136, 0.80);
     --blue-overlay: rgba(38, 25, 17, 0.84);
+    --accent-fill: #7a4a1f;
+    --accent-fill-hover: #94591f;
+    --on-accent: #f7f3ee;
+    --hover-text: #fbd6a8;
+    --white-tint-95: rgba(28, 24, 21, 0.95);
+    --gallery-bg: #2a2520;
+    --gallery-bg-2: #211d19;
+    --blue-badge: rgba(18, 16, 14, 0.9);
+    --cell-outside-bg: rgba(18, 16, 14, 0.45);
+    --outline: rgba(247, 197, 136, 0.42);
+    --outline-soft: rgba(247, 197, 136, 0.30);
 }
 
 /* Dark Mode Footer Brand Title (Fixes black "Yale School of Art" in footer) */
@@ -1123,181 +1176,419 @@ html[data-theme="dark"] [class*="-filter-bar"] {
     -webkit-backdrop-filter: none !important;
 }
 
-/* Dark Mode Gallery, History & Page Filter Pills + Arrow Buttons (Kills white squares) */
-html[data-theme="dark"] .gallery-filter-btn,
-html[data-theme="dark"] .gallery-tab,
-html[data-theme="dark"] .era-filter-btn,
-html[data-theme="dark"] .history-filter-btn,
-html[data-theme="dark"] .about-filter-btn,
-html[data-theme="dark"] .calendar-filter-btn,
-html[data-theme="dark"] .news-filter-btn,
-html[data-theme="dark"] .resource-filter-btn {
-    color: var(--blue) !important;
-    background: transparent !important;
-    border-color: var(--blue-tint-22) !important;
+/* ==========================================================================
+   Shared Gallery, Carousel & Lightbox Components
+   (previously duplicated in about.css / facilities.css / programs.css / faculty.css)
+   ========================================================================== */
+
+.gallery {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    aspect-ratio: 2 / 1;
+    background: var(--gallery-bg);
 }
 
-html[data-theme="dark"] .gallery-filter-btn:hover,
-html[data-theme="dark"] .gallery-tab:hover,
-html[data-theme="dark"] .era-filter-btn:hover,
-html[data-theme="dark"] .history-filter-btn:hover,
-html[data-theme="dark"] .about-filter-btn:hover,
-html[data-theme="dark"] .calendar-filter-btn:hover,
-html[data-theme="dark"] .news-filter-btn:hover,
-html[data-theme="dark"] .resource-filter-btn:hover {
-    background: var(--blue-tint-10) !important;
+.gallery-slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    cursor: zoom-in;
 }
 
-html[data-theme="dark"] .gallery-filter-btn .count,
-html[data-theme="dark"] .gallery-filter-btn .filter-count,
-html[data-theme="dark"] .gallery-tab .count {
-    background: var(--blue-tint-14) !important;
-    color: var(--blue) !important;
+.gallery-slide.active {
+    opacity: 1;
 }
 
-html[data-theme="dark"] .gallery-filter-btn.active .count,
-html[data-theme="dark"] .gallery-filter-btn.active .filter-count,
-html[data-theme="dark"] .gallery-tab.active .count {
-    background: rgba(22, 19, 17, 0.18) !important;
-    color: #161311 !important;
+.gallery-button svg {
+    width: 16px;
+    height: 16px;
 }
 
-html[data-theme="dark"] .gallery-stage button:not(.gallery-inspect):not(.inspect-badge),
-html[data-theme="dark"] .gallery-frame button:not(.gallery-inspect):not(.inspect-badge),
-html[data-theme="dark"] .gallery-arrow,
-html[data-theme="dark"] .gallery-nav,
-html[data-theme="dark"] .gallery-btn,
-html[data-theme="dark"] .gallery-prev,
-html[data-theme="dark"] .gallery-next,
-html[data-theme="dark"] .carousel-arrow,
-html[data-theme="dark"] .carousel-btn,
-html[data-theme="dark"] [class*="gallery-arrow"],
-html[data-theme="dark"] [class*="gallery-nav"] {
-    background: var(--white) !important;
-    color: var(--blue) !important;
-    border: 1px solid var(--blue) !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45) !important;
+.gallery-meta .meta-label {
+    font-weight: 500;
 }
 
-html[data-theme="dark"] .gallery-stage button:not(.gallery-inspect):not(.inspect-badge):hover,
-html[data-theme="dark"] .gallery-arrow:hover,
-html[data-theme="dark"] .gallery-nav:hover,
-html[data-theme="dark"] .gallery-btn:hover,
-html[data-theme="dark"] .gallery-prev:hover,
-html[data-theme="dark"] .gallery-next:hover,
-html[data-theme="dark"] .carousel-arrow:hover,
-html[data-theme="dark"] .carousel-btn:hover {
-    background: var(--blue) !important;
-    color: #161311 !important;
+.gallery-meta .meta-counter {
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
 }
 
-/* Gallery Bottom-Middle Counter Pill (.gallery-meta) & Photo "Inspect" Badge */
-.gallery-meta {
-    background: var(--blue) !important;
-    color: var(--white) !important;
-    border: 1px solid var(--blue) !important;
+.gallery-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--blue);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
-.gallery-meta .meta-label,
-.gallery-meta .meta-counter,
-.gallery-meta span {
-    color: var(--white) !important;
+.gallery-tab:hover,
+.gallery-tab:focus-visible {
+    border-color: var(--outline);
+    background: var(--white);
 }
 
-html[data-theme="dark"] .gallery-meta,
-html[data-theme="dark"] .inspect-badge,
-html[data-theme="dark"] .photo-inspect,
-html[data-theme="dark"] .gallery-inspect,
-html[data-theme="dark"] .history-inspect-btn,
-html[data-theme="dark"] .lightbox-trigger,
-html[data-theme="dark"] [class*="inspect"] {
-    background: var(--blue) !important;
-    color: #161311 !important;
-    border-color: var(--blue) !important;
-    font-weight: 600 !important;
+.gallery-tab.active {
+    background: var(--accent-fill);
+    border-color: var(--blue);
+    color: var(--on-accent);
 }
 
-html[data-theme="dark"] .gallery-meta *,
-html[data-theme="dark"] .inspect-badge *,
-html[data-theme="dark"] .photo-inspect *,
-html[data-theme="dark"] .gallery-inspect *,
-html[data-theme="dark"] .history-inspect-btn *,
-html[data-theme="dark"] [class*="inspect"] * {
-    color: #161311 !important;
+.gallery-tab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--blue-tint-10);
+    color: var(--blue);
+    font-size: 0.6875rem;
+    font-weight: 600;
 }
 
-/* Dark Mode Apply Page: Note Containers & Accordion Dropdown Titles (Fixes dark text & rectangles) */
-html[data-theme="dark"] .apply-note,
-html[data-theme="dark"] .apply-callout,
-html[data-theme="dark"] .apply-notice,
-html[data-theme="dark"] .apply-card,
-html[data-theme="dark"] .apply-step-card,
-html[data-theme="dark"] .apply-accordion,
-html[data-theme="dark"] .apply-accordion-item,
-html[data-theme="dark"] [class*="apply-note"],
-html[data-theme="dark"] [class*="apply-callout"] {
-    background: var(--white) !important;
-    color: var(--text) !important;
-    border-color: var(--blue-tint-22) !important;
+.gallery-tab.active .gallery-tab-count {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--on-accent);
 }
 
-html[data-theme="dark"] .apply-accordion-header,
-html[data-theme="dark"] .apply-accordion-trigger,
-html[data-theme="dark"] .apply-accordion-btn,
-html[data-theme="dark"] .accordion-header,
-html[data-theme="dark"] .accordion-trigger,
-html[data-theme="dark"] .apply-item-header,
-html[data-theme="dark"] summary {
-    background: var(--white) !important;
-    color: var(--blue) !important;
+.gallery-slides::after {
+    content: "Inspect";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: var(--blue-badge);
+    color: var(--on-accent);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    pointer-events: none;
 }
 
-html[data-theme="dark"] .apply-accordion.open .apply-accordion-header,
-html[data-theme="dark"] .apply-accordion-item.open .apply-accordion-trigger,
-html[data-theme="dark"] .apply-accordion-item.open .apply-accordion-header,
-html[data-theme="dark"] .apply-accordion-trigger[aria-expanded="true"],
-html[data-theme="dark"] .accordion-trigger[aria-expanded="true"],
-html[data-theme="dark"] .apply-item.open .apply-item-header,
-html[data-theme="dark"] details[open] > summary {
-    background: var(--blue-tint-10) !important;
-    color: var(--blue) !important;
+.gallery-slides:hover::after,
+.gallery-slides:focus-visible::after {
+    opacity: 1;
+    transform: translateY(0);
 }
 
-html[data-theme="dark"] .apply-accordion-header *,
-html[data-theme="dark"] .apply-accordion-trigger *,
-html[data-theme="dark"] .accordion-header *,
-html[data-theme="dark"] .accordion-trigger *,
-html[data-theme="dark"] .apply-item-header *,
-html[data-theme="dark"] summary * {
-    background: transparent !important;
-    color: var(--blue) !important;
+.gallery-caption-bar {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 12px;
 }
 
-/* Dark Mode Calendar, News, Resources & Facilities Cards */
-html[data-theme="dark"] .event-card,
-html[data-theme="dark"] .calendar-card,
-html[data-theme="dark"] .calendar-event,
-html[data-theme="dark"] .calendar-item,
-html[data-theme="dark"] .calendar-panel,
-html[data-theme="dark"] .news-card,
-html[data-theme="dark"] .news-item,
-html[data-theme="dark"] .news-featured,
-html[data-theme="dark"] .announcement-card,
-html[data-theme="dark"] .resource-card,
-html[data-theme="dark"] .facility-card {
-    background: var(--white) !important;
-    color: var(--text) !important;
-    border-color: var(--blue-tint-22) !important;
+.facility-cap-name {
+    font-weight: 500;
+    color: var(--blue);
 }
 
-html[data-theme="dark"] .event-card h3,
-html[data-theme="dark"] .calendar-card h3,
-html[data-theme="dark"] .calendar-event h3,
-html[data-theme="dark"] .news-card h3,
-html[data-theme="dark"] .news-featured h2,
-html[data-theme="dark"] .resource-card h3,
-html[data-theme="dark"] .facility-card h3 {
-    color: var(--blue) !important;
+.facility-cap-line {
+    color: var(--text);
+}
+
+.facility-cap-hours {
+    color: var(--muted);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8125rem;
+    margin-top: 2px;
+}
+
+.gallery-caption.is-facility-caption,
+.program-lightbox-caption.is-facility-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--text);
+}
+
+.program-lightbox-caption.is-facility-caption {
+    align-items: center;
+}
+
+.program-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.program-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.program-lightbox-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 34, 0.85);
+    backdrop-filter: blur(4px);
+}
+
+.program-lightbox-panel {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 960px;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 20px;
+    border: 1px solid var(--outline);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.program-lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.program-lightbox-counter {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--blue);
+}
+
+.program-lightbox-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--blue);
+    font-size: 0.9375rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.program-lightbox-close:hover,
+.program-lightbox-close:focus-visible {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+}
+
+.program-lightbox-stage {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: 14px;
+    min-height: 260px;
+}
+
+.program-lightbox-media {
+    position: relative;
+    width: 100%;
+    height: 62vh;
+    display: grid;
+    place-items: center;
+    padding: 12px;
+    overflow: hidden;
+    border: 1px solid var(--outline-soft);
+    border-radius: 8px;
+    background: var(--gallery-bg);
+}
+
+.program-lightbox-media img {
+    grid-area: 1 / 1;
+    display: block;
+    max-width: 100%;
+    max-height: calc(62vh - 24px);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 4px;
+    opacity: 0;
+    transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.program-lightbox-media img.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.program-lightbox-nav {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--outline);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.program-lightbox-nav:hover,
+.program-lightbox-nav:focus-visible {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+}
+
+.program-lightbox-nav svg {
+    width: 18px;
+    height: 18px;
+}
+
+.program-lightbox-caption {
+    width: calc(100% - 116px);
+    margin: 0 auto;
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted);
+    text-align: center;
+}
+
+.program-faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin-top: 4px;
+}
+
+.program-faculty-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--blue-tint-15);
+    border-radius: 8px;
+    background: var(--white);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.program-faculty-card:hover,
+.program-faculty-card:focus-visible {
+    border-color: var(--blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 33, 69, 0.06);
+}
+
+.program-faculty-name {
+    font-family: 'Newsreader', Georgia, serif;
+    font-size: 1.1875rem;
+    line-height: 1.25;
+    color: var(--blue);
+}
+
+/* Visually hidden, still read by screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Native controls (select lists, scrollbars, pickers) follow the theme */
+html[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+html[data-theme="dark"] select option {
+    background-color: var(--white);
+    color: var(--text);
+}
+
+/* In-page anchors (e.g. from search results) land below the sticky header */
+html {
+    scroll-padding-top: 160px;
+}
+
+/* Search results: long titles wrap, category label stays on one line */
+.search-results {
+    max-height: min(60vh, 440px);
+    overflow-y: auto;
+}
+
+.search-results li a {
+    gap: 16px;
+    align-items: baseline;
+}
+
+.search-results li a strong {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.search-results li a span {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Minimal clear (x) button for search fields */
+.search-clear-btn {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--blue);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-clear-btn:hover {
+    background: var(--blue-tint-10);
+}
+
+.search-clear-btn[hidden] {
+    display: none;
 }
 
 /* Faculty Directory Search: Remove search icon AND close the left padding gap */
@@ -1375,46 +1666,7 @@ html[data-theme="dark"][data-accent="orange"] .quote-band .degree:focus-visible 
     text-decoration: none !important;
 }
 
-html[data-theme="dark"] .utility-link.active,
-html[data-theme="dark"] .primary-item.active,
-html[data-theme="dark"] .mobile-icon-btn.active,
-html[data-theme="dark"] .settings-seg-btn.active,
-html[data-theme="dark"] .utility-jump-link.active,
-html[data-theme="dark"] .utility-filter-btn.active,
-html[data-theme="dark"] .faculty-pill.active,
-html[data-theme="dark"] .gallery-filter.active,
-html[data-theme="dark"] .gallery-filter-btn.active,
-html[data-theme="dark"] .gallery-tab.active,
-html[data-theme="dark"] .era-filter-btn.active,
-html[data-theme="dark"] .history-filter-btn.active,
-html[data-theme="dark"] .about-filter-btn.active,
-html[data-theme="dark"] .calendar-filter-btn.active,
-html[data-theme="dark"] .news-filter-btn.active,
-html[data-theme="dark"] .resource-filter-btn.active,
-html[data-theme="dark"] .support-primary-btn {
-    color: #161311 !important;
-    font-weight: 600;
-}
-
-html[data-theme="dark"] .support-primary-btn:hover,
-html[data-theme="dark"] .support-primary-btn:focus-visible {
-    background: #9ecbff;
-    border-color: #9ecbff;
-    color: #0d1117;
-}
-
-html[data-theme="dark"][data-accent="orange"] .support-primary-btn:hover,
-html[data-theme="dark"][data-accent="orange"] .support-primary-btn:focus-visible {
-    background: #fbd7aa;
-    border-color: #fbd7aa;
-    color: #161311;
-}
-
-html[data-theme="dark"] .utility-link.active svg,
-html[data-theme="dark"] .utility-link.active img,
-html[data-theme="dark"] .mobile-icon-btn.active img {
-    filter: brightness(0);
-}
+/* Active pills/buttons use --accent-fill / --on-accent tokens, so no per-class dark patches are needed. */
 
 html[data-theme="dark"] .settings-switch input:checked + .settings-switch-track::after {
     background: #161311;
@@ -1448,6 +1700,8 @@ html[data-accent="orange"][data-high-contrast="true"] {
 }
 
 html[data-theme="dark"][data-high-contrast="true"] {
+    --outline: var(--blue);
+    --outline-soft: var(--blue);
     --cream: #000000;
     --white: #05070a;
     --text: #ffffff;
@@ -1462,6 +1716,8 @@ html[data-theme="dark"][data-high-contrast="true"] {
 }
 
 html[data-theme="dark"][data-accent="orange"][data-high-contrast="true"] {
+    --outline: var(--blue);
+    --outline-soft: var(--blue);
     --cream: #000000;
     --white: #0a0806;
     --text: #ffffff;
@@ -1560,9 +1816,9 @@ html[data-reduce-motion="true"] *::after {
     justify-content: center;
     gap: 8px 16px;
     padding: 8px 24px;
-    background: var(--blue);
-    color: var(--white);
-    font-size: 13px;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-size: 0.8125rem;
     line-height: 1.4;
     text-align: center;
 }
@@ -1577,10 +1833,6 @@ html[data-reduce-motion="true"] *::after {
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 2px;
-}
-
-html[data-theme="dark"] .global-notice-bar:not(.is-event) {
-    color: #161311;
 }
 
 /* Tablet & Mobile Breakpoint (<= 1120px) */
@@ -1678,7 +1930,7 @@ html[data-theme="dark"] .global-notice-bar:not(.is-event) {
         align-items: center;
         padding: 13px 4px;
         font-family: 'Inter', 'Segoe UI', sans-serif;
-        font-size: 16px;
+        font-size: 1rem;
         font-weight: 400;
         line-height: 1.5;
         color: var(--blue);
@@ -1743,7 +1995,7 @@ html[data-theme="dark"] .global-notice-bar:not(.is-event) {
     .mobile-sublist li a {
         display: block;
         padding: 8px 4px;
-        font-size: 15px;
+        font-size: 0.9375rem;
         color: var(--muted);
     }
 
@@ -1767,7 +2019,7 @@ html[data-theme="dark"] .global-notice-bar:not(.is-event) {
     .mobile-utility-list li a {
         display: block;
         padding: 8px 4px;
-        font-size: 15px;
+        font-size: 0.9375rem;
         font-weight: 400;
         color: var(--blue);
     }
@@ -1833,4 +2085,175 @@ html[data-theme="dark"] .global-notice-bar:not(.is-event) {
     .footer-grid {
         grid-template-columns: 1fr;
     }
+}
+
+/* ==========================================================================
+   Narrow-screen refinements (tablet down to 280px wide)
+   Placed last so these sizes win over the base values above.
+   ========================================================================== */
+
+/* Safety net: long words and media never push the page wider than the screen */
+body {
+    overflow-x: clip;
+}
+
+img,
+video,
+iframe {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+li {
+    overflow-wrap: break-word;
+}
+
+@media (max-width: 1120px) {
+    .footer-inner {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 720px) {
+    .brand-name {
+        font-size: 1.5rem;
+    }
+
+    .footer-inner {
+        padding: 32px 28px;
+    }
+
+    .footer-brand-name {
+        font-size: 1.5rem;
+    }
+
+    .main-wrap {
+        padding-top: 56px;
+    }
+
+    .quote-band {
+        padding-top: 56px;
+    }
+}
+
+@media (max-width: 560px) {
+    /* Header: logo, title and the two buttons always share one row with breathing room */
+    .topbar-inner {
+        padding-top: 14px;
+        padding-bottom: 14px;
+    }
+
+    .utility-row {
+        gap: 12px;
+    }
+
+    .brand {
+        gap: 10px;
+    }
+
+    .brand-mark {
+        width: 30px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: clamp(1.0625rem, 5.4vw, 1.375rem);
+        letter-spacing: -0.4px;
+    }
+
+    .mobile-controls {
+        gap: 6px;
+    }
+
+    .mobile-icon-btn {
+        width: 38px;
+        height: 38px;
+    }
+
+    .mobile-drawer-inner {
+        padding: 4px 16px 20px;
+        max-height: calc(100dvh - 70px);
+    }
+
+    h1 {
+        font-size: clamp(1.875rem, 9vw, 3rem);
+        letter-spacing: -1px;
+    }
+
+    .main-wrap {
+        padding-top: 48px;
+    }
+
+    /* Footer card: smaller padding and brand so nothing touches the edges */
+    .footer-inner {
+        padding: 28px 22px;
+    }
+
+    .footer-brand-row {
+        gap: 12px;
+    }
+
+    .footer-brand .mark {
+        width: 34px;
+        height: 39px;
+    }
+
+    .footer-brand-name {
+        font-size: clamp(1.125rem, 6vw, 1.5rem);
+    }
+
+    .degree {
+        min-width: 0;
+    }
+
+    .degree .name,
+    .gallery-source-link {
+        white-space: normal;
+    }
+}
+
+@media (max-width: 400px) {
+    .topbar-inner,
+    .search-drawer-inner,
+    .hero-inner,
+    .main-wrap,
+    .quote-band,
+    .footer {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .footer-inner {
+        padding: 24px 18px;
+    }
+
+    .footer-grid {
+        row-gap: 24px;
+    }
+
+    .brand-name {
+        white-space: normal;
+        font-size: 1rem;
+        line-height: 1.1;
+    }
+
+    .footer-brand-name {
+        white-space: normal;
+        line-height: 1.1;
+    }
+
+    .utility-row {
+        gap: 8px;
+    }
+}
+
+/* Prevents color fades while the saved theme is first applied (see the head script) */
+html.no-transitions *,
+html.no-transitions *::before,
+html.no-transitions *::after {
+    transition: none !important;
 }

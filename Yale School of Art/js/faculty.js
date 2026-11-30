@@ -401,10 +401,47 @@ function initFacultyDirectory() {
         renderDirectory();
     });
 
+    /* Minimal clear (x) button replaces the browser's bold built-in one */
+    let clearBtn = null;
+    const searchBox = searchInput ? searchInput.closest('.faculty-search-box') : null;
+    if (searchInput && searchBox) {
+        clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'search-clear-btn faculty-search-clear';
+        clearBtn.setAttribute('aria-label', 'Clear directory search');
+        clearBtn.innerHTML =
+            '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">' +
+            '<path d="M2.5 2.5L11.5 11.5M11.5 2.5L2.5 11.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+            '</svg>';
+        clearBtn.hidden = true;
+        searchBox.appendChild(clearBtn);
+    }
+
+    function updateClearButton() {
+        if (clearBtn && searchInput) clearBtn.hidden = searchInput.value.length === 0;
+    }
+
     searchInput?.addEventListener('input', (e) => {
         searchQuery = e.target.value.trim();
+        updateClearButton();
         renderDirectory();
     });
+
+    clearBtn?.addEventListener('click', () => {
+        searchInput.value = '';
+        searchQuery = '';
+        updateClearButton();
+        renderDirectory();
+        searchInput.focus();
+    });
+
+    /* Deep link from site search: faculty.html?q=Name pre-fills the directory filter */
+    const queryParam = new URLSearchParams(window.location.search).get('q');
+    if (searchInput && queryParam && queryParam.trim()) {
+        searchInput.value = queryParam.trim();
+        searchQuery = queryParam.trim();
+        updateClearButton();
+    }
 
     renderFilterPills();
     renderDirectory();

@@ -18,7 +18,7 @@
 .resources-lead {
     margin: 0;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
     font-weight: 400;
 }
@@ -33,7 +33,7 @@
     margin: 0;
     color: var(--text);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
 }
@@ -43,7 +43,7 @@
     margin: 8px 0 0;
     color: var(--text);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
 }
@@ -74,7 +74,7 @@
     align-items: end;
     gap: 12px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     color: var(--blue);
     text-align: left;
@@ -87,7 +87,7 @@
     left: 0;
     right: 44px;
     bottom: 9px;
-    border-bottom: 2px dotted var(--blue-tint-65);
+    border-bottom: 2px dotted var(--outline);
     pointer-events: none;
     transition: border-color 0.2s ease;
 }
@@ -111,7 +111,7 @@
     position: relative;
     z-index: 1;
     color: var(--blue);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     min-width: 34px;
     text-align: right;
@@ -120,12 +120,12 @@
 .resource-accordion-trigger:hover .resource-accordion-title,
 .resource-accordion-trigger:focus-visible .resource-accordion-title,
 .resource-accordion-item.open .resource-accordion-title {
-    color: var(--navy);
+    color: var(--hover-text);
 }
 
 .resource-accordion-trigger:hover .resource-accordion-action,
 .resource-accordion-trigger:focus-visible .resource-accordion-action {
-    color: var(--navy);
+    color: var(--hover-text);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -166,7 +166,7 @@
     flex-direction: column;
     gap: 10px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
 }
 
@@ -189,5 +189,5 @@
 
 .resource-inline-link:hover,
 .resource-inline-link:focus-visible {
-    color: var(--navy);
+    color: var(--hover-text);
 }

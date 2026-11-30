@@ -33,13 +33,13 @@
 }
 
 .support-hero-copy {
-    flex: 1 1 560px;
+    flex: 1 1 min(100%, 560px);
 }
 
 .support-lead {
     margin: 0;
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
     font-weight: 400;
     color: var(--muted);
@@ -55,12 +55,12 @@
     justify-content: center;
     gap: 10px;
     padding: 13px 24px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.2px;
     text-decoration: none;
@@ -70,9 +70,9 @@
 
 .support-primary-btn:hover,
 .support-primary-btn:focus-visible {
-    background: var(--navy);
-    border-color: var(--navy);
-    color: var(--white);
+    background: var(--accent-fill-hover);
+    border-color: var(--accent-fill-hover);
+    color: var(--on-accent);
     transform: translateY(-1px);
 }
 
@@ -82,12 +82,12 @@
     justify-content: center;
     gap: 10px;
     padding: 13px 24px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     background: var(--white);
     color: var(--blue);
     font-family: 'Inter', sans-serif;
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     letter-spacing: 0.2px;
     text-decoration: none;
@@ -124,7 +124,7 @@
     display: block;
     margin-bottom: 8px;
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 1.4px;
     text-transform: uppercase;
@@ -134,7 +134,7 @@
 .support-way-card h2 {
     margin: 0 0 14px;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 26px;
+    font-size: 1.625rem;
     line-height: 1.2;
     font-weight: 400;
     color: var(--blue);
@@ -143,7 +143,7 @@
 .support-way-card p {
     margin: 0 0 14px;
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
     color: var(--muted);
 }
@@ -160,7 +160,7 @@
     text-align: center;
     gap: 18px;
     padding: 20px 24px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     background: var(--white);
 }
@@ -168,7 +168,7 @@
 .support-contact-heading {
     margin: 0;
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
     color: var(--text);
@@ -178,14 +178,14 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: var(--muted);
 }
 
 .support-contact-details p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.55;
 }
 
@@ -210,7 +210,7 @@
 .support-inline-link:focus-visible,
 .utility-inline-link:hover,
 .utility-inline-link:focus-visible {
-    color: var(--navy);
+    color: var(--hover-text);
 }
 
 /* ==========================================================================
@@ -236,7 +236,7 @@
     margin: 0;
     color: var(--blue);
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(28px, 2.8vw, 38px);
+    font-size: clamp(1.75rem, 2.8vw, 2.375rem);
     line-height: 1.15;
     letter-spacing: -0.5px;
     font-weight: 400;
@@ -245,7 +245,7 @@
 .utility-welcome-copy p {
     margin: 0;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
 }
 
@@ -259,7 +259,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     aspect-ratio: 16 / 9;
     background: var(--slate);
@@ -283,7 +283,7 @@
     max-width: 1120px;
     margin: 56px auto 0;
     padding: 10px 14px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 10px;
     background: var(--white);
     box-shadow: 0 6px 20px var(--blue-tint-08);
@@ -320,20 +320,20 @@
     border-radius: 6px;
     color: var(--blue);
     text-decoration: none;
-    font-size: 12.5px;
+    font-size: 0.7812rem;
     white-space: nowrap;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .utility-jump-link:hover,
 .utility-jump-link:focus-visible {
-    border-color: var(--blue-tint-65);
+    border-color: var(--outline);
     background: var(--white);
 }
 
 .utility-jump-link.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .utility-jump-link .jump-num {
@@ -352,7 +352,7 @@
     align-items: center;
     gap: 2px;
     padding: 3px;
-    border: 1px solid var(--blue-tint-65);
+    border: 1px solid var(--outline-soft);
     border-radius: 7px;
     background: var(--white);
 }
@@ -363,7 +363,7 @@
     border-radius: 5px;
     background: transparent;
     color: var(--blue);
-    font-size: 11.5px;
+    font-size: 0.7188rem;
     font-weight: 500;
     white-space: nowrap;
     cursor: pointer;
@@ -376,8 +376,8 @@
 }
 
 .utility-filter-btn.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 /* Cohesive Two-Row Variant (for dense 8-section navs like contact.html) */
@@ -430,7 +430,7 @@
     margin: 0;
     color: var(--muted);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
     font-weight: 400;
 }
@@ -462,16 +462,16 @@
     align-items: center;
     padding: 3px 9px;
     border-radius: 5px;
-    background: var(--blue);
-    color: var(--white);
-    font-size: 11px;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 
 .utility-event-date {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     color: var(--red);
 }
@@ -479,7 +479,7 @@
 .utility-event-card h3 {
     margin: 4px 0 0;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 24px;
+    font-size: 1.5rem;
     line-height: 1.25;
     font-weight: 400;
     color: var(--blue);
@@ -487,7 +487,7 @@
 
 .utility-event-card p {
     margin: 0;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--muted);
 }
@@ -513,7 +513,7 @@
 .utility-card-kicker {
     display: block;
     font-family: 'Inter', sans-serif;
-    font-size: 11px;
+    font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 1.2px;
     text-transform: uppercase;
@@ -523,7 +523,7 @@
 .utility-info-card h3 {
     margin: 2px 0 4px;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 22px;
+    font-size: 1.375rem;
     line-height: 1.25;
     font-weight: 400;
     color: var(--blue);
@@ -531,7 +531,7 @@
 
 .utility-info-card p {
     margin: 0;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     line-height: 1.6;
     color: var(--muted);
 }
@@ -576,7 +576,7 @@
     background: var(--cream);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -616,7 +616,7 @@
     border-radius: 6px;
     background: transparent;
     color: var(--blue);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -636,7 +636,7 @@
     background: var(--white);
     text-align: center;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 .contact-empty-state[hidden],
@@ -678,7 +678,7 @@
 .newsletter-card-header h2 {
     margin: 0 0 8px;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 28px;
+    font-size: 1.75rem;
     line-height: 1.2;
     font-weight: 400;
     color: var(--blue);
@@ -686,7 +686,7 @@
 
 .newsletter-card-header p {
     margin: 0;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
     color: var(--muted);
 }
@@ -714,7 +714,7 @@
 }
 
 .newsletter-field label {
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text);
 }
@@ -731,7 +731,7 @@
     background: var(--cream);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -751,7 +751,7 @@
 .newsletter-fieldset legend {
     margin-bottom: 10px;
     padding: 0;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     color: var(--text);
 }
@@ -795,13 +795,13 @@
 }
 
 .newsletter-checkbox-copy strong {
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     font-weight: 600;
     color: var(--blue);
 }
 
 .newsletter-checkbox-copy span {
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.45;
     color: var(--muted);
 }
@@ -818,16 +818,16 @@
 }
 
 .newsletter-privacy-note {
-    font-size: 13px;
+    font-size: 0.8125rem;
     color: var(--muted);
 }
 
 .newsletter-feedback {
     padding: 14px 18px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     background: var(--cream);
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.6;
     color: var(--text);
 }
@@ -849,7 +849,7 @@
     background: var(--cream);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 14.5px;
+    font-size: 0.9062rem;
     outline: none;
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -881,7 +881,7 @@
     border: 1px solid var(--blue-tint-20);
     border-radius: 7px;
     background: var(--cream);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 500;
     color: var(--text);
     cursor: pointer;
@@ -914,14 +914,14 @@
 .newsletter-permissions-box h3 {
     margin: 0;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: 400;
     color: var(--blue);
 }
 
 .newsletter-permissions-box p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.65;
     color: var(--text);
 }
@@ -935,7 +935,7 @@
     border: 1px solid var(--blue-tint-20);
     border-radius: 7px;
     background: var(--white);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     color: var(--blue);
     cursor: pointer;
@@ -950,7 +950,7 @@
 }
 
 .newsletter-legal-copy {
-    font-size: 13px !important;
+    font-size: 0.8125rem !important;
     color: var(--muted) !important;
 }
 
@@ -960,7 +960,7 @@
     gap: 10px;
     padding-top: 12px;
     border-top: 1px solid var(--blue-tint-15);
-    font-size: 12.5px;
+    font-size: 0.7812rem;
     line-height: 1.55;
     color: var(--muted);
 }
@@ -1028,7 +1028,7 @@
 .settings-row-title {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    font-size: 15.5px;
+    font-size: 0.9688rem;
     font-weight: 600;
     color: var(--text);
     cursor: pointer;
@@ -1036,7 +1036,7 @@
 
 .settings-row-desc {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     line-height: 1.55;
     color: var(--muted);
 }
@@ -1046,7 +1046,7 @@
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    border: 1px solid var(--blue-tint-65);
+    border: 1px solid var(--outline-soft);
     border-radius: 7px;
     background: var(--white);
     overflow: hidden;
@@ -1064,7 +1064,7 @@
     background: transparent;
     color: var(--blue);
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -1080,8 +1080,8 @@
 }
 
 .settings-seg-btn.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .accent-dot {
@@ -1124,7 +1124,7 @@
     position: relative;
     width: 44px;
     height: 24px;
-    border: 1px solid var(--blue-tint-65);
+    border: 1px solid var(--outline-soft);
     border-radius: 999px;
     background: var(--blue-tint-15);
     transition: background-color 0.2s ease, border-color 0.2s ease;
@@ -1168,7 +1168,7 @@
     appearance: none;
     min-width: 210px;
     padding: 10px 44px 10px 16px;
-    border: 1px solid var(--blue-tint-65);
+    border: 1px solid var(--outline-soft);
     border-radius: 8px;
     background-color: var(--white);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' stroke='%2300356b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
@@ -1177,7 +1177,7 @@
     background-size: 12px 12px;
     color: var(--blue);
     font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     font-weight: 500;
     cursor: pointer;
     transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -1222,7 +1222,7 @@ html[data-theme="dark"][data-accent="orange"] .settings-select-wrap select {
     border-left: 3px solid var(--blue);
     border-radius: 6px;
     background: var(--blue-tint-08);
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     font-weight: 500;
     line-height: 1.5;
     color: var(--blue);
@@ -1236,13 +1236,8 @@ html[data-theme="dark"][data-accent="orange"] .settings-select-wrap select {
 }
 
 .settings-status-note.is-saved {
-    background: var(--blue);
-    color: var(--white);
-}
-
-html[data-theme="dark"] .settings-status-note.is-saved {
-    color: #161311;
-    font-weight: 600;
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .settings-footer-actions {
@@ -1255,7 +1250,7 @@ html[data-theme="dark"] .settings-status-note.is-saved {
 .settings-footer-actions .support-primary-btn,
 .settings-footer-actions .support-secondary-btn {
     padding: 9px 18px;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
 }
 
 @media (max-width: 1120px) {
@@ -1298,7 +1293,7 @@ html[data-theme="dark"] .settings-status-note.is-saved {
 
     .utility-jump-link {
         padding: 5px 9px;
-        font-size: 12px;
+        font-size: 0.75rem;
     }
 }
 
@@ -1345,11 +1340,94 @@ html[data-theme="dark"] .settings-status-note.is-saved {
 
     .utility-jump-link {
         padding: 4px 8px;
-        font-size: 11.5px;
+        font-size: 0.7188rem;
     }
 
     .utility-filter-btn {
         padding: 4px 8px;
-        font-size: 11.5px;
+        font-size: 0.7188rem;
+    }
+}
+
+/* Settings footer in dark mode: a visible band, with the status note one step darker for contrast */
+html[data-theme="dark"] .settings-panel-footer {
+    background: var(--gallery-bg);
+    border-top-color: var(--outline);
+}
+
+html[data-theme="dark"] .settings-status-note:not(.is-saved):not(.is-dirty) {
+    background: var(--white);
+    color: var(--hover-text);
+}
+
+/* Newsletter: alum-only fields are visibly unavailable for non-alumni */
+.newsletter-fields-grid.is-unavailable .newsletter-field {
+    opacity: 0.5;
+}
+
+.newsletter-fields-grid.is-unavailable .newsletter-field label,
+.newsletter-fields-grid.is-unavailable .newsletter-field input,
+.newsletter-fields-grid.is-unavailable .newsletter-field select {
+    cursor: not-allowed;
+}
+
+.newsletter-alum-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.newsletter-alum-hint[hidden] {
+    display: none;
+}
+
+/* ==========================================================================
+   Narrow-screen refinements: Settings, cards and forms
+   ========================================================================== */
+@media (max-width: 720px) {
+    .settings-row-info {
+        max-width: 100%;
+    }
+
+    /* Controls fill the row instead of overflowing the card */
+    .settings-row > .settings-segmented,
+    .settings-row > .settings-select-wrap {
+        align-self: stretch;
+        width: 100%;
+    }
+
+    .settings-seg-btn {
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 9px 10px;
+    }
+
+    .settings-select-wrap select {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+    .settings-group {
+        padding: 20px 14px;
+    }
+
+    .settings-panel-footer {
+        padding: 16px 14px;
+    }
+
+    .settings-footer-actions,
+    .settings-footer-actions .support-secondary-btn,
+    .settings-footer-actions .support-primary-btn {
+        width: 100%;
+    }
+
+    .support-hero-card,
+    .support-way-card,
+    .utility-event-card,
+    .utility-info-card {
+        padding: 18px 16px;
     }
 }

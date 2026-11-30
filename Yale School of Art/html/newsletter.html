@@ -5,7 +5,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Yale School of Art | Newsletter Sign-Up</title>
-    <link rel="icon" type="image/png" href="../assets/blue-school-crest.webp" />
+    <link rel="icon" type="image/webp" sizes="any" href="../assets/blue-school-crest.webp?v=2" />
+    <link rel="shortcut icon" type="image/webp" href="../assets/blue-school-crest.webp?v=2" />
+    <link rel="apple-touch-icon" href="../assets/blue-school-crest.webp?v=2" />
 
     <!-- Stylesheets & Scripts -->
     <link rel="stylesheet" href="../css/style.css" />
@@ -326,6 +328,7 @@
                                     <label for="newsletter-grad-area">If alum, from which area did you graduate?</label>
                                     <select id="newsletter-grad-area" name="gradArea">
                                         <option value="Not an Alum" selected>Not an Alum</option>
+                                        <option value="" disabled hidden>Select your area</option>
                                         <option value="Graphic Design">Graphic Design</option>
                                         <option value="Painting / Printmaking">Painting / Printmaking</option>
                                         <option value="Photography">Photography</option>
@@ -333,6 +336,7 @@
                                         <option value="Undergraduate Art">Undergraduate Art (BA)</option>
                                     </select>
                                 </div>
+                                <p class="newsletter-alum-hint" id="newsletter-alum-hint">Graduation year and area are available when you answer &ldquo;Yes&rdquo; to &ldquo;Are you an alum?&rdquo;</p>
                             </div>
 
                             <!-- Newsletter Selection -->

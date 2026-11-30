@@ -2,12 +2,6 @@
    Apply Page (apply.html)
    ========================================================================== */
 
-:root {
-    --gallery-bg: #d8dbd4;
-    --blue-badge: #00356beb;
-    --white-tint-95: #fffffff2;
-}
-
 /* Admissions Welcome Two-Column Layout + Gallery-Sized YouTube Embed */
 .apply-welcome-section {
     max-width: 1120px;
@@ -28,7 +22,7 @@
     margin: 0;
     color: var(--blue);
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(28px, 2.8vw, 38px);
+    font-size: clamp(1.75rem, 2.8vw, 2.375rem);
     line-height: 1.15;
     letter-spacing: -0.5px;
     font-weight: 400;
@@ -37,7 +31,7 @@
 .apply-welcome-copy p {
     margin: 0;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
 }
 
@@ -51,7 +45,7 @@
     position: relative;
     width: 100%;
     overflow: hidden;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     aspect-ratio: 16 / 9;
     background: var(--slate);
@@ -75,7 +69,7 @@
     max-width: 1120px;
     margin: 56px auto 0;
     padding: 12px 16px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 10px;
     background: var(--white-tint-95);
     backdrop-filter: blur(8px);
@@ -106,19 +100,19 @@
     border-radius: 6px;
     color: var(--blue);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 0.8125rem;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .apply-jump-link:hover,
 .apply-jump-link:focus-visible {
-    border-color: var(--blue-tint-65);
+    border-color: var(--outline);
     background: var(--white);
 }
 
 .apply-jump-link.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 .apply-jump-link .jump-num {
@@ -135,7 +129,7 @@
     align-items: center;
     gap: 4px;
     padding: 3px;
-    border: 1px solid var(--blue-tint-65);
+    border: 1px solid var(--outline-soft);
     border-radius: 7px;
     background: var(--white);
 }
@@ -146,7 +140,7 @@
     border-radius: 5px;
     background: transparent;
     color: var(--blue);
-    font-size: 12px;
+    font-size: 0.75rem;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -158,8 +152,8 @@
 }
 
 .apply-filter-btn.active {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent-fill);
+    color: var(--on-accent);
 }
 
 /* Editorial Content Sections */
@@ -194,7 +188,7 @@
 .apply-flow p {
     margin: 0;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
     font-weight: 400;
 }
@@ -202,7 +196,7 @@
 .apply-lead {
     margin: 0;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.75;
     font-weight: 400;
 }
@@ -217,14 +211,14 @@
     margin: 0;
     color: var(--text);
     font-family: 'Inter', 'Segoe UI', sans-serif;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     font-weight: 600;
 }
 
 .apply-subnote {
     margin: -4px 0 2px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     color: var(--muted);
 }
 
@@ -235,7 +229,7 @@
     flex-direction: column;
     gap: 6px;
     color: var(--muted);
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.7;
 }
 
@@ -270,7 +264,7 @@
     align-items: end;
     gap: 12px;
     font-family: inherit;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     color: var(--blue);
     text-align: left;
@@ -283,7 +277,7 @@
     left: 0;
     right: 44px;
     bottom: 9px;
-    border-bottom: 2px dotted var(--blue-tint-65);
+    border-bottom: 2px dotted var(--outline);
     pointer-events: none;
     transition: border-color 0.2s ease;
 }
@@ -307,7 +301,7 @@
     position: relative;
     z-index: 1;
     color: var(--blue);
-    font-size: 14px;
+    font-size: 0.875rem;
     font-weight: 600;
     min-width: 34px;
     text-align: right;
@@ -316,12 +310,12 @@
 .apply-accordion-trigger:hover .apply-accordion-title,
 .apply-accordion-trigger:focus-visible .apply-accordion-title,
 .apply-accordion-item.open .apply-accordion-title {
-    color: var(--navy);
+    color: var(--hover-text);
 }
 
 .apply-accordion-trigger:hover .apply-accordion-action,
 .apply-accordion-trigger:focus-visible .apply-accordion-action {
-    color: var(--navy);
+    color: var(--hover-text);
     text-decoration: underline;
     text-underline-offset: 3px;
 }
@@ -362,7 +356,7 @@
     flex-direction: column;
     gap: 10px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
 }
 
@@ -377,7 +371,7 @@
 .apply-accordion-lead {
     margin: 0;
     color: var(--muted);
-    font-size: 15px !important;
+    font-size: 0.9375rem !important;
     line-height: 1.7 !important;
 }
 
@@ -388,7 +382,7 @@
     flex-direction: column;
     gap: 12px;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.7;
 }
 
@@ -407,7 +401,7 @@
 }
 
 .apply-note {
-    font-size: 15px !important;
+    font-size: 0.9375rem !important;
     line-height: 1.7 !important;
     color: var(--muted);
 }
@@ -417,14 +411,14 @@
     flex-direction: column;
     gap: 14px;
     padding: 20px 24px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
     background: var(--white-tint-95);
 }
 
 .apply-footnotes .apply-note {
     margin: 0;
-    font-size: 14px !important;
+    font-size: 0.875rem !important;
     line-height: 1.7 !important;
     color: var(--muted);
 }
@@ -439,7 +433,7 @@
 
 .apply-statement-heading {
     margin: 0;
-    font-size: 16px !important;
+    font-size: 1rem !important;
     line-height: 1.5 !important;
     font-weight: 600 !important;
     color: var(--text) !important;
@@ -453,14 +447,14 @@
     display: flex;
     flex-direction: column;
     gap: 2px;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.55;
     color: var(--muted);
 }
 
 .apply-contact-block p {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.55;
 }
 
@@ -482,7 +476,7 @@
 
 .apply-inline-link:hover,
 .apply-inline-link:focus-visible {
-    color: var(--navy);
+    color: var(--hover-text);
 }
 
 @media (max-width: 1120px) {

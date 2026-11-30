@@ -20,6 +20,11 @@ function initUtilityStickyNavigation() {
 
     if (!navBar && !jumpLinks.length && !filterButtons.length) return;
 
+    /* A filter button's value: data-utility-filter, data-filter, data-category, or its label */
+    const filterValue = (btn) =>
+        (btn.dataset.utilityFilter || btn.dataset.filter || btn.dataset.category || btn.textContent || 'all').trim().toLowerCase();
+    const isAllValue = (value) => value === 'all' || value.startsWith('all ');
+
     const topbar = document.querySelector('.topbar');
     function updateTopbarOffset() {
         if (!topbar || !navBar) return;
@@ -38,7 +43,7 @@ function initUtilityStickyNavigation() {
 
             event.preventDefault();
             if (targetSection.hidden) {
-                const allBtn = filterButtons.find((b) => (b.dataset.filter || '').toLowerCase() === 'all' || b.textContent.trim().toLowerCase().startsWith('all'));
+                const allBtn = filterButtons.find((b) => isAllValue(filterValue(b)));
                 if (allBtn) allBtn.click();
             }
 
@@ -65,8 +70,8 @@ function initUtilityStickyNavigation() {
     /* Category Filter Pills (Visit & Contact - matches data-filter, data-category, section id, or label) */
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const rawFilter = (btn.dataset.filter || btn.dataset.category || btn.textContent || 'all').trim().toLowerCase();
-            const isAll = rawFilter === 'all' || rawFilter.startsWith('all ');
+            const rawFilter = filterValue(btn);
+            const isAll = isAllValue(rawFilter);
 
             filterButtons.forEach((b) => {
                 const isSelected = b === btn;
@@ -80,14 +85,12 @@ function initUtilityStickyNavigation() {
                     return;
                 }
 
-                const tokens = `${section.dataset.category || ''} ${section.dataset.categories || ''} ${section.dataset.filter || ''} ${section.id || ''}`
+                /* A section matches when its id equals the filter, or the filter is listed in its data-categories */
+                const categories = `${section.dataset.categories || ''} ${section.dataset.category || ''}`
                     .toLowerCase()
-                    .split(/[\s,_-]+/)
+                    .split(/[\s,]+/)
                     .filter(Boolean);
-
-                const labelText = (section.querySelector('.section-label')?.textContent || '').toLowerCase();
-                const matches = tokens.includes(rawFilter) || labelText.includes(rawFilter);
-                section.hidden = !matches;
+                section.hidden = !(section.id.toLowerCase() === rawFilter || categories.includes(rawFilter));
             });
 
             jumpLinks.forEach((link) => {
@@ -238,6 +241,7 @@ function initNewsletterForm() {
     if (!form) return;
 
     const feedback = form.querySelector('.newsletter-feedback') || document.getElementById('newsletter-feedback');
+    const alumFields = initNewsletterAlumFields(form);
 
     form.addEventListener('submit', (event) => {
         event.preventDefault();
@@ -251,6 +255,21 @@ function initNewsletterForm() {
             showFeedback('Please enter a valid email address to subscribe.', true);
             if (emailInput) emailInput.focus();
             return;
+        }
+
+        /* Graduation details are only collected (and required) from alumni */
+        if (alumFields && alumFields.isAlum()) {
+            const year = Number(alumFields.year.value);
+            if (!/^\d{4}$/.test(alumFields.year.value) || year < 1869 || year > new Date().getFullYear()) {
+                showFeedback('Please enter your four-digit graduation year.', true);
+                alumFields.year.focus();
+                return;
+            }
+            if (!alumFields.area.value) {
+                showFeedback('Please select the area you graduated from.', true);
+                alumFields.area.focus();
+                return;
+            }
         }
 
         if (listChecks.length > 0 && !listChecks.some((cb) => cb.checked)) {
@@ -277,181 +296,147 @@ function initNewsletterForm() {
     }
 }
 
+/* Graduation year & area are available only when "Are you an alum?" is Yes */
+function initNewsletterAlumFields(form) {
+    const radios = Array.from(form.querySelectorAll('input[name="isAlum"]'));
+    const wrap = form.querySelector('#newsletter-alum-details');
+    const year = form.querySelector('#newsletter-grad-year');
+    const area = form.querySelector('#newsletter-grad-area');
+    const hint = form.querySelector('#newsletter-alum-hint');
+    if (!radios.length || !wrap || !year || !area) return null;
+
+    const notAlumOption = Array.from(area.options).find((option) => option.value === 'Not an Alum');
+    const isAlum = () => radios.some((radio) => radio.checked && radio.value === 'yes');
+
+    function sync() {
+        const alum = isAlum();
+        wrap.classList.toggle('is-unavailable', !alum);
+        year.disabled = !alum;
+        area.disabled = !alum;
+        if (hint) hint.hidden = alum;
+
+        if (notAlumOption) notAlumOption.disabled = alum;
+        if (alum) {
+            if (area.value === 'Not an Alum') area.value = '';
+        } else {
+            year.value = '';
+            area.value = 'Not an Alum';
+        }
+    }
+
+    year.addEventListener('input', () => {
+        year.value = year.value.replace(/\D/g, '').slice(0, 4);
+    });
+    radios.forEach((radio) => radio.addEventListener('change', sync));
+    form.addEventListener('reset', () => setTimeout(sync, 0));
+    sync();
+
+    return { isAlum, year, area };
+}
+
 /* --------------------------------------------------------------------------
-   4. Settings Auto-Save & Reset Defaults Controller (settings.html)
+   4. Settings Page Controller (settings.html)
+   Reads and writes ONLY through the global preference API in script.js
+   (getYaleSoAPreferences / saveYaleSoAPreferences), so every change applies
+   to the whole site and is remembered on every page.
    -------------------------------------------------------------------------- */
 function initSettingsAutoSave() {
     const panel = document.querySelector('.settings-panel');
     if (!panel) return;
 
-    const PRIMARY_KEY = 'yale_art_settings';
-    const SECONDARY_KEY = 'yaleArtPreferences';
-    const statusEl = document.getElementById('settings-status');
-    const resetBtn = document.getElementById('settings-reset-btn') || document.getElementById('reset-settings-btn');
+    const api = {
+        get: window.getYaleSoAPreferences,
+        save: window.saveYaleSoAPreferences,
+        defaults: window.getYaleSoADefaultPreferences
+    };
+    if (typeof api.get !== 'function' || typeof api.save !== 'function') return;
 
-    const defaults = {
-        fontScale: 'default',
-        theme: 'light',
-        accent: 'blue',
-        highContrast: false,
-        underlineLinks: false,
-        reduceMotion: false,
-        language: 'en',
-        showAnnouncement: true,
-        showEventNotice: true
+    const statusEl = document.getElementById('settings-status');
+    const resetBtn = document.getElementById('settings-reset-btn');
+    const langSelect = document.getElementById('setting-language');
+    const IDLE_MESSAGE = 'All preferences save automatically to this browser.';
+
+    /* Segmented button groups: the data attribute on each button holds its value */
+    const SEGMENTS = [
+        { attr: 'data-setting-font', key: 'fontScale' },
+        { attr: 'data-setting-theme', key: 'theme' },
+        { attr: 'data-setting-accent', key: 'accent' }
+    ];
+
+    /* Toggle switches: checkbox id -> preference key */
+    const TOGGLES = {
+        'setting-high-contrast': 'highContrast',
+        'setting-reduce-motion': 'reduceMotion',
+        'setting-underline-links': 'underlineLinks',
+        'setting-announcements': 'announcements',
+        'setting-events': 'events'
     };
 
-    function getPrefs() {
-        try {
-            const rawA = JSON.parse(localStorage.getItem(PRIMARY_KEY) || '{}');
-            const rawB = JSON.parse(localStorage.getItem(SECONDARY_KEY) || '{}');
-            return Object.assign({}, defaults, rawB, rawA);
-        } catch (err) {
-            return Object.assign({}, defaults);
-        }
-    }
-
-    function applyToDocument(prefs) {
-        const root = document.documentElement;
-        root.dataset.fontScale = prefs.fontScale || 'default';
-        root.dataset.theme = prefs.theme || 'light';
-        root.dataset.accent = prefs.accent || 'blue';
-        root.dataset.highContrast = String(Boolean(prefs.highContrast));
-        root.dataset.underlineLinks = String(Boolean(prefs.underlineLinks));
-        root.dataset.reduceMotion = String(Boolean(prefs.reduceMotion));
-
-        if (typeof window.applySitePreferences === 'function') {
-            window.applySitePreferences(prefs);
-        }
-        if (typeof window.applySiteLanguage === 'function' && prefs.language) {
-            window.applySiteLanguage(prefs.language);
-        }
-        window.dispatchEvent(new CustomEvent('yaleArtPreferencesChanged', { detail: prefs }));
-    }
-
-    function resolveGroupKey(group) {
-        const raw = (group.dataset.setting || group.dataset.pref || group.dataset.key || group.id || '').toLowerCase();
-        if (raw.includes('font') || raw.includes('size') || raw.includes('scale')) return 'fontScale';
-        if (raw.includes('theme') || raw.includes('mode')) return 'theme';
-        if (raw.includes('accent') || raw.includes('color')) return 'accent';
-
-        /* Fallback: infer from button values */
-        const vals = Array.from(group.querySelectorAll('.settings-seg-btn')).map((b) => (b.dataset.value || b.textContent).trim().toLowerCase());
-        if (vals.includes('small') || vals.includes('large')) return 'fontScale';
-        if (vals.includes('dark')) return 'theme';
-        if (vals.includes('orange')) return 'accent';
-        return null;
-    }
-
-    function resolveToggleKey(input) {
-        const raw = (input.dataset.setting || input.dataset.pref || input.name || input.id || '').toLowerCase();
-        if (raw.includes('contrast')) return 'highContrast';
-        if (raw.includes('underline')) return 'underlineLinks';
-        if (raw.includes('motion')) return 'reduceMotion';
-        if (raw.includes('announcement')) return 'showAnnouncement';
-        if (raw.includes('event')) return 'showEventNotice';
-        return null;
-    }
-
-    function syncUIControls(prefs) {
-        panel.querySelectorAll('.settings-segmented').forEach((group) => {
-            const key = resolveGroupKey(group);
-            if (!key) return;
-            const currentVal = String(prefs[key]).toLowerCase();
-
-            group.querySelectorAll('.settings-seg-btn').forEach((btn) => {
-                const btnVal = (btn.dataset.value || btn.textContent).trim().toLowerCase();
-                const isActive = btnVal === currentVal;
-                btn.classList.toggle('active', isActive);
-                btn.setAttribute('aria-pressed', String(isActive));
+    function syncControls(prefs) {
+        SEGMENTS.forEach(({ attr, key }) => {
+            panel.querySelectorAll(`[${attr}]`).forEach((btn) => {
+                const active = btn.getAttribute(attr) === String(prefs[key]);
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', String(active));
             });
         });
 
-        panel.querySelectorAll('.settings-switch input[type="checkbox"]').forEach((input) => {
-            const key = resolveToggleKey(input);
-            if (key && key in prefs) {
-                input.checked = Boolean(prefs[key]);
-            }
+        Object.entries(TOGGLES).forEach(([id, key]) => {
+            const input = document.getElementById(id);
+            if (!input) return;
+            input.checked = Boolean(prefs[key]);
+            input.setAttribute('aria-checked', String(Boolean(prefs[key])));
         });
 
-        const langSelect = panel.querySelector('select');
-        if (langSelect && prefs.language) {
+        if (langSelect && langSelect.value !== prefs.language) {
             langSelect.value = prefs.language;
         }
     }
 
-    function commitPrefs(prefs, message) {
-        try {
-            const serialized = JSON.stringify(prefs);
-            localStorage.setItem(PRIMARY_KEY, serialized);
-            localStorage.setItem(SECONDARY_KEY, serialized);
-        } catch (err) {
-            /* Ignore restricted storage errors */
-        }
-
-        applyToDocument(prefs);
-
-        if (statusEl) {
-            statusEl.textContent = message || 'Saved automatically.';
-            statusEl.classList.remove('is-dirty');
-            statusEl.classList.add('is-saved');
-            clearTimeout(statusEl._saveTimer);
-            statusEl._saveTimer = setTimeout(() => {
-                statusEl.classList.remove('is-saved');
-                statusEl.textContent = 'All preferences save automatically to this browser.';
-            }, 1800);
-        }
+    function flashStatus(message) {
+        if (!statusEl) return;
+        statusEl.textContent = message;
+        statusEl.classList.add('is-saved');
+        clearTimeout(statusEl._saveTimer);
+        statusEl._saveTimer = setTimeout(() => {
+            statusEl.classList.remove('is-saved');
+            statusEl.textContent = IDLE_MESSAGE;
+        }, 1800);
     }
 
-    const initialPrefs = getPrefs();
-    syncUIControls(initialPrefs);
-    applyToDocument(initialPrefs);
+    function commit(patch, message) {
+        syncControls(api.save(patch));
+        flashStatus(message || 'Preference saved automatically.');
+    }
 
-    panel.querySelectorAll('.settings-seg-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const group = btn.closest('.settings-segmented');
-            if (!group) return;
-
-            group.querySelectorAll('.settings-seg-btn').forEach((b) => {
-                const active = b === btn;
-                b.classList.toggle('active', active);
-                b.setAttribute('aria-pressed', String(active));
-            });
-
-            const key = resolveGroupKey(group);
-            const value = (btn.dataset.value || btn.textContent).trim().toLowerCase();
-            if (key && value) {
-                const prefs = getPrefs();
-                prefs[key] = value;
-                commitPrefs(prefs, 'Preference saved automatically.');
-            }
+    SEGMENTS.forEach(({ attr, key }) => {
+        panel.querySelectorAll(`[${attr}]`).forEach((btn) => {
+            btn.addEventListener('click', () => commit({ [key]: btn.getAttribute(attr) }));
         });
     });
 
-    panel.querySelectorAll('.settings-switch input[type="checkbox"]').forEach((input) => {
-        input.addEventListener('change', () => {
-            const key = resolveToggleKey(input);
-            if (!key) return;
-            const prefs = getPrefs();
-            prefs[key] = input.checked;
-            commitPrefs(prefs, 'Preference saved automatically.');
-        });
+    Object.entries(TOGGLES).forEach(([id, key]) => {
+        const input = document.getElementById(id);
+        if (!input) return;
+        input.addEventListener('change', () => commit({ [key]: input.checked }));
     });
 
-    const langSelect = panel.querySelector('select');
     if (langSelect) {
         langSelect.addEventListener('change', () => {
-            const prefs = getPrefs();
-            prefs.language = langSelect.value;
-            commitPrefs(prefs, 'Display language saved automatically.');
+            /* manualLanguage stops the automatic location-based language switch from overriding the choice */
+            commit({ language: langSelect.value, manualLanguage: true }, 'Display language saved automatically.');
         });
     }
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
-            const fresh = Object.assign({}, defaults);
-            syncUIControls(fresh);
-            commitPrefs(fresh, 'Preferences reset to defaults.');
+            const fresh = typeof api.defaults === 'function' ? api.defaults() : {};
+            commit(fresh, 'Preferences reset to defaults.');
         });
     }
+
+    /* Keep the controls correct if preferences change elsewhere (e.g. automatic language detection) */
+    window.addEventListener('yaleSoAPreferencesChanged', (event) => syncControls(event.detail || api.get()));
+
+    syncControls(api.get());
 }

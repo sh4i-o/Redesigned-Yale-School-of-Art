@@ -5,7 +5,7 @@
 .faculty-page-heading {
     margin: 0 0 12px;
     font-family: 'Newsreader', Georgia, serif;
-    font-size: clamp(32px, 4vw, 44px);
+    font-size: clamp(2rem, 4vw, 2.75rem);
     line-height: 1.15;
     font-weight: 400;
     color: var(--blue);
@@ -21,9 +21,9 @@
     flex-direction: column;
     gap: 12px;
     padding: 14px 16px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 10px;
-    background: #fffffff2;
+    background: var(--white-tint-95);
     backdrop-filter: blur(8px);
     box-shadow: 0 6px 20px rgba(0, 53, 107, 0.08);
 }
@@ -46,7 +46,7 @@
     background: transparent;
     color: var(--blue);
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 500;
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
@@ -54,14 +54,14 @@
 
 .faculty-pill:hover,
 .faculty-pill:focus-visible {
-    border-color: var(--blue-tint-65);
+    border-color: var(--outline);
     background: var(--white);
 }
 
 .faculty-pill.active {
-    background: var(--blue);
+    background: var(--accent-fill);
     border-color: var(--blue);
-    color: var(--white);
+    color: var(--on-accent);
 }
 
 .faculty-search-box {
@@ -92,7 +92,7 @@
     background: var(--cream);
     color: var(--text);
     font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     outline: none;
     transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -127,7 +127,7 @@
 .faculty-section-desc {
     margin: 0 0 10px;
     font-family: 'Inter', sans-serif;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--muted);
 }
@@ -135,7 +135,7 @@
 .faculty-subtier-heading {
     margin: 15px 0 0;
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
     font-weight: 600;
     letter-spacing: 1px;
     text-transform: uppercase;
@@ -146,42 +146,9 @@
     margin-top: 28px;
 }
 
-.program-faculty-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px 24px;
-    margin-top: 4px;
-}
-
-.program-faculty-card {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 16px 18px;
-    border: 1px solid var(--blue-tint-15);
-    border-radius: 8px;
-    background: var(--white);
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.program-faculty-card:hover,
-.program-faculty-card:focus-visible {
-    border-color: var(--blue);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 33, 69, 0.06);
-}
-
-.program-faculty-name {
-    font-family: 'Newsreader', Georgia, serif;
-    font-size: 19px;
-    line-height: 1.25;
-    color: var(--blue);
-}
-
 .program-faculty-role {
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 0.8125rem;
     line-height: 1.45;
     color: var(--muted);
 }
@@ -204,14 +171,14 @@
     flex-direction: column;
     gap: 14px;
     padding: 20px 24px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 8px;
-    background: #fffffff2;
+    background: var(--white-tint-95);
 }
 
 .faculty-footnotes .faculty-note {
     margin: 0;
-    font-size: 14px;
+    font-size: 0.875rem;
     line-height: 1.7;
     color: var(--muted);
 }
@@ -223,7 +190,7 @@
 
 .faculty-note-card {
     padding: 32px 36px;
-    border: 1px solid var(--blue);
+    border: 1px solid var(--outline);
     border-radius: 10px;
     background: transparent;
 }
@@ -236,7 +203,7 @@
 .faculty-note-lead {
     max-width: 780px;
     margin: 0 auto 24px;
-    font-size: 15px;
+    font-size: 0.9375rem;
     line-height: 1.65;
     color: var(--text);
     text-align: center;
@@ -255,14 +222,14 @@
 .faculty-tier-item dt {
     margin: 0 0 6px;
     font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     font-weight: 600;
     color: var(--blue);
 }
 
 .faculty-tier-item dd {
     margin: 0;
-    font-size: 13.5px;
+    font-size: 0.8438rem;
     line-height: 1.55;
     color: var(--muted);
 }
@@ -280,7 +247,7 @@
     background: var(--white);
     text-align: center;
     color: var(--muted);
-    font-size: 15px;
+    font-size: 0.9375rem;
 }
 
 @media (min-width: 1121px) {
@@ -313,4 +280,19 @@
     .faculty-note-card {
         padding: 20px;
     }
+}
+
+/* Directory search: replace the browser's bold cancel (x) with the minimal clear button */
+#faculty-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+    display: none;
+}
+
+#faculty-search-input {
+    padding-right: 44px;
+}
+
+.faculty-search-box .search-clear-btn {
+    top: calc(50% + 6px);
 }

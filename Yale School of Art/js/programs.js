@@ -255,14 +255,6 @@ const PROGRAM_GALLERIES = {
     }
 };
 
-function escapeHtml(str) {
-    return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-}
-
 function renderFormattedCaption(containerEl, item, isFacility) {
     if (!containerEl || !item) return;
 
