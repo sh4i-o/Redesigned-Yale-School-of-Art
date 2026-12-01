@@ -197,6 +197,11 @@
     margin: 72px auto 0;
 }
 
+.program-details-section .program-gallery-section {
+    margin-top: 32px;
+    margin-bottom: 32px;
+}
+
 .program-two-col {
     display: flex;
     flex-direction: column;
@@ -917,6 +922,11 @@
 }
 
 @media (max-width: 560px) {
+    .program-details-section .program-gallery-section {
+        margin-bottom: 32px;
+    }
+
+    
     .program-faculty-grid {
         grid-template-columns: 1fr;
     }

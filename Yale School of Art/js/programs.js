@@ -92,6 +92,37 @@ const PROGRAM_GALLERIES = {
                     },
                 ]
             },
+            lectures: {
+                label: 'Artist Lectures',
+                count: 5,
+                items: [
+                    { 
+                        src: '../assets/dickinson.webp',
+                        alt: 'Jessica Dickinson',
+                        name: ['Jessica Dickinson', 'Visiting Artist Lecture in Painting & Printmaking', 'March 5, 2027'],
+                    },
+                    { 
+                        src: '../assets/galindo.webp',
+                        alt: 'Regina José Galindo',
+                        name: ['Regina José Galindo', 'Visiting Artist Lecture in Sculpture', 'December 4, 2026'],
+                    },
+                    { 
+                        src: '../assets/sharlet.webp',
+                        alt: 'Jeff Sharlet',
+                        name: ['Jeff Sharlet', 'Visiting Artist Lecture in Photography', 'November 18, 2026'],
+                    },
+                    {
+                        src: '../assets/soto.webp',
+                        alt: 'Edra Soto',
+                        name: ['Edra Soto', 'Visiting Artist Lecture in Sculpture', 'November 13, 2026'],
+                    },
+                    {
+                        src: '../assets/eisenman-zammiello.webp',
+                        alt: 'Nicole Eisenman and Craig Zammiello',
+                        name: ['Nicole Eisenman and Craig Zammiello', 'An artist-printmaker and master printer in conversation', 'November 12, 2026'],
+                    },
+                ]
+            },
         }
     },
     gd: {

@@ -396,6 +396,44 @@ async function detectLocationLanguageForVPN() {
     }
 }
 
+// ==========================================================================
+// Accent-matched crest
+// Orange accent -> orange-school-crest.webp in the header, footer and browser tab.
+// Blue accent   -> blue-school-crest.webp. Light, dark and high contrast do not matter.
+// Runs on every page (this file is on all of them), so no other HTML needs editing.
+// ==========================================================================
+
+const CREST_FILE_PATTERN = /(blue|orange)-school-crest\.webp/;
+
+function applyAccentCrest(accent) {
+    const wanted = accent === 'orange' ? 'orange' : 'blue';
+    const swap = (url) => url.replace(CREST_FILE_PATTERN, `${wanted}-school-crest.webp`);
+
+    // Header and footer crests
+    document.querySelectorAll('img[src*="-school-crest.webp"]').forEach((img) => {
+        const current = img.getAttribute('src') || '';
+        const next = swap(current);
+        if (next === current) return;
+
+        if (wanted === 'orange') {
+            // If the orange file is missing, fall back to the blue crest instead of a broken image
+            img.addEventListener('error', () => img.setAttribute('src', current), { once: true });
+        }
+        img.setAttribute('src', next);
+    });
+
+    // Browser tab icon (the link is replaced so every browser refreshes the icon)
+    document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => {
+        const current = link.getAttribute('href') || '';
+        const next = swap(current);
+        if (next === current) return;
+
+        const fresh = link.cloneNode();
+        fresh.setAttribute('href', next);
+        link.replaceWith(fresh);
+    });
+}
+
 window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
     const prefs = readPrefs();
     const root = document.documentElement;
@@ -419,6 +457,9 @@ window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
     } else {
         delete root.dataset.accent;
     }
+
+    // Crest follows the accent (orange crest only when the accent is orange)
+    applyAccentCrest(prefs.accent);
 
     // Accessibility toggles
     root.dataset.highContrast = String(prefs.highContrast);
@@ -899,6 +940,8 @@ const siteContentIndex = [
     ["Departmental Shops & Labs", "Facilities", "../html/facilities.html", "facility studio workshop"],
     ["Administration", "Facilities", "../html/facilities.html", "facility studio workshop"]
 ];
+
+// </generated-search-index>
 
 // Combined index used by the search drawer (page-level entries first)
 const fullSearchIndex = siteIndex
