@@ -1012,7 +1012,7 @@ blockquote {
 }
 
 /* ==========================================================================
-   Site-Wide Themes & WCAG 2.1 AA Accessibility Preferences (settings.html)
+   Site-Wide Themes & WCAG 2.2 AA Accessibility Preferences (settings.html)
    ========================================================================== */
 
 /* Text Size Scaling */
@@ -1300,6 +1300,9 @@ html[data-theme="dark"] [class*="-filter-bar"] {
 
 .facility-cap-line {
     color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    line-height: 1.45;
 }
 
 .facility-cap-hours {
@@ -1503,8 +1506,8 @@ html[data-theme="dark"] [class*="-filter-bar"] {
     transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.program-faculty-card:hover,
-.program-faculty-card:focus-visible {
+a.program-faculty-card:hover,
+a.program-faculty-card:focus-visible {
     border-color: var(--blue);
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 33, 69, 0.06);
@@ -2236,4 +2239,28 @@ html.no-transitions *,
 html.no-transitions *::before,
 html.no-transitions *::after {
     transition: none !important;
+}
+
+.program-lightbox-panel {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.program-lightbox-panel .program-lightbox-topbar,
+.program-lightbox-panel .program-lightbox-stage,
+.program-lightbox-panel .program-lightbox-caption {
+    flex-shrink: 0;
+}
+
+.program-lightbox-panel .program-lightbox-media {
+    height: 56vh;
+}
+
+.program-lightbox-panel .program-lightbox-media img {
+    max-height: calc(56vh - 24px);
+}
+
+.program-lightbox-panel .program-lightbox-caption {
+    margin-top: 6px;
+    padding-bottom: 4px;
 }

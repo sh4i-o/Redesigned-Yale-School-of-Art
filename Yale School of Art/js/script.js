@@ -138,12 +138,67 @@ const DEFAULT_SOA_NEWS = [
     }
 ];
 
+// ==========================================================================
+// New Haven (Eastern Time) clock
+// The single source of truth for "today", "now" and open/closed status on every
+// page, no matter which time zone the visitor's own device is set to.
+// ==========================================================================
+
+const NEW_HAVEN_TIME_ZONE = 'America/New_York';
+
+function getNewHavenNow(date = new Date()) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: NEW_HAVEN_TIME_ZONE,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        weekday: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23'
+    }).formatToParts(date);
+
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const weekdayIndex = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const hour = Number(map.hour) % 24;
+    const minute = Number(map.minute);
+
+    const formattedClock = new Intl.DateTimeFormat('en-US', {
+        timeZone: NEW_HAVEN_TIME_ZONE,
+        weekday: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+    }).format(date);
+
+    return {
+        year: Number(map.year),
+        monthIndex: Number(map.month) - 1,   // 0 = January
+        date: Number(map.day),               // day of the month
+        day: weekdayIndex[map.weekday] ?? 0, // day of the week, 0 = Sunday
+        minutesSinceMidnight: hour * 60 + minute,
+        iso: `${map.year}-${map.month}-${map.day}`,
+        formattedClock
+    };
+}
+
+// Clock times get an "ET" label (e.g. "5:00 PM" -> "5:00 PM ET"); descriptive times such as "All Day" are left alone
+function formatEventTimeET(time) {
+    const text = String(time ?? '').trim();
+    if (!/^\d{1,2}(:\d{2})?\s*(am|pm)\b/i.test(text)) return text;
+    return `${text.replace(/\s*\b(EST|EDT|ET)\b\.?/i, '')} ET`;
+}
+
+const NOTICE_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+// "2026-11-04" -> "November 04, 2026"
+function formatFullNoticeDate(isoStr) {
+    const [y, m, d] = String(isoStr).split('-').map(Number);
+    return `${NOTICE_MONTH_NAMES[m - 1]} ${String(d).padStart(2, '0')}, ${y}`;
+}
+
 function getTodayIsoLocal() {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = String(now.getMonth() + 1).padStart(2, '0');
-    const d = String(now.getDate()).padStart(2, '0');
-    return `${y}-${m}-${d}`;
+    return getNewHavenNow().iso; // "today" is New Haven's today (ET), not the visitor's device date
 }
 
 function formatShortNoticeDate(isoStr) {
@@ -199,7 +254,7 @@ function applyGlobalNotificationBars(prefs) {
             bar.setAttribute('role', 'region');
             bar.setAttribute('aria-label', 'Latest school announcement');
             bar.innerHTML = `
-                <span><strong>Announcement (${escapeHtml(latestStory.displayDate || formatShortNoticeDate(latestStory.date))}):</strong> ${escapeHtml(latestStory.title)}</span>
+                <span><strong>Announcement (${escapeHtml(formatFullNoticeDate(latestStory.date))}):</strong> ${escapeHtml(latestStory.title)}</span>
                 <a href="../html/news.html?story=${encodeURIComponent(latestStory.id)}">Read story →</a>
             `;
             header.prepend(bar);
@@ -222,7 +277,7 @@ function applyGlobalNotificationBars(prefs) {
         if (nextEvent) {
             const isToday = nextEvent.date === todayIso;
             const dateBadge = isToday ? 'Today' : formatShortNoticeDate(nextEvent.date);
-            const metaText = [nextEvent.time, nextEvent.location].filter(Boolean).join(' · ');
+            const metaText = [formatEventTimeET(nextEvent.time), nextEvent.location].filter(Boolean).join(' · ');
 
             eventBar.innerHTML = `
                 <span><strong>Upcoming Event (${escapeHtml(dateBadge)}):</strong> ${escapeHtml(nextEvent.title)}${metaText ? ` — ${escapeHtml(metaText)}` : ''}</span>

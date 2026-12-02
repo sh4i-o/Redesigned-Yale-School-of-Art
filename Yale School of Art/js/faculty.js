@@ -249,12 +249,11 @@ function escapeFacultyHtml(str) {
 }
 
 function renderFacultyCard(person) {
-    const href = person.url || 'https://art.yale.edu/people/faculty-and-staff';
     return `
-        <a class="program-faculty-card" href="${escapeFacultyHtml(href)}" target="_blank" rel="noopener noreferrer">
+        <div class="program-faculty-card">
             <span class="program-faculty-name">${escapeFacultyHtml(person.name)}</span>
             <span class="program-faculty-role">${escapeFacultyHtml(person.role)}</span>
-        </a>
+        </div>
     `;
 }
 

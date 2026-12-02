@@ -996,3 +996,91 @@
         font-size: 0.75rem;
     }
 }
+
+/* ==========================================================================
+   Calendar toolbar: month arrows, Today and Filters always share ONE line
+   ========================================================================== */
+#calendar-toolbar {
+    flex-wrap: nowrap;
+    gap: 10px;
+}
+
+#calendar-toolbar .cal-month-controls {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+#calendar-toolbar .cn-filter-controls {
+    flex: 0 0 auto;
+    width: auto;
+    margin-left: 0;
+}
+
+#calendar-toolbar .cal-nav-btn {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 768px) {
+    #calendar-toolbar {
+        gap: 8px;
+    }
+
+    #calendar-toolbar .cal-month-controls {
+        gap: 6px;
+    }
+
+    #calendar-toolbar .cal-month-heading {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+        line-height: 1.15;
+        white-space: normal;   /* "December 2026" may wrap to two lines instead of pushing the buttons away */
+    }
+
+    #calendar-toolbar .cn-filter-controls {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 560px) {
+    #calendar-toolbar .cal-nav-btn,
+    #calendar-toolbar .cal-today-btn,
+    #calendar-toolbar .cn-filter-toggle {
+        height: 34px;
+    }
+
+    #calendar-toolbar .cal-nav-btn {
+        width: 34px;
+    }
+
+    #calendar-toolbar .cal-today-btn,
+    #calendar-toolbar .cn-filter-toggle {
+        padding: 0 10px;
+        font-size: 0.75rem;
+    }
+
+    #calendar-toolbar .cn-filter-toggle {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 380px) {
+    #calendar-toolbar {
+        gap: 6px;
+    }
+
+    #calendar-toolbar .cal-nav-btn {
+        width: 30px;
+        height: 30px;
+    }
+
+    #calendar-toolbar .cal-today-btn,
+    #calendar-toolbar .cn-filter-toggle {
+        height: 30px;
+        padding: 0 8px;
+    }
+
+    #calendar-toolbar .cn-caret {
+        display: none;
+    }
+}

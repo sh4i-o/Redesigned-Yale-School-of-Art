@@ -603,9 +603,19 @@
 }
 
 .history-lightbox-topbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
+}
+
+.history-lightbox-counter {
+    grid-column: 2;
+    text-align: center;
+}
+
+.history-lightbox-close {
+    grid-column: 3;
+    justify-self: end;
 }
 
 .history-lightbox-counter {

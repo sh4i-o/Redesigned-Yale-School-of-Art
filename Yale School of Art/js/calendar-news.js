@@ -967,6 +967,12 @@ function formatLongDate(isoStr) {
     return `${weekday}, ${month} ${day}, ${dt.getFullYear()}`;
 }
 
+// "2026-11-04" -> "November 04, 2026" (used for every news date)
+function formatFullMonthDate(isoStr) {
+    const dt = parseIsoDate(isoStr);
+    return `${MONTH_NAMES[dt.getMonth()]} ${String(dt.getDate()).padStart(2, '0')}, ${dt.getFullYear()}`;
+}
+
 function formatShortMonthDate(isoStr) {
     const dt = parseIsoDate(isoStr);
     const fullMonth = MONTH_NAMES[dt.getMonth()];
@@ -1071,8 +1077,8 @@ function initCalendarPage() {
     const eventsListEl = document.getElementById('cal-events-list');
     const activeSummaryEl = document.getElementById('cal-active-summary');
 
-    const now = new Date();
-    const todayIso = toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+    // "Today" follows New Haven time (ET) so the calendar matches Facilities and the rest of the site
+    const todayIso = getNewHavenNow().iso;
 
     const params = new URLSearchParams(window.location.search);
     const paramDate = params.get('date');
@@ -1166,7 +1172,7 @@ function initCalendarPage() {
                     <div class="cal-meta-field">
                         <span class="cn-meta-kicker">Event Title</span>
                         <p class="cal-meta-value is-title">${evt.title}</p>
-                        <p class="cal-meta-sub">${evt.time} · ${evt.location}</p>
+                        <p class="cal-meta-sub">${formatEventTimeET(evt.time)} · ${evt.location}</p>
                         <p class="cal-meta-sub">${evt.description}</p>
                     </div>
 
@@ -1335,9 +1341,10 @@ function initCalendarPage() {
     });
 
     todayBtn?.addEventListener('click', () => {
-        selectedIso = todayIso;
-        viewYear = now.getFullYear();
-        viewMonth = now.getMonth();
+        const etToday = getNewHavenNow();
+        selectedIso = etToday.iso;
+        viewYear = etToday.year;
+        viewMonth = etToday.monthIndex;
         renderCalendarGrid();
     });
 
@@ -1440,7 +1447,7 @@ function initNewsPage() {
             modalImage.src = story.image;
             modalImage.alt = story.imageAlt;
         }
-        if (modalDate) modalDate.textContent = story.displayDate;
+        if (modalDate) modalDate.textContent = formatFullMonthDate(story.date);
         if (modalDepartment) modalDepartment.textContent = story.department;
         if (modalTitle) modalTitle.textContent = story.title;
         if (modalCopy) {
@@ -1448,7 +1455,7 @@ function initNewsPage() {
         }
         if (modalActions) {
             modalActions.innerHTML = story.relatedEventDate
-                ? `<a class="cn-cross-link" href="../html/calendar.html?date=${encodeURIComponent(story.relatedEventDate)}">View Related Event on Calendar (${formatShortMonthDate(story.relatedEventDate)}) →</a>`
+                ? `<a class="cn-cross-link" href="../html/calendar.html?date=${encodeURIComponent(story.relatedEventDate)}">View Related Event on Calendar (${formatFullMonthDate(story.relatedEventDate)}) →</a>`
                 : '';
         }
 
@@ -1506,7 +1513,7 @@ function initNewsPage() {
                                 ${item.title}
                             </button>
                         </h3>
-                        <p class="news-card-date">${item.displayDate}</p>
+                        <p class="news-card-date">${formatFullMonthDate(item.date)}</p>
                         <p class="news-card-excerpt">${item.shortDescription}</p>
                         ${item.relatedEventDate ? `
                             <a class="cn-cross-link" href="../html/calendar.html?date=${encodeURIComponent(item.relatedEventDate)}">

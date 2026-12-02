@@ -193,16 +193,30 @@ function getAllFacilityItems() {
     return Object.keys(FACILITY_COLLECTIONS).flatMap((key) => buildCategoryItems(key));
 }
 
+// Turns a single value or a list into a clean list of non-empty lines
+function toLineList(value) {
+    return (Array.isArray(value) ? value : [value])
+        .map((line) => String(line ?? '').trim())
+        .filter(Boolean);
+}
+
 function renderFacilityCaption(containerEl, item, showCategory) {
     if (!containerEl || !item) return;
 
-    containerEl.innerHTML = `
-        ${showCategory ? `<span class="facility-cap-category">${escapeFacilityHtml(item.category)}</span>` : ''}
-        <span class="facility-cap-name">${escapeFacilityHtml(item.name)}</span>
-        <span class="facility-cap-line">${escapeFacilityHtml(item.location)}</span>
-        <span class="facility-cap-line">${escapeFacilityHtml(item.address)}</span>
-        <span class="facility-cap-hours">${escapeFacilityHtml(item.hours)}</span>
-    `;
+    const placeLines = toLineList(item.floor ?? item.location);
+    const addressLines = toLineList(item.address);
+    const hoursLines = toLineList(item.hours);
+
+    containerEl.classList.add('is-facility-caption');
+    containerEl.innerHTML = [
+        showCategory && item.category ? `<span class="facility-cap-category">${escapeFacilityHtml(item.category)}</span>` : '',
+        item.name ? `<span class="facility-cap-name">${escapeFacilityHtml(item.name)}</span>` : '',
+        ...placeLines.map((line) => `<span class="facility-cap-line">${escapeFacilityHtml(line)}</span>`),
+        ...addressLines.map((line) => `<span class="facility-cap-line">${escapeFacilityHtml(line)}</span>`),
+        hoursLines.length
+            ? `<span class="facility-cap-hours">${hoursLines.map((line) => `<span class="facility-cap-hours-line">${escapeFacilityHtml(line)}</span>`).join('')}</span>`
+            : ''
+    ].join('');
 }
 
 function initFacilitiesShowcase() {
@@ -390,61 +404,142 @@ function initFacilitiesShowcase() {
 // Live Open & Closed Status Board (Evaluated in New Haven ET)
 // ==========================================================================
 
-function getNewHavenNow() {
-    const now = new Date();
-    const parts = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: 'numeric',
-        minute: 'numeric',
-        hour12: false
-    }).formatToParts(now);
+// ==========================================================================
+// Open / Closed status
+// The status is worked out from each facility's own "hours" text, in New Haven
+// time (ET). getNewHavenNow() lives in script.js and is shared by the whole site.
+//
+// Understood formats (one string, or a list of strings):
+//   'Monday–Sunday: 12:00 PM–4:00 PM ET'        days + time range
+//   'Tuesday–Thursday: 10:00 PM–9:00 AM ET'     ranges that run past midnight
+//   'Saturday–Sunday: 1:00–9:00 AM ET'          first time without AM/PM
+//   'Weekdays: 8:00 AM–5:00 PM ET'              Weekdays / Weekends / Daily also work
+//   'Saturday: Closed'                          closed all day
+//   '24 hours a day for ...'                    always open
+//   'Open Monday through Friday during business hours.'   (9:00 AM–5:00 PM)
+// Anything else ("Hours vary by exhibition...") is shown as "Hours vary".
+// ==========================================================================
 
-    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
-    const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
-    const hour = Number(map.hour) === 24 ? 0 : Number(map.hour);
-    const minute = Number(map.minute);
+const DAY_INDEX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+const DAY_PATTERN = /\b(sun|mon|tue|wed|thu|fri|sat)(?:(?:es|ne|r|ur)?s?day|rs?|s)?\b\.?/gi;
+const TIME_RANGE_PATTERN = /(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\s*(?:–|—|‒|-|\bto\b)\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/gi;
+const RANGE_CONNECTOR = /^\s*(?:–|—|‒|-|to|through|thru|until)\s*$/i;
 
-    const formattedClock = new Intl.DateTimeFormat('en-US', {
-        timeZone: 'America/New_York',
-        weekday: 'short',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-    }).format(now);
+function extractDays(text) {
+    const tokens = [...text.matchAll(DAY_PATTERN)].map((m) => ({
+        day: DAY_INDEX[m[1].toLowerCase()],
+        start: m.index,
+        end: m.index + m[0].length
+    }));
 
-    return {
-        day: dayMap[map.weekday] ?? 1,
-        minutesSinceMidnight: hour * 60 + minute,
-        formattedClock
-    };
-}
+    const days = new Set();
 
-function isFacilityOpenNow(item, etNow) {
-    const sched = item.schedule || getDefaultScheduleForCategory(item.category);
-    if (sched.is247) return true;
-    if (!sched.days.includes(etNow.day)) return false;
-    return etNow.minutesSinceMidnight >= sched.open && etNow.minutesSinceMidnight < sched.close;
-}
+    // Group words: "Weekdays", "Weekends", "Daily"
+    if (/\bweekdays?\b/i.test(text)) [1, 2, 3, 4, 5].forEach((d) => days.add(d));
+    if (/\bweekends?\b/i.test(text)) [0, 6].forEach((d) => days.add(d));
+    if (/\b(?:daily|every day|seven days)\b/i.test(text)) [0, 1, 2, 3, 4, 5, 6].forEach((d) => days.add(d));
 
-function getDefaultScheduleForCategory(category) {
-    switch (category) {
-        case 'Galleries':
-            // Wed–Sun, 12:00 PM – 6:00 PM ET
-            return { days: [0, 3, 4, 5, 6], open: 12 * 60, close: 18 * 60 };
-        case 'Fabrication & Production':
-        case 'Departmental Shops & Labs':
-            // Mon–Fri, 9:00 AM – 6:00 PM ET
-            return { days: [1, 2, 3, 4, 5], open: 9 * 60, close: 18 * 60 };
-        case 'Digital Equipment & Support':
-            // 24/7 ID-card access
-            return { is247: true };
-        case 'Archives':
-        case 'Administration':
-        default:
-            // Mon–Fri, 9:00 AM – 5:00 PM ET
-            return { days: [1, 2, 3, 4, 5], open: 9 * 60, close: 17 * 60 };
+    for (let i = 0; i < tokens.length; i += 1) {
+        const current = tokens[i];
+        const next = tokens[i + 1];
+        if (next && RANGE_CONNECTOR.test(text.slice(current.end, next.start))) {
+            // A range such as Monday–Friday (it may wrap past Saturday, e.g. Friday–Monday)
+            for (let d = current.day; ; d = (d + 1) % 7) {
+                days.add(d);
+                if (d === next.day) break;
+            }
+            i += 1;
+        } else {
+            days.add(current.day);
+        }
     }
+    return [...days];
+}
+
+function toMinutes(hour, minute, meridiem) {
+    let h = Number(hour) % 12;
+    if (meridiem && meridiem.toLowerCase().startsWith('p')) h += 12;
+    return h * 60 + Number(minute || 0);
+}
+
+function extractTimeRanges(text) {
+    return [...text.matchAll(TIME_RANGE_PATTERN)].map((m) => {
+        const endMeridiem = m[6];
+        let open = toMinutes(m[1], m[2], m[3] || endMeridiem);
+        const close = toMinutes(m[4], m[5], endMeridiem);
+
+        // "11:00–1:00 PM": the start only works as AM
+        if (!m[3] && open >= close && open >= 12 * 60) open -= 12 * 60;
+
+        let end = close;
+        if (end <= open) end += 24 * 60; // runs past midnight (equal times = all day)
+        return { open, close: end };
+    });
+}
+
+function parseHoursLine(line) {
+    const text = String(line ?? '')
+        .replace(/\bnoon\b/gi, '12:00 PM')
+        .replace(/\bmidnight\b/gi, '12:00 AM')
+        .trim();
+
+    if (/\b24[\s-]*(?:hours?|hrs?)\b|\b24\s*\/\s*7\b|\baround the clock\b/i.test(text)) {
+        return { known: true, always: true, slots: [] };
+    }
+
+    const days = extractDays(text);
+    const ranges = extractTimeRanges(text);
+
+    if (ranges.length) {
+        const slotDays = days.length ? days : [0, 1, 2, 3, 4, 5, 6];
+        return { known: true, always: false, slots: ranges.map((r) => ({ days: slotDays, open: r.open, close: r.close })) };
+    }
+
+    if (days.length && /\bclosed\b/i.test(text)) {
+        return { known: true, always: false, slots: [] }; // closed on those days
+    }
+
+    if (/\bbusiness hours\b/i.test(text)) {
+        return { known: true, always: false, slots: [{ days: days.length ? days : [1, 2, 3, 4, 5], open: 9 * 60, close: 17 * 60 }] };
+    }
+
+    return { known: false, always: false, slots: [] };
+}
+
+const scheduleCache = new WeakMap();
+
+function parseFacilityHours(item) {
+    if (scheduleCache.has(item)) return scheduleCache.get(item);
+
+    const schedule = { known: false, always: false, slots: [] };
+    toLineList(item.hours).forEach((line) => {
+        const parsed = parseHoursLine(line);
+        schedule.known = schedule.known || parsed.known;
+        schedule.always = schedule.always || parsed.always;
+        schedule.slots.push(...parsed.slots);
+    });
+
+    scheduleCache.set(item, schedule);
+    return schedule;
+}
+
+// Returns 'open', 'closed' or 'varies' (no times given, so it cannot be worked out)
+function getFacilityStatus(item, etNow) {
+    const schedule = parseFacilityHours(item);
+    if (schedule.always) return 'open';
+    if (!schedule.known) return 'varies';
+
+    const WEEK = 7 * 24 * 60;
+    const nowInWeek = etNow.day * 24 * 60 + etNow.minutesSinceMidnight;
+
+    const isOpen = schedule.slots.some((slot) => slot.days.some((day) => {
+        const start = day * 24 * 60 + slot.open;
+        const end = day * 24 * 60 + slot.close;
+        // The second check covers ranges that run from Saturday night into Sunday
+        return (nowInWeek >= start && nowInWeek < end) || (nowInWeek + WEEK >= start && nowInWeek + WEEK < end);
+    }));
+
+    return isOpen ? 'open' : 'closed';
 }
 
 function initFacilitiesStatusBoard() {
@@ -455,19 +550,43 @@ function initFacilitiesStatusBoard() {
 
     let activeFilter = 'all';
 
+    const STATUS_LABELS = { open: 'Open', closed: 'Closed', varies: 'Hours vary' };
+
+    // "Floor / room" and address lines; the dot only appears when both exist
+    function buildLocationHtml(item) {
+        const placeLines = toLineList(item.floor ?? item.location);
+        const addressLines = toLineList(item.address);
+
+        const lines = placeLines.length === 1 && addressLines.length === 1
+            ? [`${placeLines[0]} · ${addressLines[0]}`]
+            : [...placeLines, ...addressLines];
+
+        if (!lines.length) return '';
+        return `<p class="facility-status-loc">${lines.map((line) => `<span class="facility-loc-line">${escapeFacilityHtml(line)}</span>`).join('')}</p>`;
+    }
+
+    function buildHoursHtml(item) {
+        const lines = toLineList(item.hours);
+        if (!lines.length) return '';
+        return `<p class="facility-status-hours">${lines.map((line) => `<span class="facility-hours-line">${escapeFacilityHtml(line)}</span>`).join('')}</p>`;
+    }
+
     function renderBoard() {
         const etNow = getNewHavenNow();
-        if (clockEl) {
-            clockEl.textContent = `New Haven Time (ET): ${etNow.formattedClock}`;
-        }
 
         const allFacilities = getAllFacilityItems().map((item) => ({
             ...item,
-            isOpen: isFacilityOpenNow(item, etNow)
+            status: getFacilityStatus(item, etNow)
         }));
 
-        const openCount = allFacilities.filter((f) => f.isOpen).length;
-        const closedCount = allFacilities.length - openCount;
+        const openCount = allFacilities.filter((f) => f.status === 'open').length;
+        const closedCount = allFacilities.filter((f) => f.status === 'closed').length;
+        const variesCount = allFacilities.length - openCount - closedCount;
+
+        if (clockEl) {
+            clockEl.textContent = `New Haven Time (ET): ${etNow.formattedClock}`
+                + (variesCount ? ` · ${variesCount} with variable hours` : '');
+        }
 
         const allCountEl = document.getElementById('status-count-all');
         const openCountEl = document.getElementById('status-count-open');
@@ -477,8 +596,8 @@ function initFacilitiesStatusBoard() {
         if (closedCountEl) closedCountEl.textContent = closedCount;
 
         const filtered = allFacilities.filter((item) => {
-            if (activeFilter === 'open') return item.isOpen;
-            if (activeFilter === 'closed') return !item.isOpen;
+            if (activeFilter === 'open') return item.status === 'open';
+            if (activeFilter === 'closed') return item.status === 'closed';
             return true;
         });
 
@@ -487,15 +606,15 @@ function initFacilitiesStatusBoard() {
                 <div>
                     <div class="facility-status-top">
                         <span class="facility-status-cat">${escapeFacilityHtml(item.category)}</span>
-                        <span class="status-badge ${item.isOpen ? 'is-open' : 'is-closed'}">
-                            <span class="status-dot ${item.isOpen ? 'is-open' : 'is-closed'}" aria-hidden="true"></span>
-                            ${item.isOpen ? 'Open' : 'Closed'}
+                        <span class="status-badge is-${item.status}">
+                            <span class="status-dot is-${item.status}" aria-hidden="true"></span>
+                            ${STATUS_LABELS[item.status]}
                         </span>
                     </div>
                     <h3 class="facility-status-name">${escapeFacilityHtml(item.name)}</h3>
-                    <p class="facility-status-loc">${escapeFacilityHtml(item.location)} · ${escapeFacilityHtml(item.address)}</p>
+                    ${buildLocationHtml(item)}
                 </div>
-                <p class="facility-status-hours">${escapeFacilityHtml(item.hours)}</p>
+                ${buildHoursHtml(item)}
             </article>
         `).join('');
     }

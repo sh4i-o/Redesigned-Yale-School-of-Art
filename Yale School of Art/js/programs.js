@@ -1,5 +1,5 @@
 // ==========================================================================
-// Programs Pages Interactive Controller (Overview + All 5 Program Tracks)
+// Programs Pages Interactive Controller (Overview + All 4 Program Tracks)
 // ==========================================================================
 
 const PROGRAM_GALLERIES = {
@@ -750,6 +750,122 @@ const PROGRAM_GALLERIES = {
                 ]
             }
         }
+    },
+
+    // ==========================================================================
+    // Undergraduate & Summer Programs Interactive Controller
+    // ==========================================================================
+    usp: {
+        collections: {
+            intro: {
+                label: 'Overview',
+                count: 4,
+                items: [
+                    {
+                        src: '../assets/this-and-1.webp',
+                        alt: 'This And',
+                        name: ['Installation images of the 2026 Undergraduate thesis show, This And.'],
+                        italicPhrase: 'This And',
+                    },
+                    {
+                        src: '../assets/this-and-2.webp',
+                        alt: 'This And',
+                        name: ['Installation images of the 2026 Undergraduate thesis show, This And.'],
+                        italicPhrase: 'This And',
+                    },
+                    {
+                        src: '../assets/this-and-3.webp',
+                        alt: 'This And',
+                        name: ['Installation images of the 2026 Undergraduate thesis show, This And.'],
+                        italicPhrase: 'This And',
+                    },
+                    {
+                        src: '../assets/this-and-4.webp',
+                        alt: 'This And',
+                        name: ['Installation images of the 2026 Undergraduate thesis show, This And.'],
+                        italicPhrase: 'This And',
+                    },
+                ]
+            },
+            exhibitions: {
+                label: 'Exhibitions',
+                count: 6,
+                items: [
+                    {
+                        src: '../assets/unfinished-1.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                    {
+                        src: '../assets/unfinished-2.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                    {
+                        src: '../assets/unfinished-3.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                    {
+                        src: '../assets/unfinished-4.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                    {
+                        src: '../assets/unfinished-5.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                    {
+                        src: '../assets/unfinished-6.webp',
+                        alt: 'UNFINISHED',
+                        name: ['UNFINISHED', 'An undergraduate exhibition of Senior Thesis Works-in-Progress', 'November 23, 2019–January 10, 2020'],
+                    },
+                ]
+            },
+            facilities: {
+                label: 'Facilities',
+                count: 5,
+                items: [
+                    {
+                        src: '../assets/gh-gallery.webp',
+                        alt: 'Green Hall Gallery',
+                        name: 'Green Hall Gallery',
+                        address: '1156 Chapel Street',
+                        hours: 'Monday–Sunday: 12:00 AM–4:00 AM ET'
+                    },
+                    {
+                        src: '../assets/eg.webp',
+                        alt: '32 Edgewood Gallery',
+                        name: '32 Edgewood Gallery',
+                        address: '32 Edgewood Avenue',
+                        hours: 'Hours vary by exhibition. Please see the calendar for details.'
+                    },
+                    {
+                        src: '../assets/3d-printing.webp',
+                        alt: '3D Printing',
+                        name: '3D Printing',
+                        hours: '24 hours a day for MFA students who have completed the required training.'
+                    },
+                    {
+                        src: '../assets/eps.webp',
+                        alt: 'Edgewood Production Studio',
+                        name: 'Edgewood Production Studio',
+                        address: '36 Edgewood Avenue',
+                        floor: 'Basement Floor, Room 17',
+                        hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
+                    },
+                    {
+                        src: '../assets/all-school-lab.webp',
+                        alt: 'All School Computer Labs',
+                        name: 'All School Computer Labs',
+                        address: '1156 Chapel Street, Room 209 + 215B',
+                        floor: '36 Edgewood Avenue, Room 412',
+                        hours: '24 hours a day for students who have completed the required training.'
+                    },
+                ]
+            }
+        }
     }
 };
 
@@ -757,14 +873,16 @@ function renderFormattedCaption(containerEl, item, isFacility) {
     if (!containerEl || !item) return;
 
     if (isFacility && (item.name || item.location || item.floor || item.address || item.hours)) {
-        const place = item.floor ?? item.location;
-        const hoursList = (Array.isArray(item.hours) ? item.hours : [item.hours]).filter(Boolean);
+        const toLines = (value) => (Array.isArray(value) ? value : [value]).map((line) => String(line ?? '').trim()).filter(Boolean);
+        const placeLines = toLines(item.floor ?? item.location);
+        const addressLines = toLines(item.address);
+        const hoursList = toLines(item.hours);
 
         containerEl.classList.add('is-facility-caption');
         containerEl.innerHTML = [
             item.name ? `<span class="facility-cap-name">${escapeHtml(item.name)}</span>` : '',
-            place ? `<span class="facility-cap-line">${escapeHtml(place)}</span>` : '',
-            item.address ? `<span class="facility-cap-line">${escapeHtml(item.address)}</span>` : '',
+            ...placeLines.map((line) => `<span class="facility-cap-line">${escapeHtml(line)}</span>`),
+            ...addressLines.map((line) => `<span class="facility-cap-line">${escapeHtml(line)}</span>`),
             hoursList.length
                 ? `<span class="facility-cap-hours">${hoursList.map((line) => `<span class="facility-cap-hours-line">${escapeHtml(line)}</span>`).join('')}</span>`
                 : ''
