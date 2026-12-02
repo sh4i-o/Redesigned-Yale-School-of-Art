@@ -11,10 +11,12 @@ function initApplyNavigation() {
         const isTopbarSticky = topbar && ['sticky', 'fixed'].includes(getComputedStyle(topbar).position);
         const headerHeight = isTopbarSticky ? topbar.getBoundingClientRect().height : 0;
         const offset = Math.round(headerHeight + 16);
+        const scrollPaddingTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const sectionScrollMargin = Math.max(0, offset + navBar.offsetHeight + 20 - scrollPaddingTop);
 
         navBar.style.setProperty('--topbar-offset', `${offset}px`);
         sections.forEach((sec) => {
-            sec.style.scrollMarginTop = `${offset + navBar.offsetHeight + 20}px`;
+            sec.style.scrollMarginTop = `${sectionScrollMargin}px`;
         });
     }
 
@@ -25,6 +27,25 @@ function initApplyNavigation() {
         jumpLinks.forEach((link) => {
             link.classList.toggle('active', link.dataset.applyTarget === sectionId);
         });
+    }
+
+    let scrollSpyTicking = false;
+    function updateActiveSectionFromScroll() {
+        scrollSpyTicking = false;
+        const threshold = (topbar ? topbar.offsetHeight : 0) + navBar.offsetHeight + 48;
+        let currentId = '';
+
+        sections.forEach((section) => {
+            if (!section.hidden && section.getBoundingClientRect().top <= threshold) {
+                currentId = section.id;
+            }
+        });
+
+        if (!currentId) {
+            currentId = sections.find((section) => !section.hidden)?.id || '';
+        }
+
+        if (currentId) setActiveJumpLink(currentId);
     }
 
     function applySectionFilter(filterValue) {
@@ -41,6 +62,8 @@ function initApplyNavigation() {
         if (filterValue !== 'all') {
             setActiveJumpLink(filterValue);
             document.getElementById(filterValue)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            updateActiveSectionFromScroll();
         }
     }
 
@@ -67,20 +90,18 @@ function initApplyNavigation() {
         }
     });
 
-    if ('IntersectionObserver' in window) {
-        const sectionObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting && !entry.target.hidden) {
-                        setActiveJumpLink(entry.target.id);
-                    }
-                });
-            },
-            { rootMargin: '-25% 0px -55% 0px' }
-        );
-
-        sections.forEach((sec) => sectionObserver.observe(sec));
-    }
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!scrollSpyTicking) {
+                window.requestAnimationFrame(updateActiveSectionFromScroll);
+                scrollSpyTicking = true;
+            }
+        },
+        { passive: true }
+    );
+    window.addEventListener('resize', updateActiveSectionFromScroll, { passive: true });
+    updateActiveSectionFromScroll();
 }
 
 function initApplyAccordions() {

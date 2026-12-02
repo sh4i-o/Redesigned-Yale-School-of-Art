@@ -143,10 +143,12 @@ function initHistoryTimeline() {
         const isTopbarSticky = topbar && ['sticky', 'fixed'].includes(getComputedStyle(topbar).position);
         const headerHeight = isTopbarSticky ? topbar.getBoundingClientRect().height : 0;
         const offset = Math.round(headerHeight + 16);
+        const scrollPaddingTop = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+        const sectionScrollMargin = Math.max(0, offset + timelineBar.offsetHeight + 20 - scrollPaddingTop);
 
         timelineBar.style.setProperty('--topbar-offset', `${offset}px`);
         historyEras.forEach((era) => {
-            era.style.scrollMarginTop = `${offset + timelineBar.offsetHeight + 20}px`;
+            era.style.scrollMarginTop = `${sectionScrollMargin}px`;
         });
     }
 
@@ -157,6 +159,25 @@ function initHistoryTimeline() {
         jumpLinks.forEach((link) => {
             link.classList.toggle('active', link.dataset.eraTarget === eraId);
         });
+    }
+
+    let scrollSpyTicking = false;
+    function updateActiveEraFromScroll() {
+        scrollSpyTicking = false;
+        const threshold = (topbar ? topbar.offsetHeight : 0) + timelineBar.offsetHeight + 48;
+        let currentId = '';
+
+        historyEras.forEach((era) => {
+            if (!era.hidden && era.getBoundingClientRect().top <= threshold) {
+                currentId = era.id;
+            }
+        });
+
+        if (!currentId) {
+            currentId = historyEras.find((era) => !era.hidden)?.id || '';
+        }
+
+        if (currentId) setActiveJumpLink(currentId);
     }
 
     function applyEraFilter(filterValue) {
@@ -173,6 +194,8 @@ function initHistoryTimeline() {
         if (filterValue !== 'all') {
             setActiveJumpLink(filterValue);
             document.getElementById(filterValue)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            updateActiveEraFromScroll();
         }
     }
 
@@ -199,20 +222,18 @@ function initHistoryTimeline() {
         }
     });
 
-    if ('IntersectionObserver' in window) {
-        const eraObserver = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting && !entry.target.hidden) {
-                        setActiveJumpLink(entry.target.id);
-                    }
-                });
-            },
-            { rootMargin: '-25% 0px -55% 0px' }
-        );
-
-        historyEras.forEach((era) => eraObserver.observe(era));
-    }
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (!scrollSpyTicking) {
+                window.requestAnimationFrame(updateActiveEraFromScroll);
+                scrollSpyTicking = true;
+            }
+        },
+        { passive: true }
+    );
+    window.addEventListener('resize', updateActiveEraFromScroll, { passive: true });
+    updateActiveEraFromScroll();
 }
 
 function initArchivalLightbox() {

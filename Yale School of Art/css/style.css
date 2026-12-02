@@ -693,7 +693,7 @@ h1 {
 
 .section-rule {
     width: 32px;
-    height: 1px;
+    height: 2px;
     background: var(--blue);
 }
 

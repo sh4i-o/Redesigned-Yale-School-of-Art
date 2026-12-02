@@ -34,6 +34,12 @@ function initUtilityStickyNavigation() {
     updateTopbarOffset();
     window.addEventListener('resize', updateTopbarOffset, { passive: true });
 
+    function scrollToSection(section) {
+        const topOffset = (topbar ? topbar.offsetHeight : 140) + (navBar ? navBar.offsetHeight : 64) + 20;
+        const targetY = section.getBoundingClientRect().top + window.scrollY - topOffset;
+        window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+    }
+
     jumpLinks.forEach((link) => {
         link.addEventListener('click', (event) => {
             const targetId = link.getAttribute('href');
@@ -48,9 +54,7 @@ function initUtilityStickyNavigation() {
             }
 
             setActiveJumpLink(targetId.slice(1));
-            const topOffset = (topbar ? topbar.offsetHeight : 140) + (navBar ? navBar.offsetHeight : 64) + 20;
-            const targetY = targetSection.getBoundingClientRect().top + window.scrollY - topOffset;
-            window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
+            scrollToSection(targetSection);
             history.replaceState(null, '', targetId);
         });
     });
@@ -110,6 +114,7 @@ function initUtilityStickyNavigation() {
             const firstVisible = sections.find((s) => !s.hidden);
             if (firstVisible && firstVisible.id) {
                 setActiveJumpLink(firstVisible.id);
+                scrollToSection(firstVisible);
             }
         });
     });
@@ -351,7 +356,36 @@ function initSettingsAutoSave() {
     const statusEl = document.getElementById('settings-status');
     const resetBtn = document.getElementById('settings-reset-btn');
     const langSelect = document.getElementById('setting-language');
-    const IDLE_MESSAGE = 'All preferences save automatically to this browser.';
+    const STATUS_MESSAGES = {
+        en: {
+            idle: 'All preferences save automatically to this browser.',
+            saved: 'Preference saved automatically.',
+            languageSaved: 'Display language saved automatically.',
+            reset: 'Preferences reset to defaults.'
+        },
+        es: {
+            idle: 'Todas las preferencias se guardan automáticamente en este navegador.',
+            saved: 'Preferencia guardada automáticamente.',
+            languageSaved: 'Idioma de visualización guardado automáticamente.',
+            reset: 'Preferencias restablecidas a los valores predeterminados.'
+        },
+        fr: {
+            idle: 'Toutes les préférences sont enregistrées automatiquement dans ce navigateur.',
+            saved: 'Préférence enregistrée automatiquement.',
+            languageSaved: "Langue d'affichage enregistrée automatiquement.",
+            reset: 'Préférences réinitialisées aux valeurs par défaut.'
+        },
+        zh: {
+            idle: '所有偏好设置都会自动保存到此浏览器。',
+            saved: '偏好设置已自动保存。',
+            languageSaved: '显示语言已自动保存。',
+            reset: '偏好设置已重置为默认值。'
+        }
+    };
+
+    function getStatusMessages() {
+        return STATUS_MESSAGES[api.get().language] || STATUS_MESSAGES.en;
+    }
 
     const SEGMENTS = [
         { attr: 'data-setting-font', key: 'fontScale' },
@@ -388,20 +422,21 @@ function initSettingsAutoSave() {
         }
     }
 
-    function flashStatus(message) {
+    function flashStatus(messageKey) {
         if (!statusEl) return;
-        statusEl.textContent = message;
+        const messages = getStatusMessages();
+        statusEl.textContent = messages[messageKey] || messages.saved;
         statusEl.classList.add('is-saved');
         clearTimeout(statusEl._saveTimer);
         statusEl._saveTimer = setTimeout(() => {
             statusEl.classList.remove('is-saved');
-            statusEl.textContent = IDLE_MESSAGE;
+            statusEl.textContent = getStatusMessages().idle;
         }, 1800);
     }
 
-    function commit(patch, message) {
+    function commit(patch, messageKey) {
         syncControls(api.save(patch));
-        flashStatus(message || 'Preference saved automatically.');
+        flashStatus(messageKey || 'saved');
     }
 
     SEGMENTS.forEach(({ attr, key }) => {
@@ -418,18 +453,25 @@ function initSettingsAutoSave() {
 
     if (langSelect) {
         langSelect.addEventListener('change', () => {
-            commit({ language: langSelect.value, manualLanguage: true }, 'Display language saved automatically.');
+            commit({ language: langSelect.value, manualLanguage: true }, 'languageSaved');
         });
     }
 
     if (resetBtn) {
         resetBtn.addEventListener('click', () => {
             const fresh = typeof api.defaults === 'function' ? api.defaults() : {};
-            commit(fresh, 'Preferences reset to defaults.');
+            commit(fresh, 'reset');
         });
     }
 
-    window.addEventListener('yaleSoAPreferencesChanged', (event) => syncControls(event.detail || api.get()));
+    window.addEventListener('yaleSoAPreferencesChanged', (event) => {
+        const prefs = event.detail || api.get();
+        syncControls(prefs);
+        if (statusEl && !statusEl.classList.contains('is-saved')) {
+            statusEl.textContent = (STATUS_MESSAGES[prefs.language] || STATUS_MESSAGES.en).idle;
+        }
+    });
 
     syncControls(api.get());
+    if (statusEl) statusEl.textContent = getStatusMessages().idle;
 }
