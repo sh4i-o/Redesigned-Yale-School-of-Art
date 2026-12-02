@@ -1,6 +1,5 @@
-/* Combined Calendar & News Tokens */
 /* ==========================================================================
-   Shared Connected Components (Toolbar, Filters, Action Bars, Modal)
+   Combined Calendar & News Tokens
    ========================================================================== */
 
 .cal-section,
@@ -245,7 +244,7 @@
     display: none;
 }
 
-/* Cross-Page Link ("View on Calendar →" / "Read Related News Story →") */
+/* Cross-Page Link */
 .cn-cross-link {
     display: inline-flex;
     align-items: center;
@@ -900,10 +899,6 @@
     }
 }
 
-/* ==========================================================================
-   Responsive Breakpoints (<= 1120px & <= 768px)
-   ========================================================================== */
-
 @media (max-width: 1120px) {
     .news-grid {
         grid-template-columns: 1fr;
@@ -926,7 +921,6 @@
         margin-bottom: 18px;
     }
 
-    /* Left Group: [ < ] Month Year [ > ] with fixed heading width */
     .cal-month-controls {
         display: inline-flex;
         align-items: center;
@@ -944,7 +938,6 @@
         white-space: nowrap;
     }
 
-    /* Right Group: [ Today ] [ Filters ] */
     #calendar-toolbar .cn-filter-controls {
         width: auto;
         justify-content: flex-end;
@@ -987,7 +980,6 @@
     }
 }
 
-/* Very small phones: let the month heading shrink so the arrows and title always fit */
 @media (max-width: 400px) {
     .cal-month-heading {
         min-width: 0;

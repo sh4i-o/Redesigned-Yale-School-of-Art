@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Apply Page (apply.html)
-   ========================================================================== */
-
 function initApplyNavigation() {
     const navBar = document.getElementById('apply-nav-bar');
     const topbar = document.querySelector('.topbar');

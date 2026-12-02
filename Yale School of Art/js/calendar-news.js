@@ -1588,7 +1588,6 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('yale_soa_calendar_events', JSON.stringify(SCHOOL_EVENTS));
         localStorage.setItem('yale_soa_news_items', JSON.stringify(SCHOOL_NEWS));
     } catch (_) {
-        // Ignore storage restrictions
     }
 
     if (typeof window.syncYaleSoAPreferences === 'function') {

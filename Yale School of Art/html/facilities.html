@@ -263,6 +263,39 @@
                         </div>
                     </figure>
                 </section>
+
+                <!-- Live Facility Hours & Open/Closed Status -->
+                <section class="facility-status-section" id="facility-status-section" aria-label="Facility operating hours and live status">
+                    <div class="section-label">
+                        <div class="section-rule" aria-hidden="true"></div>
+                        <span>Hours &amp; Availability</span>
+                    </div>
+
+                    <div class="status-toolbar">
+                        <div class="status-filter-pills" role="group" aria-label="Filter facilities by open status">
+                            <button type="button" class="status-pill active" data-status-filter="all" aria-pressed="true">
+                                <span>All Spaces</span>
+                                <span class="status-pill-count" id="status-count-all">17</span>
+                            </button>
+                            <button type="button" class="status-pill" data-status-filter="open" aria-pressed="false">
+                                <span class="status-dot is-open" aria-hidden="true"></span>
+                                <span>Open</span>
+                                <span class="status-pill-count" id="status-count-open">0</span>
+                            </button>
+                            <button type="button" class="status-pill" data-status-filter="closed" aria-pressed="false">
+                                <span class="status-dot is-closed" aria-hidden="true"></span>
+                                <span>Closed</span>
+                                <span class="status-pill-count" id="status-count-closed">0</span>
+                            </button>
+                        </div>
+
+                        <p class="status-clock" id="facility-et-clock" aria-live="polite">
+                            New Haven Time (ET): —
+                        </p>
+                    </div>
+
+                    <div class="facility-status-grid" id="facility-status-grid"></div>
+                </section>
             </div>
         </main>
 
@@ -290,39 +323,6 @@
                 <p class="program-lightbox-caption is-facility-caption" id="facility-lightbox-caption"></p>
             </div>
         </div>
-
-        <!-- Live Facility Hours & Open/Closed Status -->
-        <section class="facility-status-section" id="facility-status-section" aria-label="Facility operating hours and live status">
-            <div class="section-label">
-                <div class="section-rule" aria-hidden="true"></div>
-                <span>Hours &amp; Availability</span>
-            </div>
-
-            <div class="status-toolbar">
-                <div class="status-filter-pills" role="group" aria-label="Filter facilities by open status">
-                    <button type="button" class="status-pill active" data-status-filter="all" aria-pressed="true">
-                        <span>All Spaces</span>
-                        <span class="status-pill-count" id="status-count-all">17</span>
-                    </button>
-                    <button type="button" class="status-pill" data-status-filter="open" aria-pressed="false">
-                        <span class="status-dot is-open" aria-hidden="true"></span>
-                        <span>Open</span>
-                        <span class="status-pill-count" id="status-count-open">0</span>
-                    </button>
-                    <button type="button" class="status-pill" data-status-filter="closed" aria-pressed="false">
-                        <span class="status-dot is-closed" aria-hidden="true"></span>
-                        <span>Closed</span>
-                        <span class="status-pill-count" id="status-count-closed">0</span>
-                    </button>
-                </div>
-
-                <p class="status-clock" id="facility-et-clock" aria-live="polite">
-                    New Haven Time (ET): —
-                </p>
-            </div>
-
-            <div class="facility-status-grid" id="facility-status-grid"></div>
-        </section>
 
         <!-- Editorial Quote Band & Degree Directory -->
         <section class="quote-band" aria-label="Quote and degree list">

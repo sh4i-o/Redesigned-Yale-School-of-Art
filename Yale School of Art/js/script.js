@@ -3,14 +3,14 @@
 // ==========================================================================
 
 const COUNTRY_TO_LANG = {
-    // Spanish-speaking regions
+    // Spanish-Speaking Regions
     ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es',
     EC: 'es', GT: 'es', CU: 'es', BO: 'es', DO: 'es', HN: 'es', PY: 'es',
     SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', PR: 'es',
-    // French-speaking regions
+    // French-Speaking Regions
     FR: 'fr', BE: 'fr', CH: 'fr', LU: 'fr', MC: 'fr', SN: 'fr', CI: 'fr',
     CM: 'fr', MG: 'fr', ML: 'fr', BF: 'fr', NE: 'fr', HT: 'fr',
-    // Chinese-speaking regions
+    // Chinese-Speaking Regions
     CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh'
 };
 
@@ -18,25 +18,23 @@ const SUPPORTED_LANGS = new Set(['en', 'es', 'fr', 'zh']);
 const GOOGLE_LANG_MAP = { en: 'en', es: 'es', fr: 'fr', zh: 'zh-CN' };
 
 // ==========================================================================
-// Unified Preference Store (single source of truth for the WHOLE site)
-// Every page loads this file, so every page applies the saved preferences.
-// settings.html (utility.js) only reads/writes through the API defined here.
+// Unified Preference Store
 // ==========================================================================
 
 const PREFS_KEY = 'yale_soa_preferences';
-const LEGACY_PREFS_KEYS = ['yale_art_settings', 'yaleArtPreferences']; // older Settings-page keys (migrated once)
+const LEGACY_PREFS_KEYS = ['yale_art_settings', 'yaleArtPreferences'];
 
 const DEFAULT_PREFS = {
-    fontScale: 'normal',      // 'small' | 'normal' | 'large'
-    theme: 'light',           // 'light' | 'dark'
-    accent: 'blue',           // 'blue' | 'orange'
+    fontScale: 'normal',
+    theme: 'light',
+    accent: 'blue',
     highContrast: false,
     underlineLinks: false,
     reduceMotion: false,
-    announcements: true,      // latest-news banner
-    events: false,            // next-event banner
-    language: 'en',           // 'en' | 'es' | 'fr' | 'zh'
-    manualLanguage: false     // true once the visitor picks a language (stops IP-based auto-detect)
+    announcements: true,
+    events: false,
+    language: 'en',
+    manualLanguage: false
 };
 
 function safeParse(raw) {
@@ -51,7 +49,6 @@ function safeParse(raw) {
 function normalizePrefs(raw) {
     const p = Object.assign({}, DEFAULT_PREFS, raw || {});
 
-    // Accept names/values used by the old Settings-page script
     if (raw && 'showAnnouncement' in raw && !('announcements' in raw)) p.announcements = Boolean(raw.showAnnouncement);
     if (raw && 'showEventNotice' in raw && !('events' in raw)) p.events = Boolean(raw.showEventNotice);
     delete p.showAnnouncement;
@@ -71,7 +68,6 @@ function readPrefs() {
     try {
         let stored = safeParse(localStorage.getItem(PREFS_KEY));
         if (!stored) {
-            // One-time migration from the old Settings-page keys
             for (const key of LEGACY_PREFS_KEYS) {
                 const legacy = safeParse(localStorage.getItem(key));
                 if (legacy) { stored = legacy; break; }
@@ -79,7 +75,7 @@ function readPrefs() {
         }
         return normalizePrefs(stored);
     } catch (_) {
-        return normalizePrefs(null); // storage blocked (private mode, etc.)
+        return normalizePrefs(null);
     }
 }
 
@@ -87,11 +83,9 @@ function writePrefs(prefs) {
     try {
         localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
     } catch (_) {
-        // Storage blocked: preferences still apply for this page view
     }
 }
 
-// Public API used by settings.html
 window.getYaleSoAPreferences = readPrefs;
 window.getYaleSoADefaultPreferences = () => Object.assign({}, DEFAULT_PREFS);
 window.saveYaleSoAPreferences = function saveYaleSoAPreferences(patch) {
@@ -101,7 +95,6 @@ window.saveYaleSoAPreferences = function saveYaleSoAPreferences(patch) {
     return next;
 };
 
-// Default Snapshot of School Events & News (Automatically refreshed when calendar.html / news.html loads)
 const DEFAULT_SOA_EVENTS = [
     { id: 'evt-2026-11-30', date: '2026-11-30', time: 'Morning', location: 'All Departments', category: 'Academic Calendar', title: 'Classes resume' },
     { id: 'evt-2026-12-01', date: '2026-12-01', time: 'Afternoon', location: '1156 Chapel St.', category: 'Events', title: 'All-School Town Hall' },
@@ -167,7 +160,6 @@ function getLiveCalendarEvents() {
         const cached = JSON.parse(localStorage.getItem('yale_soa_calendar_events') || 'null');
         if (Array.isArray(cached) && cached.length) return cached;
     } catch (_) {
-        // Fallback to default snapshot
     }
     return DEFAULT_SOA_EVENTS;
 }
@@ -180,7 +172,6 @@ function getLiveNewsItems() {
         const cached = JSON.parse(localStorage.getItem('yale_soa_news_items') || 'null');
         if (Array.isArray(cached) && cached.length) return cached;
     } catch (_) {
-        // Fallback to default snapshot
     }
     return DEFAULT_SOA_NEWS;
 }
@@ -194,7 +185,7 @@ function applyGlobalNotificationBars(prefs) {
 
     const todayIso = getTodayIsoLocal();
 
-    // 1. Real-Time Latest Announcement from News
+    // Real-Time Latest Announcement from News
     if (prefs.announcements) {
         const newsList = getLiveNewsItems()
             .filter((item) => item.date <= todayIso)
@@ -215,7 +206,7 @@ function applyGlobalNotificationBars(prefs) {
         }
     }
 
-    // 2. Real-Time Next Upcoming Event from Calendar
+    // Real-Time Next Upcoming Event from Calendar
     if (prefs.events) {
         const upcomingEvents = getLiveCalendarEvents()
             .filter((evt) => evt.date >= todayIso)
@@ -337,7 +328,6 @@ function applyWholeSiteLanguage(lang) {
     setGoogTransCookie(googleCode);
 
     if (normalized === 'en') {
-        // Restore original English cleanly if user switched back from another language
         if (previousLang !== 'en' || document.documentElement.classList.contains('translated-ltr')) {
             const combo = document.querySelector('.goog-te-combo');
             if (combo) {
@@ -359,7 +349,6 @@ function applyWholeSiteLanguage(lang) {
 
 async function detectLocationLanguageForVPN() {
     try {
-        // Respect an explicit manual language choice (Settings page)
         if (readPrefs().manualLanguage) return;
 
         let countryCode = '';
@@ -370,7 +359,6 @@ async function detectLocationLanguageForVPN() {
                 countryCode = (data.country_code || '').toUpperCase();
             }
         } catch (_) {
-            // Fallback geolocation endpoint
         }
 
         if (!countryCode) {
@@ -384,23 +372,17 @@ async function detectLocationLanguageForVPN() {
         const detectedLang = COUNTRY_TO_LANG[countryCode] || 'en';
         const lastDetectedCountry = sessionStorage.getItem('yale_soa_vpn_country');
 
-        // Apply automatically when visiting or when switching VPN country
         if (countryCode && countryCode !== lastDetectedCountry) {
             sessionStorage.setItem('yale_soa_vpn_country', countryCode);
-            // The visitor may have chosen a language while the lookup was running
             if (readPrefs().manualLanguage) return;
             window.saveYaleSoAPreferences({ language: detectedLang, manualLanguage: false });
         }
     } catch (_) {
-        // Offline or blocked geolocation: keep current language
     }
 }
 
 // ==========================================================================
-// Accent-matched crest
-// Orange accent -> orange-school-crest.webp in the header, footer and browser tab.
-// Blue accent   -> blue-school-crest.webp. Light, dark and high contrast do not matter.
-// Runs on every page (this file is on all of them), so no other HTML needs editing.
+// Accent-Matched Crest
 // ==========================================================================
 
 const CREST_FILE_PATTERN = /(blue|orange)-school-crest\.webp/;
@@ -409,20 +391,17 @@ function applyAccentCrest(accent) {
     const wanted = accent === 'orange' ? 'orange' : 'blue';
     const swap = (url) => url.replace(CREST_FILE_PATTERN, `${wanted}-school-crest.webp`);
 
-    // Header and footer crests
     document.querySelectorAll('img[src*="-school-crest.webp"]').forEach((img) => {
         const current = img.getAttribute('src') || '';
         const next = swap(current);
         if (next === current) return;
 
         if (wanted === 'orange') {
-            // If the orange file is missing, fall back to the blue crest instead of a broken image
             img.addEventListener('error', () => img.setAttribute('src', current), { once: true });
         }
         img.setAttribute('src', next);
     });
 
-    // Browser tab icon (the link is replaced so every browser refreshes the icon)
     document.querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"]').forEach((link) => {
         const current = link.getAttribute('href') || '';
         const next = swap(current);
@@ -438,14 +417,12 @@ window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
     const prefs = readPrefs();
     const root = document.documentElement;
 
-    // Font scale (CSS: html[data-font-scale="small|large"] changes the root font-size)
     if (prefs.fontScale !== 'normal') {
         root.dataset.fontScale = prefs.fontScale;
     } else {
         delete root.dataset.fontScale;
     }
 
-    // Theme & accent
     if (prefs.theme === 'dark') {
         root.dataset.theme = 'dark';
     } else {
@@ -458,27 +435,21 @@ window.syncYaleSoAPreferences = function syncYaleSoAPreferences() {
         delete root.dataset.accent;
     }
 
-    // Crest follows the accent (orange crest only when the accent is orange)
     applyAccentCrest(prefs.accent);
 
-    // Accessibility toggles
     root.dataset.highContrast = String(prefs.highContrast);
     root.dataset.underlineLinks = String(prefs.underlineLinks);
     root.dataset.reduceMotion = String(prefs.reduceMotion);
 
-    // Whole-site language & notification bars
     try {
         applyWholeSiteLanguage(prefs.language);
     } catch (_) {
-        // Translation is best-effort
     }
     applyGlobalNotificationBars(prefs);
 
-    // Lets settings.html keep its controls in step (e.g. after IP-based language detection)
     window.dispatchEvent(new CustomEvent('yaleSoAPreferencesChanged', { detail: prefs }));
 };
 
-// Escapes text for both element content and quoted attributes
 function escapeHtml(str) {
     return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -492,7 +463,7 @@ window.syncYaleSoAPreferences();
 detectLocationLanguageForVPN();
 
 // ==========================================================================
-// 1. DOM References & Site Index
+// DOM References & Site Index
 // ==========================================================================
 
 // Search Drawer Elements
@@ -551,7 +522,6 @@ const siteIndex = [
 
 // Content index: sections, accordions, faculty, news, events and facilities taken from the pages
 // Format: [title, category, url, keywords]. Regenerate whenever page content changes.
-// <generated-search-index>
 const siteContentIndex = [
     ["History", "About", "../html/about-history.html", "History"],
     ["I: The Origins of Yale School of Art", "About", "../html/about-history.html#era-origins-heading", "History"],
@@ -941,9 +911,6 @@ const siteContentIndex = [
     ["Administration", "Facilities", "../html/facilities.html", "facility studio workshop"]
 ];
 
-// </generated-search-index>
-
-// Combined index used by the search drawer (page-level entries first)
 const fullSearchIndex = siteIndex
     .map((item) => ({ title: item.title, category: item.category, url: item.url, keywords: item.keywords, isPage: true }))
     .concat(siteContentIndex.map(([title, category, url, keywords]) => ({ title, category, url, keywords, isPage: false })));
@@ -952,7 +919,6 @@ function foldSearchText(value) {
     return String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
-// Every word typed must appear somewhere in the title, category or keywords; best matches first
 function searchSiteIndex(rawQuery, limit = 8) {
     const query = foldSearchText(rawQuery).trim();
     const terms = query.split(/\s+/).filter(Boolean);
@@ -985,7 +951,7 @@ function searchSiteIndex(rawQuery, limit = 8) {
 }
 
 // ==========================================================================
-// 2. Search Drawer
+// Search Drawer
 // ==========================================================================
 
 function resetSearchState() {
@@ -1054,7 +1020,7 @@ if (searchDrawer && searchToggle && searchClose && searchInput) {
 }
 
 // ==========================================================================
-// 3. Mobile Navigation Drawer
+// Mobile Navigation Drawer
 // ==========================================================================
 
 function toggleMobileMenu(forceClose = false) {
@@ -1109,7 +1075,7 @@ if (mobileDrawer && mobileMenuToggle) {
 }
 
 // ==========================================================================
-// 4. Desktop Dropdowns & Footer Accordions
+// Desktop Dropdowns & Footer Accordions
 // ==========================================================================
 
 dropdownItems.forEach(item => {
@@ -1145,7 +1111,7 @@ footerAccordions.forEach(accordion => {
 });
 
 // ==========================================================================
-// 5. Global Event Listeners & Utilities
+// Global Event Listeners & Utilities
 // ==========================================================================
 
 document.addEventListener('keydown', (e) => {

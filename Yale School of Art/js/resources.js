@@ -1,7 +1,3 @@
-// ==========================================================================
-// Resources Page Interactive Functionality (resources.html)
-// ==========================================================================
-
 function initResourceAccordions() {
     const triggers = document.querySelectorAll('.resource-accordion-trigger');
     if (!triggers.length) return;

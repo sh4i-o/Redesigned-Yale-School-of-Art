@@ -1,6 +1,6 @@
-/* ==========================================================================
-   Utility Pages Controller: Visit, Contact, Newsletter & Settings (utility.js)
-   ========================================================================== */
+// ==========================================================================
+// Utility Pages Controller: Support, Visit, Contact, Newsletter & Settings
+// ==========================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
     initUtilityStickyNavigation();
@@ -9,9 +9,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initSettingsAutoSave();
 });
 
-/* --------------------------------------------------------------------------
-   1. Sticky Jump Navigation, Scroll-Spy & Category Filters (Visit & Contact)
-   -------------------------------------------------------------------------- */
+// ==========================================================================
+// Sticky Jump Navigation, Scroll-Spy & Category Filters (Visit & Contact)
+// ==========================================================================
+
 function initUtilityStickyNavigation() {
     const navBar = document.querySelector('.utility-nav-bar');
     const jumpLinks = Array.from(document.querySelectorAll('.utility-jump-link'));
@@ -20,7 +21,6 @@ function initUtilityStickyNavigation() {
 
     if (!navBar && !jumpLinks.length && !filterButtons.length) return;
 
-    /* A filter button's value: data-utility-filter, data-filter, data-category, or its label */
     const filterValue = (btn) =>
         (btn.dataset.utilityFilter || btn.dataset.filter || btn.dataset.category || btn.textContent || 'all').trim().toLowerCase();
     const isAllValue = (value) => value === 'all' || value.startsWith('all ');
@@ -67,7 +67,7 @@ function initUtilityStickyNavigation() {
         });
     }
 
-    /* Category Filter Pills (Visit & Contact - matches data-filter, data-category, section id, or label) */
+    // Category Filter Pills
     filterButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
             const rawFilter = filterValue(btn);
@@ -85,7 +85,6 @@ function initUtilityStickyNavigation() {
                     return;
                 }
 
-                /* A section matches when its id equals the filter, or the filter is listed in its data-categories */
                 const categories = `${section.dataset.categories || ''} ${section.dataset.category || ''}`
                     .toLowerCase()
                     .split(/[\s,]+/)
@@ -151,9 +150,10 @@ function initUtilityStickyNavigation() {
     }
 }
 
-/* --------------------------------------------------------------------------
-   2. Contact Directory Live Search & Minimalist Clear Button (contact.html)
-   -------------------------------------------------------------------------- */
+// ==========================================================================
+// Contact Directory Live Search & Minimalist Clear Button (contact.html)
+// ==========================================================================
+
 function initContactDirectorySearch() {
     const searchInput = document.querySelector('#contact-directory-search, .contact-search-wrap input');
     if (!searchInput) return;
@@ -233,9 +233,10 @@ function initContactDirectorySearch() {
     }
 }
 
-/* --------------------------------------------------------------------------
-   3. Newsletter Subscription Form Validation & Feedback (newsletter.html)
-   -------------------------------------------------------------------------- */
+// ==========================================================================
+// Newsletter Subscription Form Validation & Feedback (newsletter.html)
+// ==========================================================================
+
 function initNewsletterForm() {
     const form = document.querySelector('.newsletter-form');
     if (!form) return;
@@ -257,7 +258,6 @@ function initNewsletterForm() {
             return;
         }
 
-        /* Graduation details are only collected (and required) from alumni */
         if (alumFields && alumFields.isAlum()) {
             const year = Number(alumFields.year.value);
             if (!/^\d{4}$/.test(alumFields.year.value) || year < 1869 || year > new Date().getFullYear()) {
@@ -296,7 +296,6 @@ function initNewsletterForm() {
     }
 }
 
-/* Graduation year & area are available only when "Are you an alum?" is Yes */
 function initNewsletterAlumFields(form) {
     const radios = Array.from(form.querySelectorAll('input[name="isAlum"]'));
     const wrap = form.querySelector('#newsletter-alum-details');
@@ -334,12 +333,10 @@ function initNewsletterAlumFields(form) {
     return { isAlum, year, area };
 }
 
-/* --------------------------------------------------------------------------
-   4. Settings Page Controller (settings.html)
-   Reads and writes ONLY through the global preference API in script.js
-   (getYaleSoAPreferences / saveYaleSoAPreferences), so every change applies
-   to the whole site and is remembered on every page.
-   -------------------------------------------------------------------------- */
+// ==========================================================================
+// Settings Page Controller (settings.html)
+// ==========================================================================
+
 function initSettingsAutoSave() {
     const panel = document.querySelector('.settings-panel');
     if (!panel) return;
@@ -356,14 +353,12 @@ function initSettingsAutoSave() {
     const langSelect = document.getElementById('setting-language');
     const IDLE_MESSAGE = 'All preferences save automatically to this browser.';
 
-    /* Segmented button groups: the data attribute on each button holds its value */
     const SEGMENTS = [
         { attr: 'data-setting-font', key: 'fontScale' },
         { attr: 'data-setting-theme', key: 'theme' },
         { attr: 'data-setting-accent', key: 'accent' }
     ];
 
-    /* Toggle switches: checkbox id -> preference key */
     const TOGGLES = {
         'setting-high-contrast': 'highContrast',
         'setting-reduce-motion': 'reduceMotion',
@@ -423,7 +418,6 @@ function initSettingsAutoSave() {
 
     if (langSelect) {
         langSelect.addEventListener('change', () => {
-            /* manualLanguage stops the automatic location-based language switch from overriding the choice */
             commit({ language: langSelect.value, manualLanguage: true }, 'Display language saved automatically.');
         });
     }
@@ -435,7 +429,6 @@ function initSettingsAutoSave() {
         });
     }
 
-    /* Keep the controls correct if preferences change elsewhere (e.g. automatic language detection) */
     window.addEventListener('yaleSoAPreferencesChanged', (event) => syncControls(event.detail || api.get()));
 
     syncControls(api.get());

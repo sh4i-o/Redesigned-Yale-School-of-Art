@@ -1,9 +1,5 @@
 /* ==========================================================================
-   1. Programs-Specific Tokens
-   ========================================================================== */
-
-/* ==========================================================================
-   2. Multi-Collection Gallery Showcase (Overview / Exhibitions / Facilities)
+   Multi-Collection Gallery Showcase (Overview, Exhibitions, & Facilities)
    ========================================================================== */
 
 .program-gallery-section {
@@ -115,10 +111,6 @@
     text-decoration: underline;
 }
 
-/* ==========================================================================
-   3. Programs Overview Directory Grid (programs.html)
-   ========================================================================== */
-
 .program-directory-section {
     max-width: 1120px;
     margin: 72px auto 0;
@@ -189,7 +181,7 @@
 }
 
 /* ==========================================================================
-   4. Details Sections, Editorial Columns & Headings
+   Details Sections, Editorial Columns & Headings
    ========================================================================== */
 
 .program-details-section {
@@ -198,8 +190,8 @@
 }
 
 .program-details-section .program-gallery-section {
-    margin-top: 32px;
-    margin-bottom: 32px;
+    margin-top: 40px;
+    margin-bottom: 36px;
 }
 
 .program-two-col {
@@ -258,7 +250,7 @@
 }
 
 /* ==========================================================================
-   5. Documents Accordions, Lists, Plan of Study & Admission Requirements
+   Documents Accordions, Lists, Plan of Study & Admission Requirements
    ========================================================================== */
 
 /* Dotted-Leader Document Links */
@@ -343,7 +335,7 @@
     flex-shrink: 0;
 }
 
-/* Dotted-Leader Inline Accordions ("Title ......... View / Hide") */
+/* Dotted-Leader Inline Accordions */
 .program-accordion-list {
     list-style: none;
     margin: 0;
@@ -664,13 +656,14 @@
 }
 
 /* ==========================================================================
-   6. Apply Now CTA & Department Faculty Directory
+   Apply Now CTA & Department Faculty Directory
    ========================================================================== */
 
 .program-apply-cta-row {
     display: flex;
     justify-content: flex-start;
     margin-top: 12px;
+    margin-bottom: 28px;
 }
 
 .program-apply-btn {
@@ -705,7 +698,7 @@
 }
 
 /* ==========================================================================
-   7. Facilities Carousel, Specs & Campus Map Box
+   Facilities Carousel, Specs & Campus Map Box
    ========================================================================== */
 
 .facility-carousel-wrap {
@@ -823,14 +816,6 @@
     font-weight: 500;
     white-space: nowrap;
 }
-
-/* ==========================================================================
-   8. Lightbox Modal (Shared across Program Galleries)
-   ========================================================================== */
-
-/* ==========================================================================
-   9. Programs Responsive Breakpoints
-   ========================================================================== */
 
 @media (max-width: 1120px) {
     .program-directory-grid {

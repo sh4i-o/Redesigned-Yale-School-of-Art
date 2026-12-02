@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Apply Page (apply.html)
-   ========================================================================== */
-
-/* Admissions Welcome Two-Column Layout + Gallery-Sized YouTube Embed */
+/* Admissions Welcome Two-Column Layout */
 .apply-welcome-section {
     max-width: 1120px;
     margin: 0 auto;
@@ -237,7 +233,7 @@
     color: var(--muted);
 }
 
-/* Dotted-Leader Inline Accordions ("Title ......... View / Hide") */
+/* Dotted-Leader Inline Accordions */
 .apply-accordion-list {
     list-style: none;
     margin: 4px 0 0;

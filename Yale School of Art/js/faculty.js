@@ -1,7 +1,3 @@
-// ==========================================================================
-// Yale School of Art — 2026–2027 Faculty & Staff Directory Controller
-// ==========================================================================
-
 function getFacultyStickyBottom() {
     const topbar = document.querySelector('.topbar');
     const controls = document.querySelector('.faculty-controls-section');
@@ -21,52 +17,42 @@ const FACULTY_GOVERNING_BOARD = [
     {
         name: 'Gregory Crewdson',
         role: 'Professor, Photography',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Anoka Faruqee',
         role: 'Professor, Painting/Printmaking',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Martin Kersels',
         role: 'Professor, Sculpture',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Marta Kuzma',
         role: 'Professor, Interdisciplinary',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Meleko Mokgosi',
         role: 'Professor, Painting/Printmaking',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Nontsikelelo Mutiti',
         role: 'Assistant Professor, Graphic Design',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Elle Pérez',
         role: 'Assistant Professor, Photography',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Kymberly Pinder',
         role: 'Stavros Niarchos Foundation Dean; Professor of Art and History of Art',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Aki Sasamoto',
         role: 'Professor, Sculpture',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     },
     {
         name: 'Alexandria Smith',
         role: 'Assistant Professor, Painting/Printmaking',
-        url: 'https://art.yale.edu/about/faculty-governing-board'
     }
 ];
 
@@ -74,47 +60,38 @@ const ACADEMIC_LEADERSHIP = [
     {
         name: 'Kymberly Pinder',
         role: 'Stavros Niarchos Foundation Dean, Professor of Art and History of Art',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Nontsikelelo Mutiti',
         role: 'Director of Graduate Studies in Graphic Design, Assistant Professor',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Alexandria Smith',
         role: 'Director of Undergraduate Studies, Assistant Professor, on leave Fall 2026 & Spring 2027',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Gregory Crewdson',
         role: 'Director of Graduate Studies in Photography, Professor',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Sandra Burns',
         role: 'Senior Critic, Co-Director of Graduate Studies in Sculpture',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Sarah Stevens-Morling',
         role: 'Assistant Dean of Communications and Digital Media, Senior Critic',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Meleko Mokgosi',
         role: 'Director of Graduate Studies in Painting and Printmaking, Professor',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Martin Kersels',
         role: 'Professor, Co-Director of Graduate Studies in Sculpture',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     },
     {
         name: 'Taryn Wolf',
         role: 'Assistant Dean for Academic Affairs',
-        url: 'https://art.yale.edu/people/faculty-and-staff'
     }
 ];
 
@@ -193,7 +170,7 @@ const DIRECTORY_GROUPS = [
             {
                 title: 'Full-Time & Part-Time Faculty',
                 members: [
-                    { name: 'Painting & Printmaking Faculty Roster', role: 'Full-time, part-time, and visiting critics — add full roster from art.yale.edu/people/faculty-and-staff' }
+                    { name: 'Painting & Printmaking Faculty Roster', role: 'Full-time, part-time, and visiting critics' }
                 ]
             }
         ]
@@ -211,7 +188,7 @@ const DIRECTORY_GROUPS = [
             {
                 title: 'Full-Time & Part-Time Faculty',
                 members: [
-                    { name: 'Photography Faculty Roster', role: 'Full-time, part-time, and visiting critics — add full roster from art.yale.edu/people/faculty-and-staff' }
+                    { name: 'Photography Faculty Roster', role: 'Full-time, part-time, and visiting critics' }
                 ]
             }
         ]
@@ -230,7 +207,7 @@ const DIRECTORY_GROUPS = [
             {
                 title: 'Full-Time & Part-Time Faculty',
                 members: [
-                    { name: 'Sculpture Faculty Roster', role: 'Full-time, part-time, and visiting critics — add full roster from art.yale.edu/people/faculty-and-staff' }
+                    { name: 'Sculpture Faculty Roster', role: 'Full-time, part-time, and visiting critics' }
                 ]
             }
         ]
@@ -331,7 +308,7 @@ function initFacultyDirectory() {
     function renderDirectory() {
         let totalVisible = 0;
 
-        // 0. Faculty Governing Board (Top Section)
+        // Faculty Governing Board (Top Section)
         const showGoverningGroup = activeFilter === 'all' || activeFilter === 'governing-board';
         const filteredGoverning = showGoverningGroup ? FACULTY_GOVERNING_BOARD.filter(matchesQuery) : [];
         if (governingSection) {
@@ -342,7 +319,7 @@ function initFacultyDirectory() {
         }
         totalVisible += filteredGoverning.length;
 
-        // 1. Academic Leadership
+        // Academic Leadership
         const showLeadershipGroup = activeFilter === 'all' || activeFilter === 'leadership';
         const filteredLeadership = showLeadershipGroup ? ACADEMIC_LEADERSHIP.filter(matchesQuery) : [];
         if (leadershipSection) {
@@ -351,12 +328,12 @@ function initFacultyDirectory() {
         leadershipGrid.innerHTML = filteredLeadership.map(renderFacultyCard).join('');
         totalVisible += filteredLeadership.length;
 
-        // 2. Engagement Note (shown when viewing All and not actively searching)
+        // Engagement Note (shown when viewing All and not actively searching)
         if (noteSection) {
             noteSection.hidden = !(activeFilter === 'all' && !searchQuery);
         }
 
-        // 3. Departmental & Staff Groups
+        // Departmental & Staff Groups
         departmentsRoot.innerHTML = DIRECTORY_GROUPS.map((group) => {
             if (activeFilter !== 'all' && activeFilter !== group.id) return '';
 

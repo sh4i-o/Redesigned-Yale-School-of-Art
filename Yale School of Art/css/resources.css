@@ -1,8 +1,3 @@
-/* ==========================================================================
-   Resources Page (resources.html)
-   Aligned with apply.css dotted-leader inline accordions and editorial tokens
-   ========================================================================== */
-
 .resources-section {
     max-width: 1120px;
     margin: 56px auto 0;
@@ -38,7 +33,6 @@
     font-weight: 600;
 }
 
-/* Dotted-Leader Inline Accordions ("Title ......... View / Hide") */
 .resource-accordion-subheading {
     margin: 8px 0 0;
     color: var(--text);

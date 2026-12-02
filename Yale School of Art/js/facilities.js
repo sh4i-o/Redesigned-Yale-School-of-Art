@@ -1,73 +1,161 @@
-// ==========================================================================
-// Facilities Single-Wrapper Filtered Showcase & Lightbox Controller
-// ==========================================================================
-
 const FACILITY_COLLECTIONS = {
     galleries: {
         label: 'Galleries',
         count: 3,
-        placeholderPrefix: '../assets/gh-entrance.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Gallery Facility Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        items: [
+            {
+                src: '../assets/gh-gallery.webp',
+                alt: 'Green Hall Gallery',
+                name: 'Green Hall Gallery',
+                address: '1156 Chapel Street',
+                hours: 'Monday–Sunday: 12:00 AM–4:00 AM ET'
+            },
+            {
+                src: '../assets/eg.webp',
+                alt: '32 Edgewood Gallery',
+                name: '32 Edgewood Gallery',
+                address: '32 Edgewood Avenue',
+                hours: 'Hours vary by exhibition. Please see the calendar for details.'
+            },
+            {
+                src: '../assets/63-audubon.webp',
+                alt: '63 Audubon Gallery',
+                name: '63 Audubon Gallery',
+                address: '63 Audubon Street, New Haven',
+                hours: 'Exhibitions and events at 63 Audubon are free and open to the public.'
+            },
+        ]
     },
     fabrication: {
         label: 'Fabrication & Production',
         count: 7,
-        placeholderPrefix: '../assets/studio.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Fabrication & Production Facility Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        items: [
+            {
+                src: '../assets/fabrication-shop.webp',
+                alt: 'Fabrication Shop',
+                name: 'Fabrication Shop',
+                address: '36 Edgewood Avenue, Room 110',
+                hours: ['Monday–Thursday: 10:00 PM–9:00 AM ET', 'Friday: 11:00 PM–9:00 AM ET', 'Saturday–Sunday: 1:00–9:00 AM ET'],
+            },
+            {
+                src: '../assets/printing.webp',
+                alt: 'Printing',
+                name: 'Printing',
+                address: 'Various locations in Green Hall, 353 Crown St., & 36 Edgewood Ave.',
+                hours: '24 hours a day for students who have completed the required training.',
+            },
+            {
+                src: '../assets/3d-printing.webp',
+                alt: '3D Printing',
+                name: '3D Printing',
+                hours: '24 hours a day for MFA students who have completed the required training.'
+            },
+            {
+                src: '../assets/printshop.webp',
+                alt: 'Printshop',
+                name: 'Printshop',
+                address: '353 Crown Street',
+                floor: 'Basement Floor, Room C14',
+                hours: ['Monday: 6:00 AM–12:00 PM ET', 'Tuesday–Thursday: 12:00 AM–12:00 PM ET', 'Friday: 12:00 AM–6:00 AM ET', 'Saturday: Closed', 'Sunday: 12:00 AM–10:00 AM ET'],
+            },
+            {
+                src: '../assets/laser-lab.webp',
+                alt: 'Laser Lab',
+                name: 'Laser Lab',
+                address: 'Basement floor, Room 20',
+                floor: 'Basement',
+                hours: 'Consult the Laser Lab Sign-Up Sheet on the Digital Media Labs Hub.'
+            },
+            {
+                src: '../assets/eps.webp',
+                alt: 'Edgewood Production Studio',
+                name: 'Edgewood Production Studio',
+                address: '36 Edgewood Avenue',
+                floor: 'Basement Floor, Room 17',
+                hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
+            },
+            {
+                src: '../assets/crown-spray-booth.webp',
+                alt: 'Crown Spray Booth',
+                name: 'Crown Spray Booth',
+                address: '353 Crown Street',
+                floor: 'Second Floor, Room C207',
+                hours: 'Monday–Friday: Closed'
+            },
+        ]
     },
     digital: {
         label: 'Digital Equipment & Support',
         count: 2,
-        placeholderPrefix: '../assets/gd-atrium.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Digital Equipment and Support Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        items: [
+            {
+                src: '../assets/dto.webp',
+                alt: 'Digital Technology Office',
+                name: 'Digital Technology Office',
+                address: '1156 Chapel Street, Room 208',
+                hours: 'Weekdays During Term-Time: 8:00 AM–5:00 PM ET'
+            },
+            {
+                src: '../assets/equipment.webp',
+                alt: 'Equipment Loan Office',
+                name: 'Equipment Loan Office',
+                address: '1156 Chapel Street, Room 215',
+                hours: ['Monday–Friday: 1:00–4:00 AM ET', 'Saturday–Sunday: Closed'],
+            },
+        ]
     },
     archives: {
         label: 'Archives',
         count: 1,
-        placeholderPrefix: '../assets/edgewood-gallery.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Archives Facility Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        items: [
+            {
+                src: '../assets/rmlc.webp',
+                alt: 'Ralph Mayer Learning Center',
+                name: 'Ralph Mayer Learning Center',
+                hours: 'By appointment only.'
+            },
+        ]
     },
     shops: {
         label: 'Departmental Shops & Labs',
-        count: 3,
-        placeholderPrefix: '../assets/sp-interior.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Departmental Shops and Labs Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        count: 2,
+        items: [
+            {
+                src: '../assets/all-school-lab.webp',
+                alt: 'All School Computer Labs',
+                name: 'All School Computer Labs',
+                address: '1156 Chapel Street, Room 209 + 215B',
+                floor: '36 Edgewood Avenue, Room 412',
+                hours: '24 hours a day for students who have completed the required training.'
+            },
+            {
+                src: '../assets/photography-lab.webp',
+                alt: 'Photography Lab',
+                name: 'Photography Lab',
+                address: ['Green Hall', '1156 Chapel Street, Ground Floor', 'Photography Lab (G19)', 'Darkrooms (G11, G12)'],
+                hours: ['Monday–Thursday: 10:00 PM–11:00 AM ET', 'Friday–Saturday: Closed', 'Sunday: 12:00 PM–11:00 AM ET'],
+            },
+            {
+                src: '../assets/equipment.webp',
+                alt: 'Darkroom Equipment Checkout',
+                name: 'Darkroom Equipment Checkout',
+                address: '1156 Chapel Street, Basement',
+                hours: 'Hours subject to change.'
+            },
+        ]
     },
     administration: {
         label: 'Administration',
         count: 1,
-        placeholderPrefix: '../assets/pp-interior.webp',
-        facilityTemplate: (i, total) => ({
-            name: `Administration Facility Placeholder ${i} of ${total}`,
-            location: 'Location (Floor / Building)',
-            address: 'Address (Street, New Haven, CT)',
-            hours: 'Operating Hours / Details'
-        })
+        items: [
+            {
+                src: '../assets/communications-office.webp',
+                alt: 'Communications Office',
+                name: 'Communications Office',
+                address: '1156 Chapel Street, Room 208',
+                hours: 'Open Monday through Friday during business hours.'
+            },
+        ]
     }
 };
 
@@ -299,7 +387,7 @@ function initFacilitiesShowcase() {
 }
 
 // ==========================================================================
-// Live Open / Closed Status Board (Evaluated in New Haven ET)
+// Live Open & Closed Status Board (Evaluated in New Haven ET)
 // ==========================================================================
 
 function getNewHavenNow() {
@@ -332,13 +420,6 @@ function getNewHavenNow() {
     };
 }
 
-/**
- * Evaluates whether a facility is currently open.
- * Optional item.schedule format:
- *   { days: [1,2,3,4,5], open: 9 * 60, close: 18 * 60 } // Mon-Fri 9 AM - 6 PM
- *   { is247: true }
- * Falls back to sensible demo schedules by category until real schedules are added.
- */
 function isFacilityOpenNow(item, etNow) {
     const sched = item.schedule || getDefaultScheduleForCategory(item.category);
     if (sched.is247) return true;

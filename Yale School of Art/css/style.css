@@ -41,7 +41,7 @@
     /* Shadows */
     --shadow-elevated: 0 8px 24px #00142d29;
 
-    /* Component tokens (swapped per theme; page stylesheets must use these, never raw colours) */
+    /* Component Tokens */
     --accent-fill: var(--blue);
     --accent-fill-hover: var(--navy);
     --on-accent: var(--white);
@@ -81,7 +81,7 @@ body {
     font-family: 'Inter', 'Segoe UI', sans-serif;
 }
 
-/* Hide Google Translate's injected top iframe banner */
+/* Hide Google Translate's Injected Top Iframe Banner */
 .goog-te-banner-frame.skiptranslate,
 iframe.VIpgJd-ZVi9od-ORHb-OEVmcd,
 body > .skiptranslate {
@@ -226,7 +226,6 @@ button.utility-link {
     filter: brightness(0) invert(1);
 }
 
-/* Exact CSS-Masked Search Icon so it ALWAYS matches var(--blue) across every theme */
 #search-toggle .icon,
 #mobile-search-toggle .icon {
     opacity: 0;
@@ -1016,7 +1015,7 @@ blockquote {
    Site-Wide Themes & WCAG 2.1 AA Accessibility Preferences (settings.html)
    ========================================================================== */
 
-/* Text Size Scaling via root font-size (WCAG 1.4.4, safe with sticky headers) */
+/* Text Size Scaling */
 html[data-font-scale="small"] {
     font-size: 94%;
 }
@@ -1064,7 +1063,7 @@ html[data-accent="orange"]:not([data-theme="dark"]) .quote-band .degree:focus-vi
     color: #7c3aed;
 }
 
-/* Dark Theme + Blue Accent (Solid Opaque Surfaces, WCAG AA >= 7:1 Contrast) */
+/* Dark Theme + Blue Accent */
 html[data-theme="dark"] {
     --cream: #0d1117;
     --white: #161b22;
@@ -1107,7 +1106,7 @@ html[data-theme="dark"] {
     --bad-dot: #e06666;
 }
 
-/* Dark Theme + Pastel Orange Accent (Solid Opaque Surfaces, WCAG AAA >= 9:1 Contrast) */
+/* Dark Theme + Pastel Orange Accent */
 html[data-theme="dark"][data-accent="orange"] {
     --cream: #12100e;
     --white: #1c1815;
@@ -1141,7 +1140,6 @@ html[data-theme="dark"][data-accent="orange"] {
     --outline-soft: rgba(247, 197, 136, 0.30);
 }
 
-/* Dark Mode Footer Brand Title (Fixes black "Yale School of Art" in footer) */
 html[data-theme="dark"] .footer-brand-name {
     color: #f3f5f8;
 }
@@ -1150,12 +1148,10 @@ html[data-theme="dark"][data-accent="orange"] .footer-brand-name {
     color: #f7f3ee;
 }
 
-/* Dark Mode Glow ONLY on Main Top Navigation Bar (.topbar) */
 html[data-theme="dark"] .topbar {
     box-shadow: 0 0 28px var(--blue-tint-16), 0 1px 0 var(--blue-tint-22) !important;
 }
 
-/* Clean Grounded Dark Surfaces on All Page Sticky Filter Bars (No competing glow) */
 html[data-theme="dark"] .utility-nav-bar,
 html[data-theme="dark"] .about-nav-bar,
 html[data-theme="dark"] .history-nav-bar,
@@ -1178,7 +1174,6 @@ html[data-theme="dark"] [class*="-filter-bar"] {
 
 /* ==========================================================================
    Shared Gallery, Carousel & Lightbox Components
-   (previously duplicated in about.css / facilities.css / programs.css / faculty.css)
    ========================================================================== */
 
 .gallery {
@@ -1314,6 +1309,10 @@ html[data-theme="dark"] [class*="-filter-bar"] {
     margin-top: 2px;
 }
 
+.facility-cap-hours-line {
+    display: block;
+}
+
 .gallery-caption.is-facility-caption,
 .program-lightbox-caption.is-facility-caption {
     display: flex;
@@ -1373,12 +1372,14 @@ html[data-theme="dark"] [class*="-filter-bar"] {
 }
 
 .program-lightbox-topbar {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
 }
 
 .program-lightbox-counter {
+    grid-column: 2;
+    text-align: center;
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 1px;
@@ -1387,6 +1388,8 @@ html[data-theme="dark"] [class*="-filter-bar"] {
 }
 
 .program-lightbox-close {
+    grid-column: 3;
+    justify-self: end;
     width: 36px;
     height: 36px;
     border: 1px solid var(--outline);
@@ -1514,7 +1517,6 @@ html[data-theme="dark"] [class*="-filter-bar"] {
     color: var(--blue);
 }
 
-/* Visually hidden, still read by screen readers */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -1527,7 +1529,6 @@ html[data-theme="dark"] [class*="-filter-bar"] {
     border: 0;
 }
 
-/* Native controls (select lists, scrollbars, pickers) follow the theme */
 html[data-theme="dark"] {
     color-scheme: dark;
 }
@@ -1537,12 +1538,10 @@ html[data-theme="dark"] select option {
     color: var(--text);
 }
 
-/* In-page anchors (e.g. from search results) land below the sticky header */
 html {
     scroll-padding-top: 160px;
 }
 
-/* Search results: long titles wrap, category label stays on one line */
 .search-results {
     max-height: min(60vh, 440px);
     overflow-y: auto;
@@ -1563,7 +1562,6 @@ html {
     white-space: nowrap;
 }
 
-/* Minimal clear (x) button for search fields */
 .search-clear-btn {
     position: absolute;
     right: 10px;
@@ -1591,7 +1589,6 @@ html {
     display: none;
 }
 
-/* Faculty Directory Search: Remove search icon AND close the left padding gap */
 .faculty-search-icon,
 .faculty-search-wrap img,
 .faculty-search-wrap svg,
@@ -1609,7 +1606,6 @@ html {
     background-image: none !important;
 }
 
-/* Dark Mode Hero & Editorial Quote Band Readability (No underlines on hover) */
 html[data-theme="dark"] .hero h1 {
     color: #f3f5f8;
 }
@@ -1665,8 +1661,6 @@ html[data-theme="dark"][data-accent="orange"] .quote-band .degree:focus-visible 
     color: #e9d5ff !important;
     text-decoration: none !important;
 }
-
-/* Active pills/buttons use --accent-fill / --on-accent tokens, so no per-class dark patches are needed. */
 
 html[data-theme="dark"] .settings-switch input:checked + .settings-switch-track::after {
     background: #161311;
@@ -1808,7 +1802,7 @@ html[data-reduce-motion="true"] *::after {
     scroll-behavior: auto !important;
 }
 
-/* Global Announcement & Event Notice Bars (Controlled via settings.html) */
+/* Global Announcement & Event Notice Bars */
 .global-notice-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1835,7 +1829,6 @@ html[data-reduce-motion="true"] *::after {
     text-underline-offset: 2px;
 }
 
-/* Tablet & Mobile Breakpoint (<= 1120px) */
 @media (max-width: 1120px) {
     .search-drawer-inner,
     .topbar-inner,
@@ -1875,7 +1868,6 @@ html[data-reduce-motion="true"] *::after {
         height: 39px;
     }
 
-    /* Mobile Navigation Drawer */
     .mobile-drawer {
         display: grid;
         grid-template-rows: 0fr;
@@ -1940,7 +1932,6 @@ html[data-reduce-motion="true"] *::after {
         font-weight: 600;
     }
 
-    /* Mobile Drawer Accordions */
     .mobile-accordion-header {
         display: flex;
         align-items: center;
@@ -2051,7 +2042,6 @@ html[data-reduce-motion="true"] *::after {
     }
 }
 
-/* Small Tablet Breakpoint (<= 720px) */
 @media (max-width: 720px) {
     .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2062,7 +2052,6 @@ html[data-reduce-motion="true"] *::after {
     }
 }
 
-/* Mobile Breakpoint (<= 560px) */
 @media (max-width: 560px) {
     .topbar-inner,
     .search-drawer-inner,
@@ -2087,12 +2076,6 @@ html[data-reduce-motion="true"] *::after {
     }
 }
 
-/* ==========================================================================
-   Narrow-screen refinements (tablet down to 280px wide)
-   Placed last so these sizes win over the base values above.
-   ========================================================================== */
-
-/* Safety net: long words and media never push the page wider than the screen */
 body {
     overflow-x: clip;
 }
@@ -2141,7 +2124,6 @@ li {
 }
 
 @media (max-width: 560px) {
-    /* Header: logo, title and the two buttons always share one row with breathing room */
     .topbar-inner {
         padding-top: 14px;
         padding-bottom: 14px;
@@ -2188,7 +2170,6 @@ li {
         padding-top: 48px;
     }
 
-    /* Footer card: smaller padding and brand so nothing touches the edges */
     .footer-inner {
         padding: 28px 22px;
     }
@@ -2251,7 +2232,6 @@ li {
     }
 }
 
-/* Prevents color fades while the saved theme is first applied (see the head script) */
 html.no-transitions *,
 html.no-transitions *::before,
 html.no-transitions *::after {

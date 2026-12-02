@@ -1,6 +1,5 @@
-/* About-Specific Tokens */
 /* ==========================================================================
-   School Overview (index.html)
+   About Overview (index.html)
    ========================================================================== */
 
 /* Campus Photo Gallery */
@@ -10,7 +9,6 @@
     margin: 40px auto 0;
 }
 
-/* Shared "Inspect" Hover Badge (Overview Gallery & History Archival Frames) */
 .gallery-slides::after,
 .history-media-frame::after {
     content: "Inspect";
@@ -52,7 +50,6 @@
     pointer-events: none;
 }
 
-/* Shared Bottom Overlay Controls (Overview Gallery & History Archival Frames) */
 .gallery-controls {
     position: absolute;
     left: 15px;
@@ -102,7 +99,6 @@
     white-space: nowrap;
 }
 
-/* Compact Controls Sizing Inside Archival Media Frames */
 .history-media-frame .gallery-controls {
     left: 12px;
     right: 12px;
@@ -430,7 +426,6 @@
     font-weight: 400;
 }
 
-/* Archival Single Figures & Multi-Photo Carousels */
 .history-media-single,
 .history-media-grid {
     width: 100%;
@@ -564,7 +559,6 @@
     text-align: center;
 }
 
-/* Archival Image Lightbox Modal (Shared across Overview & History) */
 .history-lightbox {
     position: fixed;
     inset: 0;
@@ -722,10 +716,6 @@
 .history-lightbox-caption.is-changing {
     opacity: 0;
 }
-
-/* ==========================================================================
-   About Responsive Breakpoints (<= 1120px)
-   ========================================================================== */
 
 @media (max-width: 1120px) {
     .programs-grid {

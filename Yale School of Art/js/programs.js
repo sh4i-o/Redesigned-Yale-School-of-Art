@@ -12,12 +12,12 @@ const PROGRAM_GALLERIES = {
                     { 
                         src: '../assets/beyond-the-classroom.webp',
                         alt: 'Beyond the Classroom',
-                        name: ['Beyond the Classroom', 'Programs Abroad Show', 'November 2–6, 2026'],
+                        name: ['Beyond the Classroom', 'Programs Abroad Show', 'November 02–06, 2026'],
                     },
                     {
                         src: '../assets/as-it-happens.webp',
                         alt: 'As It Happens',
-                        name: ['As It Happens...', 'Undergraduate Exhibition', 'October 17–November 1, 2026'],
+                        name: ['As It Happens...', 'Undergraduate Exhibition', 'October 17–November 01, 2026'],
                     },
                     {
                         src: '../assets/devo-alchemy-2.webp',
@@ -32,7 +32,7 @@ const PROGRAM_GALLERIES = {
                     {
                         src: '../assets/overcurrent.webp',
                         alt: 'Overcurrent',
-                        name: ['Overcurrent', '2nd-Year MFA Show', 'September 19–October 4, 2026'],
+                        name: ['Overcurrent', '2nd-Year MFA Show', 'September 19–October 04, 2026'],
                     },
                 ]
             },
@@ -43,22 +43,22 @@ const PROGRAM_GALLERIES = {
                     { 
                         src: '../assets/subsequent.webp',
                         alt: 'Subsequent',
-                        name: ['Subsequent', 'Undergraduate Senior Projects \'25–\'26 Part II', 'November 23–December 8, 2026'],
+                        name: ['Subsequent', 'Undergraduate Senior Projects \'25–\'26 Part II', 'November 23–December 08, 2026'],
                     },
                     { 
                         src: '../assets/undercurrent.gif',
                         alt: 'undercurrent',
-                        name: ['undercurrent', '1st-Year MFA Show', 'November 14–December 6, 2026'],
+                        name: ['undercurrent', '1st-Year MFA Show', 'November 14–December 06, 2026'],
                     },
                     { 
                         src: '../assets/beyond-the-classroom.webp',
                         alt: 'Beyond the Classroom',
-                        name: ['Beyond the Classroom', 'Programs Abroad Show', 'November 2–6, 2026'],
+                        name: ['Beyond the Classroom', 'Programs Abroad Show', 'November 02–06, 2026'],
                     },
                     {
                         src: '../assets/as-it-happens.webp',
                         alt: 'As It Happens',
-                        name: ['As It Happens...', 'Undergraduate Exhibition', 'October 17–November 1, 2026'],
+                        name: ['As It Happens...', 'Undergraduate Exhibition', 'October 17–November 01, 2026'],
                     },
                     {
                         src: '../assets/devo-alchemy-2.webp',
@@ -73,17 +73,17 @@ const PROGRAM_GALLERIES = {
                     {
                         src: '../assets/overcurrent.webp',
                         alt: 'Overcurrent',
-                        name: ['Overcurrent', '2nd-Year MFA Show', 'September 19–October 4, 2026'],
+                        name: ['Overcurrent', '2nd-Year MFA Show', 'September 19–October 04, 2026'],
                     },
                     {
                         src: '../assets/think-tank-2026.webp',
                         alt: 'Think Tank 2026',
-                        name: ['Think Tank 2026', 'Gateway Mural and Exhibition', 'September 8–24, 2026'],
+                        name: ['Think Tank 2026', 'Gateway Mural and Exhibition', 'September 08–24, 2026'],
                     },
                     {
                         src: '../assets/euphonia.webp',
                         alt: 'euphonia',
-                        name: ['euphonia', 'ACES Educational Center for the Arts Multimedia Exhibition', 'June 4–August 20, 2026'],
+                        name: ['euphonia', 'ACES Educational Center for the Arts Multimedia Exhibition', 'June 04–August 20, 2026'],
                     },
                     {
                         src: '../assets/picture-show.webp',
@@ -99,12 +99,12 @@ const PROGRAM_GALLERIES = {
                     { 
                         src: '../assets/dickinson.webp',
                         alt: 'Jessica Dickinson',
-                        name: ['Jessica Dickinson', 'Visiting Artist Lecture in Painting & Printmaking', 'March 5, 2027'],
+                        name: ['Jessica Dickinson', 'Visiting Artist Lecture in Painting & Printmaking', 'March 05, 2027'],
                     },
                     { 
                         src: '../assets/galindo.webp',
                         alt: 'Regina José Galindo',
-                        name: ['Regina José Galindo', 'Visiting Artist Lecture in Sculpture', 'December 4, 2026'],
+                        name: ['Regina José Galindo', 'Visiting Artist Lecture in Sculpture', 'December 04, 2026'],
                     },
                     { 
                         src: '../assets/sharlet.webp',
@@ -130,69 +130,127 @@ const PROGRAM_GALLERIES = {
             intro: {
                 label: 'Overview',
                 count: 4,
-                placeholderPrefix: '../assets/gd-atrium.webp',
-                captionTemplate: (i, total) =>
-                    `Graphic Design MFA studio critiques and cohort workspace at 1156 Chapel Street — Image ${i} of ${total}.`
+                items: [
+                    { 
+                        src: '../assets/tender-hell-1.webp',
+                        alt: 'Tender Hell',
+                        name: 'Installation images of the 2026 MFA thesis show in Graphic Design, Tender Hell.',
+                        italicPhrase: 'Tender Hell',
+                    },
+                    { 
+                        src: '../assets/tender-hell-2.webp',
+                        alt: 'Regina José Galindo',
+                        name: 'Installation images of the 2026 MFA thesis show in Graphic Design, Tender Hell.',
+                        italicPhrase: 'Tender Hell',
+                    },
+                    { 
+                        src: '../assets/tender-hell-3.webp',
+                        alt: 'Jeff Sharlet',
+                        name: 'Installation images of the 2026 MFA thesis show in Graphic Design, Tender Hell.',
+                        italicPhrase: 'Tender Hell',
+                    },
+                    {
+                        src: '../assets/tender-hell-4.webp',
+                        alt: 'Edra Soto',
+                        name: 'Installation images of the 2026 MFA thesis show in Graphic Design, Tender Hell.',
+                        italicPhrase: 'Tender Hell',
+                    },
+                ]
             },
             exhibitions: {
                 label: 'Exhibitions',
                 count: 8,
-                placeholderPrefix: '../assets/exhibition.webp',
-                captionTemplate: (i, total) =>
-                    `Graphic Design MFA thesis books, posters, and interactive installations — Exhibition ${i} of ${total}.`
+                items: [
+                    { 
+                        src: '../assets/tar-1.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-2.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-3.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-4.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-5.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-6.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-7.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                    { 
+                        src: '../assets/tar-8.webp',
+                        alt: 'Today a Reader',
+                        name: ['Today a Reader', '2019 Graphic Design MFA Thesis Show', 'May 11–18, 2019'],
+                    },
+                ]
             },
             facilities: {
                 label: 'Facilities',
                 count: 6,
                 items: [
                     {
-                        src: '../assets/gh-entrance.webp',
+                        src: '../assets/gh-gallery.webp',
                         alt: 'Green Hall Gallery',
                         name: 'Green Hall Gallery',
-                        location: '1st Floor, Green Hall',
                         address: '1156 Chapel Street',
-                        hours: 'Mon – Sun: 12 AM – 4 AM ET'
+                        hours: 'Monday–Sunday: 12:00 AM–4:00 AM ET'
                     },
                     {
-                        src: '../assets/studio.webp',
-                        alt: 'Graphic Design Studios & Critique Rooms',
-                        name: 'Graphic Design Studios & Atrium',
-                        location: '3rd & 4th Floors, Green Hall',
-                        address: '1156 Chapel Street, New Haven, CT 06511',
-                        hours: 'Mon – Sun: 24/7 ID-card student access'
+                        src: '../assets/eg.webp',
+                        alt: '32 Edgewood Gallery',
+                        name: '32 Edgewood Gallery',
+                        address: '32 Edgewood Avenue',
+                        hours: 'Hours vary by exhibition. Please see the calendar for details.'
                     },
                     {
-                        src: '../assets/studio.webp',
-                        alt: 'Print & Bindery Lab',
-                        name: 'Print, Risograph & Bookbinding Lab',
-                        location: 'Basement & 3rd Floor, Green Hall',
-                        address: '1156 Chapel Street, New Haven, CT 06511',
-                        hours: 'Mon – Fri: 9:00 AM – 6:00 PM ET (Staffed lab hours)'
+                        src: '../assets/3d-printing.webp',
+                        alt: '3D Printing',
+                        name: '3D Printing',
+                        hours: '24 hours a day for MFA students who have completed the required training.'
                     },
                     {
-                        src: '../assets/studio.webp',
-                        alt: 'Letterpress & Typesetting Shop',
-                        name: 'Letterpress & Typesetting Studio',
-                        location: 'Lower Level, Green Hall',
-                        address: '1156 Chapel Street, New Haven, CT 06511',
-                        hours: 'Mon – Fri: 10:00 AM – 5:00 PM ET'
+                        src: '../assets/laser-lab.webp',
+                        alt: 'Laser Lab',
+                        name: 'Laser Lab',
+                        address: 'Basement floor, Room 20',
+                        floor: 'Basement',
+                        hours: 'Consult the Laser Lab Sign-Up Sheet on the Digital Media Labs Hub.'
                     },
                     {
-                        src: '../assets/studio.webp',
-                        alt: 'Digital Output & Large-Format Plotter Room',
-                        name: 'Digital Print & Output Bureau',
-                        location: '3rd Floor, Green Hall',
-                        address: '1156 Chapel Street, New Haven, CT 06511',
-                        hours: 'Mon – Sun: 24/7 ID-card student access'
+                        src: '../assets/eps.webp',
+                        alt: 'Edgewood Production Studio',
+                        name: 'Edgewood Production Studio',
+                        address: '36 Edgewood Avenue',
+                        floor: 'Basement Floor, Room 17',
+                        hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
                     },
                     {
-                        src: '../assets/studio.webp',
-                        alt: 'Graphic Design Thesis Reading Room',
-                        name: 'Graphic Design Resource & Reading Room',
-                        location: '4th Floor, Green Hall',
-                        address: '1156 Chapel Street, New Haven, CT 06511',
-                        hours: 'Mon – Sun: 24/7 ID-card student access'
-                    }
+                        src: '../assets/all-school-lab.webp',
+                        alt: 'All School Computer Labs',
+                        name: 'All School Computer Labs',
+                        address: '1156 Chapel Street, Room 209 + 215B',
+                        floor: '36 Edgewood Avenue, Room 412',
+                        hours: '24 hours a day for students who have completed the required training.'
+                    },
                 ]
             }
         }
@@ -202,27 +260,195 @@ const PROGRAM_GALLERIES = {
             intro: {
                 label: 'Overview',
                 count: 4,
-                placeholderPrefix: '../assets/pp-interior.webp',
-                captionTemplate: (i, total) =>
-                    `Painting & Printmaking MFA individual studios and group critique spaces at 353 Crown Street — Image ${i} of ${total}.`
+                items: [
+                    { 
+                        src: '../assets/somehow-desire-1.webp',
+                        alt: 'Somehow Desire',
+                        name: 'Installation images of the 2026 MFA thesis show in Painting & Printmaking, Somehow Desire (Part I).',
+                        italicPhrase: 'Somehow Desire',
+                    },
+                    { 
+                        src: '../assets/somehow-desire-2.webp',
+                        alt: 'Somehow Desire',
+                        name: 'Installation images of the 2026 MFA thesis show in Painting & Printmaking, Somehow Desire (Part I).',
+                        italicPhrase: 'Somehow Desire',
+                    },
+                    { 
+                        src: '../assets/somehow-desire-3.webp',
+                        alt: 'Somehow Desire',
+                        name: 'Installation images of the 2026 MFA thesis show in Painting & Printmaking, Somehow Desire (Part I).',
+                        italicPhrase: 'Somehow Desire',
+                    },
+                    { 
+                        src: '../assets/somehow-desire-4.webp',
+                        alt: 'Somehow Desire',
+                        name: 'Installation images of the 2026 MFA thesis show in Painting & Printmaking, Somehow Desire (Part I).',
+                        italicPhrase: 'Somehow Desire',
+                    },
+                ]
             },
             exhibitions: {
                 label: 'Exhibitions',
-                count: 18,
-                placeholderPrefix: '../assets/exhibition.webp',
-                captionTemplate: (i, total) =>
-                    `Painting & Printmaking MFA graduate exhibition and open studio installation — Exhibition ${i} of ${total}.`
+                count: 17,
+                items: [
+                    { 
+                        src: '../assets/again-always-1.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-2.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-3.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-4.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-5.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-6.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-7.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-8.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-9.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-10.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-11.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-12.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-13.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-14.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-15.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-16.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                    { 
+                        src: '../assets/again-always-17.webp',
+                        alt: 'Again, Always, Part I',
+                        name: ['Again, Always, Part I', 'Painting & Printmaking MFA Thesis Show', 'February 1–8, 2019'],
+                    },
+                ]
             },
             facilities: {
                 label: 'Facilities',
                 count: 9,
-                placeholderPrefix: '../assets/studio.webp',
-                facilityTemplate: (i) => ({
-                    name: `353 Crown Street — Painting & Printmaking Studio Space ${i}`,
-                    location: 'Floors 1–4, Crown Street Wing',
-                    address: '353 Crown Street, New Haven, CT 06511',
-                    hours: 'Mon – Sun: 24/7 ID-card access (Printshops Mon – Fri: 9 AM – 6 PM ET)'
-                })
+                items: [
+                    {
+                        src: '../assets/gh-gallery.webp',
+                        alt: 'Green Hall Gallery',
+                        name: 'Green Hall Gallery',
+                        address: '1156 Chapel Street',
+                        hours: 'Monday–Sunday: 12:00 AM–4:00 AM ET'
+                    },
+                    {
+                        src: '../assets/eg.webp',
+                        alt: '32 Edgewood Gallery',
+                        name: '32 Edgewood Gallery',
+                        address: '32 Edgewood Avenue',
+                        hours: 'Hours vary by exhibition. Please see the calendar for details.'
+                    },
+                    {
+                        src: '../assets/3d-printing.webp',
+                        alt: '3D Printing',
+                        name: '3D Printing',
+                        hours: '24 hours a day for MFA students who have completed the required training.'
+                    },
+                    {
+                        src: '../assets/printshop.webp',
+                        alt: 'Printshop',
+                        name: 'Printshop',
+                        address: '353 Crown Street',
+                        floor: 'Basement Floor, Room C14',
+                        hours: ['Monday: 6:00 AM–12:00 PM ET', 'Tuesday–Thursday: 12:00 AM–12:00 PM ET', 'Friday: 12:00 AM–6:00 AM ET', 'Saturday: Closed', 'Sunday: 12:00 AM–10:00 AM ET'],
+                    },
+                    {
+                        src: '../assets/laser-lab.webp',
+                        alt: 'Laser Lab',
+                        name: 'Laser Lab',
+                        address: 'Basement floor, Room 20',
+                        floor: 'Basement',
+                        hours: 'Consult the Laser Lab Sign-Up Sheet on the Digital Media Labs Hub.'
+                    },
+                    {
+                        src: '../assets/eps.webp',
+                        alt: 'Edgewood Production Studio',
+                        name: 'Edgewood Production Studio',
+                        address: '36 Edgewood Avenue',
+                        floor: 'Basement Floor, Room 17',
+                        hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
+                    },
+                    {
+                        src: '../assets/crown-spray-booth.webp',
+                        alt: 'Crown Spray Booth',
+                        name: 'Crown Spray Booth',
+                        address: '353 Crown Street',
+                        floor: 'Second Floor, Room C207',
+                        hours: 'Monday–Friday: Closed'
+                    },
+                    {
+                        src: '../assets/rmlc.webp',
+                        alt: 'Ralph Mayer Learning Center',
+                        name: 'Ralph Mayer Learning Center',
+                        hours: 'By appointment only.'
+                    },
+                    {
+                        src: '../assets/all-school-lab.webp',
+                        alt: 'All School Computer Labs',
+                        name: 'All School Computer Labs',
+                        address: '1156 Chapel Street, Room 209 + 215B',
+                        floor: '36 Edgewood Avenue, Room 412',
+                        hours: '24 hours a day for students who have completed the required training.'
+                    },
+                ]
             }
         }
     },
@@ -231,27 +457,157 @@ const PROGRAM_GALLERIES = {
             intro: {
                 label: 'Overview',
                 count: 4,
-                placeholderPrefix: '../assets/sp-interior.webp',
-                captionTemplate: (i, total) =>
-                    `Photography MFA critique rooms and lens-based practice studios at 36 Edgewood Avenue — Image ${i} of ${total}.`
-            },
+                items: [
+                    { 
+                        src: '../assets/picture-show-1.webp',
+                        alt: 'Somehow Desire',
+                        name: 'Installation images of the 2026 MFA thesis show in Photography, Picture Show.',
+                        italicPhrase: 'Picture Show',
+                    },
+                    { 
+                        src: '../assets/picture-show-2.webp',
+                        alt: 'Picture Show',
+                        name: 'Installation images of the 2026 MFA thesis show in Photography, Picture Show.',
+                        italicPhrase: 'Picture Show',
+                    },
+                    { 
+                        src: '../assets/picture-show-3.webp',
+                        alt: 'Picture Show',
+                        name: 'Installation images of the 2026 MFA thesis show in Photography, Picture Show.',
+                        italicPhrase: 'Picture Show',
+                    },
+                    { 
+                        src: '../assets/picture-show-4.webp',
+                        alt: 'Picture Show',
+                        name: 'Installation images of the 2026 MFA thesis show in Photography, Picture Show.',
+                        italicPhrase: 'Picture Show',
+                    },
+                ]
+            },            
             exhibitions: {
                 label: 'Exhibitions',
                 count: 11,
-                placeholderPrefix: '../assets/exhibition.webp',
-                captionTemplate: (i, total) =>
-                    `Photography MFA thesis exhibition and large-format print installation — Exhibition ${i} of ${total}.`
-            },
+                items: [
+                    { 
+                        src: '../assets/photography-ts-1.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-2.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-3.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-4.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-5.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-6.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-7.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-8.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-9.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-10.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                    { 
+                        src: '../assets/photography-ts-11.webp',
+                        alt: 'Yale MFA Photography Thesis Show',
+                        name: ['Yale MFA Photography Thesis Show', 'Spring 2019', 'April 25–May 04, 2019'],
+                    },
+                ]
+            },  
             facilities: {
                 label: 'Facilities',
                 count: 8,
-                placeholderPrefix: '../assets/studio.webp',
-                facilityTemplate: (i) => ({
-                    name: `36 Edgewood Avenue — Photography Darkroom & Digital Lab ${i}`,
-                    location: '2nd & 3rd Floors, Edgewood Building',
-                    address: '36 Edgewood Avenue, New Haven, CT 06511',
-                    hours: 'Mon – Sun: 24/7 ID-card access (Technical staff Mon – Fri: 9 AM – 6 PM ET)'
-                })
+                items: [
+                    {
+                        src: '../assets/gh-gallery.webp',
+                        alt: 'Green Hall Gallery',
+                        name: 'Green Hall Gallery',
+                        address: '1156 Chapel Street',
+                        hours: 'Monday–Sunday: 12:00 AM–4:00 AM ET'
+                    },
+                    {
+                        src: '../assets/eg.webp',
+                        alt: '32 Edgewood Gallery',
+                        name: '32 Edgewood Gallery',
+                        address: '32 Edgewood Avenue',
+                        hours: 'Hours vary by exhibition. Please see the calendar for details.'
+                    },
+                    {
+                        src: '../assets/3d-printing.webp',
+                        alt: '3D Printing',
+                        name: '3D Printing',
+                        hours: '24 hours a day for MFA students who have completed the required training.'
+                    },
+                    {
+                        src: '../assets/laser-lab.webp',
+                        alt: 'Laser Lab',
+                        name: 'Laser Lab',
+                        address: 'Basement floor, Room 20',
+                        floor: 'Basement',
+                        hours: 'Consult the Laser Lab Sign-Up Sheet on the Digital Media Labs Hub.'
+                    },
+                    {
+                        src: '../assets/eps.webp',
+                        alt: 'Edgewood Production Studio',
+                        name: 'Edgewood Production Studio',
+                        address: '36 Edgewood Avenue',
+                        floor: 'Basement Floor, Room 17',
+                        hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
+                    },
+                    {
+                        src: '../assets/all-school-lab.webp',
+                        alt: 'All School Computer Labs',
+                        name: 'All School Computer Labs',
+                        address: '1156 Chapel Street, Room 209 + 215B',
+                        floor: '36 Edgewood Avenue, Room 412',
+                        hours: '24 hours a day for students who have completed the required training.'
+                    },
+                    {
+                        src: '../assets/photography-lab.webp',
+                        alt: 'Photography Lab',
+                        name: 'Photography Lab',
+                        address: ['Green Hall', '1156 Chapel Street, Ground Floor', 'Photography Lab (G19)', 'Darkrooms (G11, G12)'],
+                        hours: ['Monday–Thursday: 10:00 PM–11:00 AM ET', 'Friday–Saturday: Closed', 'Sunday: 12:00 PM–11:00 AM ET'],
+                    },
+                    {
+                        src: '../assets/equipment.webp',
+                        alt: 'Darkroom Equipment Checkout',
+                        name: 'Darkroom Equipment Checkout',
+                        address: '1156 Chapel Street, Basement',
+                        hours: 'Hours subject to change.'
+                    },
+                ]
             }
         }
     },
@@ -260,56 +616,138 @@ const PROGRAM_GALLERIES = {
             intro: {
                 label: 'Overview',
                 count: 4,
-                placeholderPrefix: '../assets/sp-interior.webp',
-                captionTemplate: (i, total) =>
-                    `Sculpture MFA individual studios and departmental seminars at 36 Edgewood Avenue — Image ${i} of ${total}.`
-            },
+                items: [
+                    { 
+                        src: '../assets/good-form-i-1.webp',
+                        alt: 'GOOD FORM I',
+                        name: 'Installation images of the 2026 MFA thesis show in Sculpture, GOOD FORM I.',
+                        italicPhrase: 'GOOD FORM I',
+                    },
+                    { 
+                        src: '../assets/good-form-i-2.webp',
+                        alt: 'GOOD FORM I',
+                        name: 'Installation images of the 2026 MFA thesis show in Sculpture, GOOD FORM I.',
+                        italicPhrase: 'GOOD FORM I',
+                    },
+                    { 
+                        src: '../assets/good-form-i-3.webp',
+                        alt: 'GOOD FORM I',
+                        name: 'Installation images of the 2026 MFA thesis show in Sculpture, GOOD FORM I.',
+                        italicPhrase: 'GOOD FORM I',
+                    },
+                    { 
+                        src: '../assets/good-form-i-4.webp',
+                        alt: 'GOOD FORM I',
+                        name: 'Installation images of the 2026 MFA thesis show in Sculpture, GOOD FORM I.',
+                        italicPhrase: 'GOOD FORM I',
+                    },
+                ]
+            },            
             exhibitions: {
                 label: 'Exhibitions',
                 count: 10,
-                placeholderPrefix: '../assets/exhibition.webp',
-                captionTemplate: (i, total) =>
-                    `Sculpture MFA spatial installation and thesis exhibition work — Exhibition ${i} of ${total}.`
-            },
+                items: [
+                    { 
+                        src: '../assets/rad-1.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-2.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-3.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-4.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-5.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-6.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-7.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-8.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-9.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                    { 
+                        src: '../assets/rad-10.webp',
+                        alt: 'Ripe at Dawn, Part I',
+                        name: ['Ripe at Dawn, Part I', 'Sculpture MFA Thesis Show', 'March 08–15, 2019'],
+                    },
+                ]
+            },  
             facilities: {
                 label: 'Facilities',
                 count: 6,
-                placeholderPrefix: '../assets/edgewood-gallery.webp',
-                facilityTemplate: (i) => ({
-                    name: `36 Edgewood Avenue — Sculpture Studio & Fabrication Shop ${i}`,
-                    location: '1st & 2nd Floors, Edgewood Building',
-                    address: '36 Edgewood Avenue, New Haven, CT 06511',
-                    hours: 'Mon – Sun: 24/7 ID-card access (Wood & metal shops Mon – Fri: 9 AM – 6 PM ET)'
-                })
-            }
-        }
-    },
-    usp: {
-        collections: {
-            intro: {
-                label: 'Overview',
-                count: 4,
-                placeholderPrefix: '../assets/studio.webp',
-                captionTemplate: (i, total) =>
-                    `Yale College BA Art major and Summer School studio instruction — Image ${i} of ${total}.`
-            },
-            exhibitions: {
-                label: 'Exhibitions',
-                count: 6,
-                placeholderPrefix: '../assets/exhibition.webp',
-                captionTemplate: (i, total) =>
-                    `Undergraduate Senior Thesis Exhibition and Norfolk Summer School showcase — Exhibition ${i} of ${total}.`
-            },
-            facilities: {
-                label: 'Facilities',
-                count: 5,
-                placeholderPrefix: '../assets/gh-entrance.webp',
-                facilityTemplate: (i) => ({
-                    name: `Undergraduate Studio & Classroom Space ${i}`,
-                    location: 'Green Hall & Crown Street Studios',
-                    address: '1156 Chapel Street, New Haven, CT 06511',
-                    hours: 'Mon – Sun: 7:00 AM – 11:00 PM ET (Course-enrolled ID access)'
-                })
+                items: [
+                    {
+                        src: '../assets/eg.webp',
+                        alt: '32 Edgewood Gallery',
+                        name: '32 Edgewood Gallery',
+                        address: '32 Edgewood Avenue',
+                        hours: 'Hours vary by exhibition. Please see the calendar for details.'
+                    },
+                    {
+                        src: '../assets/fabrication-shop.webp',
+                        alt: 'Fabrication Shop',
+                        name: 'Fabrication Shop',
+                        address: '36 Edgewood Avenue, Room 110',
+                        hours: ['Monday–Thursday: 10:00 PM–9:00 AM ET', 'Friday: 11:00 PM–9:00 AM ET', 'Saturday–Sunday: 1:00–9:00 AM ET'],
+                    },
+                    {
+                        src: '../assets/3d-printing.webp',
+                        alt: '3D Printing',
+                        name: '3D Printing',
+                        hours: '24 hours a day for MFA students who have completed the required training.'
+                    },
+                    {
+                        src: '../assets/laser-lab.webp',
+                        alt: 'Laser Lab',
+                        name: 'Laser Lab',
+                        address: 'Basement floor, Room 20',
+                        floor: 'Basement',
+                        hours: 'Consult the Laser Lab Sign-Up Sheet on the Digital Media Labs Hub.'
+                    },
+                    {
+                        src: '../assets/eps.webp',
+                        alt: 'Edgewood Production Studio',
+                        name: 'Edgewood Production Studio',
+                        address: '36 Edgewood Avenue',
+                        floor: 'Basement Floor, Room 17',
+                        hours: 'Monday–Sunday: 6:00 PM–12:00 PM ET'
+                    },
+                    {
+                        src: '../assets/all-school-lab.webp',
+                        alt: 'All School Computer Labs',
+                        name: 'All School Computer Labs',
+                        address: '1156 Chapel Street, Room 209 + 215B',
+                        floor: '36 Edgewood Avenue, Room 412',
+                        hours: '24 hours a day for students who have completed the required training.'
+                    },
+                ]
             }
         }
     }
@@ -318,33 +756,43 @@ const PROGRAM_GALLERIES = {
 function renderFormattedCaption(containerEl, item, isFacility) {
     if (!containerEl || !item) return;
 
-    // Facilities collection: name / location / address / hours
-    if (isFacility && (item.name || item.location || item.address || item.hours)) {
+    if (isFacility && (item.name || item.location || item.floor || item.address || item.hours)) {
+        const place = item.floor ?? item.location;
+        const hoursList = (Array.isArray(item.hours) ? item.hours : [item.hours]).filter(Boolean);
+
         containerEl.classList.add('is-facility-caption');
-        containerEl.innerHTML = `
-            <span class="facility-cap-name">${escapeHtml(item.name)}</span>
-            <span class="facility-cap-line">${escapeHtml(item.location)}</span>
-            <span class="facility-cap-line">${escapeHtml(item.address)}</span>
-            <span class="facility-cap-hours">${escapeHtml(item.hours)}</span>
-        `;
+        containerEl.innerHTML = [
+            item.name ? `<span class="facility-cap-name">${escapeHtml(item.name)}</span>` : '',
+            place ? `<span class="facility-cap-line">${escapeHtml(place)}</span>` : '',
+            item.address ? `<span class="facility-cap-line">${escapeHtml(item.address)}</span>` : '',
+            hoursList.length
+                ? `<span class="facility-cap-hours">${hoursList.map((line) => `<span class="facility-cap-hours-line">${escapeHtml(line)}</span>`).join('')}</span>`
+                : ''
+        ].join('');
         return;
     }
 
-    // Any other collection: caption can be a list of lines, or text with line breaks (\n)
     const raw = item.caption ?? item.name;
     const lines = (Array.isArray(raw) ? raw : String(raw ?? '').split('\n'))
         .map((line) => String(line).trim())
         .filter(Boolean);
+    const formatLine = (line) => {
+        const phrase = item.italicPhrase;
+        const phraseIndex = phrase ? line.indexOf(phrase) : -1;
+        if (phraseIndex === -1) return escapeHtml(line);
+
+        return `${escapeHtml(line.slice(0, phraseIndex))}<em>${escapeHtml(phrase)}</em>${escapeHtml(line.slice(phraseIndex + phrase.length))}`;
+    };
 
     if (lines.length > 1) {
         containerEl.classList.add('is-facility-caption');
         containerEl.innerHTML = lines.map((line, i) => {
             const cls = i === 0 ? 'facility-cap-name' : (i === lines.length - 1 ? 'facility-cap-hours' : 'facility-cap-line');
-            return `<span class="${cls}">${escapeHtml(line)}</span>`;
+            return `<span class="${cls}">${formatLine(line)}</span>`;
         }).join('');
     } else {
         containerEl.classList.remove('is-facility-caption');
-        containerEl.textContent = lines[0] || '';
+        containerEl.innerHTML = lines.length ? formatLine(lines[0]) : '';
     }
 }
 
@@ -373,7 +821,6 @@ function initProgramShowcases() {
     const sections = Array.from(document.querySelectorAll('.program-gallery-section'));
     if (!sections.length) return;
 
-    // One shared lightbox serves every gallery on the page
     const lightbox = document.getElementById('program-lightbox');
     const lightboxMedia = lightbox?.querySelector('.program-lightbox-media');
     const lightboxCaption = document.getElementById('program-lightbox-caption');
@@ -382,7 +829,7 @@ function initProgramShowcases() {
     const lightboxPrev = document.getElementById('program-lightbox-prev');
     const lightboxNext = document.getElementById('program-lightbox-next');
 
-    let activeGallery = null; // the gallery whose picture is open in the lightbox
+    let activeGallery = null;
     let lastFocusedEl = null;
     let touchStartX = 0;
 
@@ -429,12 +876,10 @@ function initProgramShowcases() {
         if (e.key === 'ArrowRight') stepActive(1);
     });
 
-    // ---- One controller per gallery on the page
     sections.forEach((showcase) => {
         const programKey = showcase.dataset.program || 'overview';
         const programConfig = PROGRAM_GALLERIES[programKey] || PROGRAM_GALLERIES.overview;
 
-        // data-collections="intro" or "exhibitions,lectures" picks which collections this gallery shows
         const allKeys = Object.keys(programConfig.collections);
         const wanted = (showcase.dataset.collections || '')
             .split(',')
@@ -451,7 +896,6 @@ function initProgramShowcases() {
         const prevBtn = showcase.querySelector('[data-gallery-prev]');
         const nextBtn = showcase.querySelector('[data-gallery-next]');
 
-        // The filter tabs only appear when there is something to filter between
         const showTabs = collectionKeys.length > 1 || showcase.dataset.showTabs === 'true';
         if (tabsContainer && !showTabs) tabsContainer.style.display = 'none';
 
@@ -492,7 +936,6 @@ function initProgramShowcases() {
             if (slidesContainer) slidesContainer.innerHTML = buildImgs('gallery-slide');
         }
 
-        // Keeps the shared lightbox in step, but only while it is showing THIS gallery
         function syncLightbox() {
             const col = programConfig.collections[activeKey];
             const current = currentItems[currentIndex];
@@ -590,6 +1033,6 @@ function initProgramAccordions() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initProgramShowcases();   // <- was initProgramShowcase();
+    initProgramShowcases();
     initProgramAccordions();
 });
