@@ -8,7 +8,7 @@
     margin: 0 auto;
 }
 
-/* Top Control Bar (Month Controls / News Heading + Filters Toggle) */
+/* Top Control Bar */
 .cn-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -997,9 +997,6 @@
     }
 }
 
-/* ==========================================================================
-   Calendar toolbar: month arrows, Today and Filters always share ONE line
-   ========================================================================== */
 #calendar-toolbar {
     flex-wrap: nowrap;
     gap: 10px;
@@ -1034,7 +1031,7 @@
         min-width: 0;
         font-size: clamp(0.95rem, 3.8vw, 1.25rem);
         line-height: 1.15;
-        white-space: normal;   /* "December 2026" may wrap to two lines instead of pushing the buttons away */
+        white-space: normal;
     }
 
     #calendar-toolbar .cn-filter-controls {

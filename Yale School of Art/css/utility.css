@@ -1213,8 +1213,7 @@ html[data-theme="dark"][data-accent="orange"] .settings-select-wrap select {
     gap: 16px 24px;
     padding: 20px 36px;
     border-top: 1px solid var(--outline-soft);
-    /* A soft tint of the accent colour: clearly different from the page, still part of the palette */
-    background: var(--gallery-bg-2); /* fallback for older browsers */
+    background: var(--gallery-bg-2);
     background: color-mix(in srgb, var(--blue) 7%, var(--white));
 }
 

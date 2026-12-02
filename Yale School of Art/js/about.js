@@ -1,5 +1,5 @@
 // ==========================================================================
-// About Pages Interactive Functionality (Overview, Mission, History)
+// About Pages Interactive Functionality (Overview, Mission, & History)
 // ==========================================================================
 
 function initCampusGallery() {

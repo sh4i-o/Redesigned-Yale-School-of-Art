@@ -1013,7 +1013,6 @@ function formatLongDate(isoStr) {
     return `${weekday}, ${month} ${day}, ${dt.getFullYear()}`;
 }
 
-// "2026-11-04" -> "November 04, 2026" (used for every news date)
 function formatFullMonthDate(isoStr) {
     const dt = parseIsoDate(isoStr);
     return `${MONTH_NAMES[dt.getMonth()]} ${String(dt.getDate()).padStart(2, '0')}, ${dt.getFullYear()}`;
@@ -1123,7 +1122,6 @@ function initCalendarPage() {
     const eventsListEl = document.getElementById('cal-events-list');
     const activeSummaryEl = document.getElementById('cal-active-summary');
 
-    // "Today" follows New Haven time (ET) so the calendar matches Facilities and the rest of the site
     const todayIso = getNewHavenNow().iso;
 
     const params = new URLSearchParams(window.location.search);

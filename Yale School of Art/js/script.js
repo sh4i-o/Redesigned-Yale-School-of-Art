@@ -139,9 +139,7 @@ const DEFAULT_SOA_NEWS = [
 ];
 
 // ==========================================================================
-// New Haven (Eastern Time) clock
-// The single source of truth for "today", "now" and open/closed status on every
-// page, no matter which time zone the visitor's own device is set to.
+// New Haven (Eastern Time) Clock
 // ==========================================================================
 
 const NEW_HAVEN_TIME_ZONE = 'America/New_York';
@@ -173,16 +171,15 @@ function getNewHavenNow(date = new Date()) {
 
     return {
         year: Number(map.year),
-        monthIndex: Number(map.month) - 1,   // 0 = January
-        date: Number(map.day),               // day of the month
-        day: weekdayIndex[map.weekday] ?? 0, // day of the week, 0 = Sunday
+        monthIndex: Number(map.month) - 1,
+        date: Number(map.day),
+        day: weekdayIndex[map.weekday] ?? 0,
         minutesSinceMidnight: hour * 60 + minute,
         iso: `${map.year}-${map.month}-${map.day}`,
         formattedClock
     };
 }
 
-// Clock times get an "ET" label (e.g. "5:00 PM" -> "5:00 PM ET"); descriptive times such as "All Day" are left alone
 function formatEventTimeET(time) {
     const text = String(time ?? '').trim();
     if (!/^\d{1,2}(:\d{2})?\s*(am|pm)\b/i.test(text)) return text;
@@ -191,14 +188,13 @@ function formatEventTimeET(time) {
 
 const NOTICE_MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-// "2026-11-04" -> "November 04, 2026"
 function formatFullNoticeDate(isoStr) {
     const [y, m, d] = String(isoStr).split('-').map(Number);
     return `${NOTICE_MONTH_NAMES[m - 1]} ${String(d).padStart(2, '0')}, ${y}`;
 }
 
 function getTodayIsoLocal() {
-    return getNewHavenNow().iso; // "today" is New Haven's today (ET), not the visitor's device date
+    return getNewHavenNow().iso;
 }
 
 function formatShortNoticeDate(isoStr) {
@@ -575,8 +571,8 @@ const siteIndex = [
     { title: 'Settings', category: 'Settings', url: '../html/settings.html', keywords: 'theme preferences accessibility dark mode text size language notifications' }
 ];
 
-// Content index: sections, accordions, faculty, news, events and facilities taken from the pages
-// Format: [title, category, url, keywords]. Regenerate whenever page content changes.
+// Content Index
+// Format: [title, category, url, keywords]
 const siteContentIndex = [
     ["History", "About", "../html/about-history.html", "History"],
     ["I: The Origins of Yale School of Art", "About", "../html/about-history.html#era-origins-heading", "History"],

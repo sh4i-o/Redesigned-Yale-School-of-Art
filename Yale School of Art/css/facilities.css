@@ -357,15 +357,26 @@
     }
 }
 
-.status-filter-pills {
-    justify-content: center;
+/* Hours & Availability Toolbar */
+.facility-status-section {
+    container-type: inline-size;
+    container-name: facility-status;
 }
 
 .status-toolbar {
-    justify-content: center;
+    justify-content: space-between;
 }
 
-@media (max-width: 720px) {
+.status-filter-pills {
+    justify-content: flex-start;
+}
+
+.status-clock {
+    margin-left: auto;
+    text-align: right;
+}
+
+@container facility-status (max-width: 52em) {
     .status-toolbar {
         flex-direction: column;
         align-items: center;
@@ -376,9 +387,11 @@
     .status-filter-pills {
         display: flex;
         width: 100%;
+        justify-content: center;
     }
 
     .status-clock {
+        margin-left: 0;
         text-align: center;
     }
 }

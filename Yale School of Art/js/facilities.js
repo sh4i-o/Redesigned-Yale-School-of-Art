@@ -193,7 +193,6 @@ function getAllFacilityItems() {
     return Object.keys(FACILITY_COLLECTIONS).flatMap((key) => buildCategoryItems(key));
 }
 
-// Turns a single value or a list into a clean list of non-empty lines
 function toLineList(value) {
     return (Array.isArray(value) ? value : [value])
         .map((line) => String(line ?? '').trim())
@@ -404,22 +403,6 @@ function initFacilitiesShowcase() {
 // Live Open & Closed Status Board (Evaluated in New Haven ET)
 // ==========================================================================
 
-// ==========================================================================
-// Open / Closed status
-// The status is worked out from each facility's own "hours" text, in New Haven
-// time (ET). getNewHavenNow() lives in script.js and is shared by the whole site.
-//
-// Understood formats (one string, or a list of strings):
-//   'Monday–Sunday: 12:00 PM–4:00 PM ET'        days + time range
-//   'Tuesday–Thursday: 10:00 PM–9:00 AM ET'     ranges that run past midnight
-//   'Saturday–Sunday: 1:00–9:00 AM ET'          first time without AM/PM
-//   'Weekdays: 8:00 AM–5:00 PM ET'              Weekdays / Weekends / Daily also work
-//   'Saturday: Closed'                          closed all day
-//   '24 hours a day for ...'                    always open
-//   'Open Monday through Friday during business hours.'   (9:00 AM–5:00 PM)
-// Anything else ("Hours vary by exhibition...") is shown as "Hours vary".
-// ==========================================================================
-
 const DAY_INDEX = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
 const DAY_PATTERN = /\b(sun|mon|tue|wed|thu|fri|sat)(?:(?:es|ne|r|ur)?s?day|rs?|s)?\b\.?/gi;
 const TIME_RANGE_PATTERN = /(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)?\s*(?:–|—|‒|-|\bto\b)\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/gi;
@@ -434,7 +417,6 @@ function extractDays(text) {
 
     const days = new Set();
 
-    // Group words: "Weekdays", "Weekends", "Daily"
     if (/\bweekdays?\b/i.test(text)) [1, 2, 3, 4, 5].forEach((d) => days.add(d));
     if (/\bweekends?\b/i.test(text)) [0, 6].forEach((d) => days.add(d));
     if (/\b(?:daily|every day|seven days)\b/i.test(text)) [0, 1, 2, 3, 4, 5, 6].forEach((d) => days.add(d));
@@ -443,7 +425,6 @@ function extractDays(text) {
         const current = tokens[i];
         const next = tokens[i + 1];
         if (next && RANGE_CONNECTOR.test(text.slice(current.end, next.start))) {
-            // A range such as Monday–Friday (it may wrap past Saturday, e.g. Friday–Monday)
             for (let d = current.day; ; d = (d + 1) % 7) {
                 days.add(d);
                 if (d === next.day) break;
@@ -468,11 +449,10 @@ function extractTimeRanges(text) {
         let open = toMinutes(m[1], m[2], m[3] || endMeridiem);
         const close = toMinutes(m[4], m[5], endMeridiem);
 
-        // "11:00–1:00 PM": the start only works as AM
         if (!m[3] && open >= close && open >= 12 * 60) open -= 12 * 60;
 
         let end = close;
-        if (end <= open) end += 24 * 60; // runs past midnight (equal times = all day)
+        if (end <= open) end += 24 * 60;
         return { open, close: end };
     });
 }
@@ -496,7 +476,7 @@ function parseHoursLine(line) {
     }
 
     if (days.length && /\bclosed\b/i.test(text)) {
-        return { known: true, always: false, slots: [] }; // closed on those days
+        return { known: true, always: false, slots: [] };
     }
 
     if (/\bbusiness hours\b/i.test(text)) {
@@ -523,7 +503,6 @@ function parseFacilityHours(item) {
     return schedule;
 }
 
-// Returns 'open', 'closed' or 'varies' (no times given, so it cannot be worked out)
 function getFacilityStatus(item, etNow) {
     const schedule = parseFacilityHours(item);
     if (schedule.always) return 'open';
@@ -535,7 +514,6 @@ function getFacilityStatus(item, etNow) {
     const isOpen = schedule.slots.some((slot) => slot.days.some((day) => {
         const start = day * 24 * 60 + slot.open;
         const end = day * 24 * 60 + slot.close;
-        // The second check covers ranges that run from Saturday night into Sunday
         return (nowInWeek >= start && nowInWeek < end) || (nowInWeek + WEEK >= start && nowInWeek + WEEK < end);
     }));
 
@@ -552,7 +530,6 @@ function initFacilitiesStatusBoard() {
 
     const STATUS_LABELS = { open: 'Open', closed: 'Closed', varies: 'Hours vary' };
 
-    // "Floor / room" and address lines; the dot only appears when both exist
     function buildLocationHtml(item) {
         const placeLines = toLineList(item.floor ?? item.location);
         const addressLines = toLineList(item.address);

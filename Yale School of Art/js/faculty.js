@@ -307,7 +307,7 @@ function initFacultyDirectory() {
     function renderDirectory() {
         let totalVisible = 0;
 
-        // Faculty Governing Board (Top Section)
+        // Faculty Governing Board
         const showGoverningGroup = activeFilter === 'all' || activeFilter === 'governing-board';
         const filteredGoverning = showGoverningGroup ? FACULTY_GOVERNING_BOARD.filter(matchesQuery) : [];
         if (governingSection) {
@@ -327,7 +327,7 @@ function initFacultyDirectory() {
         leadershipGrid.innerHTML = filteredLeadership.map(renderFacultyCard).join('');
         totalVisible += filteredLeadership.length;
 
-        // Engagement Note (shown when viewing All and not actively searching)
+        // Engagement Note
         if (noteSection) {
             noteSection.hidden = !(activeFilter === 'all' && !searchQuery);
         }
@@ -377,7 +377,6 @@ function initFacultyDirectory() {
         renderDirectory();
     });
 
-    /* Minimal clear (x) button replaces the browser's bold built-in one */
     let clearBtn = null;
     const searchBox = searchInput ? searchInput.closest('.faculty-search-box') : null;
     if (searchInput && searchBox) {
@@ -411,7 +410,6 @@ function initFacultyDirectory() {
         searchInput.focus();
     });
 
-    /* Deep link from site search: faculty.html?q=Name pre-fills the directory filter */
     const queryParam = new URLSearchParams(window.location.search).get('q');
     if (searchInput && queryParam && queryParam.trim()) {
         searchInput.value = queryParam.trim();
