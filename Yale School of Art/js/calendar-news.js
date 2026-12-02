@@ -855,6 +855,52 @@ const SCHOOL_EVENTS = [
 
 const SCHOOL_NEWS = [
     {
+        id: 'news-november-2026-community-news',
+        categories: ['In The World'],
+        department: 'Interdisciplinary',
+        title: 'November 2026 Community News',
+        date: '2026-11-30',
+        displayDate: 'Nov. 30, 2026',
+        image: '../assets/hotshoe.webp',
+        imageAlt: 'Issue 216 of Hotshoe magazine',
+        shortDescription: 'Congratulations to our faculty on their recent projects and presentations!',
+        fullText: [
+            'Hosting our Distinguished Lecture Series this fall has not slowed the art practice of our Director of Graduate Studies in Photography, Gregory Crewdson, MFA ‘88! Gregory was the subject of Hotshoe’s Issue 216, released earlier this month. The UK photography magazine hands a whole issue to one photographer once a year, and Deconstructing Gregory Crewdson features previously unpublished images, sketches and contact prints.'
+        ],
+        relatedEventDate: null
+    },
+    {
+        id: 'news-friendsgiving',
+        categories: ['Recap'],
+        department: 'All Departments',
+        title: 'Scenes from Friendsgiving',
+        date: '2026-11-25',
+        displayDate: 'Nov. 25, 2026',
+        image: '../assets/friendsgiving.webp',
+        imageAlt: 'Students enjoying Friendsgiving dinner',
+        shortDescription: 'Highlights from this year\'s Friendsgiving celebration.',
+        fullText: [
+            'On November 18, the School of Art’s students, faculty, and staff came together for our second annual Community Friendsgiving ahead of November recess. We gathered to share in a special community lunch complete with Thanksgiving-themed cookies and decorations.',
+            'Many thanks to our Director of Community Wellness, Dannika Kemp-Avent, and Administrative Assistant, Sade Torres Pacheco, for facilitating these spaces of nourishment and togetherness for our students, staff, and faculty.'
+        ],
+        relatedEventDate: null
+    },
+    {
+        id: 'news-josh-safdie',
+        categories: ['Recap'],
+        department: 'Photography',
+        title: 'Josh Safdie Continues the Dean\'s Distinguished Lecture Series',
+        date: '2026-11-12',
+        displayDate: 'Nov. 12, 2026',
+        image: '../assets/safdie-lecture.webp',
+        imageAlt: 'Josh Safdie speaking at Yale School of Art',
+        shortDescription: 'Josh Safdie continues the Dean\'s Distinguished Lecture Series.',
+        fullText: [
+            'On Monday, November 2, the Yale School of Art welcomed filmmaker Josh Safdie who spoke to our community in a conversation with Gregory Crewdson, Director of Graduate Studies in Photography and MFA ‘88, titled "Film, Art, Life." Safdie spoke about the challenges of telling a period story contemporaneously, the importance of casting in storytelling, and the role of the artist in facilitating communal experiences.',
+        ],
+        relatedEventDate: null
+    },
+    {
         id: 'news-sculpture-adjunct-job',
         categories: ['Jobs'],
         department: 'Sculpture',
