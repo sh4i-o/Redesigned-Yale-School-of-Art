@@ -168,6 +168,45 @@
     color: var(--blue);
 }
 
+.resource-ferpa-item .resource-sublist {
+    list-style-type: circle;
+}
+
+.resource-fabrication-list {
+    list-style-type: circle;
+}
+
+.resource-sublist .resource-sublist {
+    margin-top: 10px;
+}
+
+.resource-accordion-lead {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9375rem !important;
+    line-height: 1.7 !important;
+}
+
+.resource-ordered-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+}
+
+.resource-alpha-list {
+    margin: 10px 0 0;
+    padding-left: 22px;
+    list-style-type: square;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
 .resource-accordion-content code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.88em;
