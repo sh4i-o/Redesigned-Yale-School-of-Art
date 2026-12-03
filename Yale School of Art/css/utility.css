@@ -520,6 +520,7 @@
     color: var(--blue-tint-65);
 }
 
+.utility-info-card h2,
 .utility-info-card h3 {
     margin: 2px 0 4px;
     font-family: 'Newsreader', Georgia, serif;

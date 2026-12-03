@@ -2264,3 +2264,33 @@ html.no-transitions *::after {
     margin-top: 6px;
     padding-bottom: 4px;
 }
+
+/* ==========================================================================
+   Skip Link (WCAG 2.4.1 Bypass Blocks)
+   ========================================================================== */
+.skip-link {
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: 2000;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 3px solid var(--on-accent);
+    outline-offset: -6px;
+}
+
+main:focus {
+    outline: none;
+}

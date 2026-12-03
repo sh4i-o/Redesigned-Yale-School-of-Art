@@ -588,7 +588,7 @@ function initFacilitiesStatusBoard() {
                             ${STATUS_LABELS[item.status]}
                         </span>
                     </div>
-                    <h3 class="facility-status-name">${escapeFacilityHtml(item.name)}</h3>
+                    <h2 class="facility-status-name">${escapeFacilityHtml(item.name)}</h2>
                     ${buildLocationHtml(item)}
                 </div>
                 ${buildHoursHtml(item)}

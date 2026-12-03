@@ -155,6 +155,7 @@
     color: var(--blue-tint-65);
 }
 
+.program-dir-card h2,
 .program-dir-card h3 {
     margin: 0 0 8px;
     font-family: 'Newsreader', Georgia, serif;
@@ -515,8 +516,11 @@
 
 /* Shared Accordion Subsection Headings (Plan of Study & Admission Requirements) */
 .study-year-title,
-.admission-req-title {
+.admission-req-title,
+.program-col-block .study-year-title,
+.program-col-block .admission-req-title {
     margin: 0;
+    line-height: normal;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--blue-tint-15);
     font-family: 'Newsreader', Georgia, serif;
