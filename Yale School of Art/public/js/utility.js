@@ -382,6 +382,12 @@ function initSettingsAutoSave() {
             reset: '偏好设置已重置为默认值。'
         }
     };
+    const LANGUAGE_NAMES = {
+        en: { en: 'English', es: 'Spanish', fr: 'French', zh: 'Chinese (Simplified)' },
+        es: { en: 'Inglés', es: 'Español', fr: 'Francés', zh: 'Chino (simplificado)' },
+        fr: { en: 'Anglais', es: 'Espagnol', fr: 'Français', zh: 'Chinois (simplifié)' },
+        zh: { en: '英语', es: '西班牙语', fr: '法语', zh: '简体中文' }
+    };
 
     function getStatusMessages() {
         return STATUS_MESSAGES[api.get().language] || STATUS_MESSAGES.en;
@@ -417,7 +423,13 @@ function initSettingsAutoSave() {
             input.setAttribute('aria-checked', String(Boolean(prefs[key])));
         });
 
-        if (langSelect && langSelect.value !== prefs.language) {
+        if (langSelect) {
+            const languageNames = LANGUAGE_NAMES[prefs.language] || LANGUAGE_NAMES.en;
+            langSelect.querySelectorAll('option').forEach((option) => {
+                if (languageNames[option.value]) {
+                    option.textContent = languageNames[option.value];
+                }
+            });
             langSelect.value = prefs.language;
         }
     }
