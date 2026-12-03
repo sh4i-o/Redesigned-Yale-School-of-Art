@@ -14,6 +14,33 @@ const COUNTRY_TO_LANG = {
     CN: 'zh', TW: 'zh', HK: 'zh', MO: 'zh', SG: 'zh'
 };
 
+function scrollToFilteredResults(target, stickySelectors = []) {
+    if (!target) return;
+
+    const stickyElements = [
+        document.querySelector('.topbar'),
+        ...stickySelectors.map((selector) => document.querySelector(selector))
+    ].filter(Boolean);
+
+    window.requestAnimationFrame(() => {
+        let topOffset = 16;
+
+        stickyElements.forEach((element) => {
+            const styles = getComputedStyle(element);
+            if (!['sticky', 'fixed'].includes(styles.position)) return;
+
+            const rect = element.getBoundingClientRect();
+            const stickyTop = Number.parseFloat(styles.top);
+            const elementTop = Number.isFinite(stickyTop) ? stickyTop : topOffset;
+            topOffset = Math.max(topOffset, elementTop + rect.height);
+        });
+
+        topOffset += 24;
+        const targetTop = target.getBoundingClientRect().top + window.scrollY - topOffset;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+    });
+}
+
 const SUPPORTED_LANGS = new Set(['en', 'es', 'fr', 'zh']);
 const GOOGLE_LANG_MAP = { en: 'en', es: 'es', fr: 'fr', zh: 'zh-CN' };
 

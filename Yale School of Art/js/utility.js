@@ -35,7 +35,7 @@ function initUtilityStickyNavigation() {
     window.addEventListener('resize', updateTopbarOffset, { passive: true });
 
     function scrollToSection(section) {
-        const topOffset = (topbar ? topbar.offsetHeight : 140) + (navBar ? navBar.offsetHeight : 64) + 20;
+        const topOffset = (topbar ? topbar.offsetHeight : 140) + (navBar ? navBar.offsetHeight : 64) + 24;
         const targetY = section.getBoundingClientRect().top + window.scrollY - topOffset;
         window.scrollTo({ top: Math.max(0, targetY), behavior: 'smooth' });
     }

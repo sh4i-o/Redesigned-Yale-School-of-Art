@@ -605,6 +605,7 @@ function initFacilitiesStatusBoard() {
                 btn.setAttribute('aria-pressed', String(isSelected));
             });
             renderBoard();
+            scrollToFilteredResults(gridEl);
         });
     });
 

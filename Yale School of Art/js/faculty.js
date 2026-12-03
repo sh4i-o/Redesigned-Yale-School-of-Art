@@ -1,16 +1,8 @@
-function getFacultyStickyBottom() {
+function updateFacultyStickyOffset() {
     const topbar = document.querySelector('.topbar');
-    const controls = document.querySelector('.faculty-controls-section');
-
     const topbarHeight = topbar ? topbar.getBoundingClientRect().height : 0;
     const stickyTop = Math.round(topbarHeight + 16);
     document.documentElement.style.setProperty('--topbar-offset', `${stickyTop}px`);
-
-    const controlsHeight = (controls && window.innerWidth > 1120)
-        ? controls.getBoundingClientRect().height
-        : 0;
-
-    return Math.round(stickyTop + controlsHeight + 24);
 }
 
 const FACULTY_GOVERNING_BOARD = [
@@ -270,8 +262,16 @@ function initFacultyDirectory() {
 
     if (!pillsContainer || !leadershipGrid || !departmentsRoot) return;
 
+    updateFacultyStickyOffset();
+    window.addEventListener('resize', updateFacultyStickyOffset, { passive: true });
+
     let activeFilter = 'all';
     let searchQuery = '';
+
+    const filterToggle = document.getElementById('faculty-filter-toggle');
+    const filterBar = document.querySelector('.faculty-filter-bar');
+    const currentFilterLabel = document.getElementById('faculty-filter-current');
+    const mobileFilterQuery = window.matchMedia('(max-width: 768px)');
 
     const filterTabs = [
         { id: 'all', label: 'All' },
@@ -279,6 +279,21 @@ function initFacultyDirectory() {
         { id: 'leadership', label: 'Academic Leadership' },
         ...DIRECTORY_GROUPS.map((g) => ({ id: g.id, label: g.label }))
     ];
+
+    function setCategoryFiltersExpanded(expanded) {
+        if (!filterToggle || !filterBar) return;
+        filterToggle.setAttribute('aria-expanded', String(expanded));
+        filterBar.classList.toggle('is-filters-open', expanded);
+    }
+
+    filterToggle?.addEventListener('click', () => {
+        const isExpanded = filterToggle.getAttribute('aria-expanded') === 'true';
+        setCategoryFiltersExpanded(!isExpanded);
+    });
+
+    mobileFilterQuery.addEventListener('change', (event) => {
+        if (!event.matches) setCategoryFiltersExpanded(false);
+    });
 
     function renderFilterPills() {
         pillsContainer.innerHTML = filterTabs.map((tab) => {
@@ -293,6 +308,11 @@ function initFacultyDirectory() {
                 </button>
             `;
         }).join('');
+
+        const selectedTab = filterTabs.find((tab) => tab.id === activeFilter);
+        const selectedLabel = selectedTab ? selectedTab.label : 'All';
+        if (currentFilterLabel) currentFilterLabel.textContent = selectedLabel;
+        filterToggle?.setAttribute('aria-label', `Filters. Current selection: ${selectedLabel}`);
     }
 
     function matchesQuery(person) {
@@ -370,11 +390,37 @@ function initFacultyDirectory() {
     pillsContainer.addEventListener('click', (e) => {
         const btn = e.target.closest('.faculty-pill');
         const group = btn?.dataset.group;
-        if (!group || group === activeFilter) return;
+        if (!group) return;
 
-        activeFilter = group;
-        renderFilterPills();
-        renderDirectory();
+        if (group !== activeFilter) {
+            activeFilter = group;
+            renderFilterPills();
+            renderDirectory();
+        }
+
+        if (mobileFilterQuery.matches) {
+            setCategoryFiltersExpanded(false);
+            filterToggle?.focus({ preventScroll: true });
+        }
+
+        const resultSections = [
+            governingSection,
+            leadershipSection,
+            ...departmentsRoot.querySelectorAll('.faculty-section')
+        ];
+        const selectedSection = activeFilter === 'all'
+            ? resultSections.find((section) => section && !section.hidden)
+            : activeFilter === 'governing-board'
+                ? governingSection
+                : activeFilter === 'leadership'
+                    ? leadershipSection
+                    : departmentsRoot.querySelector(`[data-faculty-group="${activeFilter}"]`);
+        const resultTarget = selectedSection && !selectedSection.hidden
+            ? selectedSection
+            : emptyState && !emptyState.hidden
+                ? emptyState
+                : null;
+        scrollToFilteredResults(resultTarget, ['.faculty-controls-section']);
     });
 
     let clearBtn = null;

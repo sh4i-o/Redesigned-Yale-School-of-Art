@@ -193,8 +193,13 @@ function initHistoryTimeline() {
 
         if (filterValue !== 'all') {
             setActiveJumpLink(filterValue);
-            document.getElementById(filterValue)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            scrollToFilteredResults(document.getElementById(filterValue), ['.history-timeline-bar']);
         } else {
+            const firstVisibleEra = historyEras.find((era) => !era.hidden);
+            if (firstVisibleEra) {
+                setActiveJumpLink(firstVisibleEra.id);
+                scrollToFilteredResults(firstVisibleEra, ['.history-timeline-bar']);
+            }
             updateActiveEraFromScroll();
         }
     }

@@ -1030,11 +1030,12 @@ function formatShortMonthDate(isoStr) {
 // Shared Filter Drawer Controller
 // ==========================================================================
 
-function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFilterChange) {
+function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFilterChange, resultsSelector) {
     const toggleBtn = document.getElementById(toggleBtnId);
     const panel = document.getElementById(panelId);
     const resetBtn = document.getElementById(resetBtnId);
     const countBadge = document.getElementById(countBadgeId);
+    const resultsTarget = resultsSelector ? document.querySelector(resultsSelector) : null;
 
     if (!toggleBtn || !panel) return;
 
@@ -1045,6 +1046,7 @@ function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFil
     });
 
     const state = { ...defaults };
+    let hasPendingFilterChanges = false;
     panel.inert = true;
 
     toggleBtn.addEventListener('click', () => {
@@ -1054,6 +1056,14 @@ function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFil
         panel.inert = !willOpen;
         toggleBtn.classList.toggle('active', willOpen);
         toggleBtn.setAttribute('aria-expanded', String(willOpen));
+
+        if (!willOpen && resultsTarget && hasPendingFilterChanges) {
+            window.setTimeout(() => {
+                if (panel.classList.contains('open')) return;
+                hasPendingFilterChanges = false;
+                scrollToFilteredResults(resultsTarget);
+            }, 350);
+        }
     });
 
     function syncBadge() {
@@ -1078,6 +1088,7 @@ function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFil
             });
 
             syncBadge();
+            hasPendingFilterChanges = true;
             onFilterChange({ ...state });
         });
     });
@@ -1095,6 +1106,7 @@ function setupFilterDrawer(toggleBtnId, panelId, resetBtnId, countBadgeId, onFil
             });
         });
         syncBadge();
+        hasPendingFilterChanges = true;
         onFilterChange({ ...state });
     });
 
@@ -1433,7 +1445,7 @@ function initCalendarPage() {
         }
 
         renderCalendarGrid();
-    });
+    }, '.cal-board');
 
     renderCalendarGrid();
 }
@@ -1623,7 +1635,7 @@ function initNewsPage() {
         }
 
         renderNewsGrid();
-    });
+    }, '#news-grid');
 
     renderNewsGrid();
 

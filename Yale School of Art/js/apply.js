@@ -61,8 +61,12 @@ function initApplyNavigation() {
 
         if (filterValue !== 'all') {
             setActiveJumpLink(filterValue);
-            document.getElementById(filterValue)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            scrollToFilteredResults(document.getElementById(filterValue), ['.apply-nav-bar']);
         } else {
+            const firstVisibleSection = sections.find((section) => !section.hidden);
+            if (firstVisibleSection) {
+                scrollToFilteredResults(firstVisibleSection, ['.apply-nav-bar']);
+            }
             updateActiveSectionFromScroll();
         }
     }

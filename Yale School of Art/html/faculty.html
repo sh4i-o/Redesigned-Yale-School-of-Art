@@ -224,7 +224,6 @@
             <div class="main-wrap">
                 <!-- Introduction -->
                 <section class="intro" aria-label="Faculty directory introduction">
-                    <h2 class="faculty-page-heading">Faculty Directory</h2>
                     <p class="intro-body">
                         The following directory reflects the faculty and staff at the Yale School of Art during the 2026–2027 academic year.
                     </p>
@@ -233,6 +232,13 @@
                 <!-- Filter & Quick Search Toolbar -->
                 <section class="faculty-controls-section" aria-label="Filter faculty directory">
                     <div class="faculty-filter-bar">
+                        <button type="button" class="faculty-filter-toggle" id="faculty-filter-toggle" aria-expanded="false" aria-controls="faculty-filter-pills">
+                            <span class="faculty-filter-toggle-label">Filters</span>
+                            <span class="faculty-filter-current" id="faculty-filter-current">All</span>
+                            <svg class="faculty-filter-toggle-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+                                <path d="M2.5 4.5L6 8L9.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
                         <div class="faculty-filter-pills" id="faculty-filter-pills" role="group" aria-label="Filter by department or group"></div>
                         <div class="faculty-search-box">
                             <img class="faculty-search-icon" src="../assets/search.svg" alt="" aria-hidden="true" />
