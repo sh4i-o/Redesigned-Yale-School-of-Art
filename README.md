@@ -88,7 +88,7 @@ To choose a starting language, the site sends the visitor's IP address to ipapi.
  
 No open-source license has been applied to this repository yet. Content, images, and logos remain the property of their respective owners.
  
-## Authors
+## Author
  
 Justine Abisha B. Ong, 1st Year, Bachelor of Science in Computer Science, for CMSC 3: Introduction to Web Design.
  
