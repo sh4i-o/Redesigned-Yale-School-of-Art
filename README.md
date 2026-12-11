@@ -90,5 +90,6 @@ No open-source license has been applied to this repository yet. Content, images,
  
 ## Author
  
-Justine Abisha B. Ong, 1st Year, Bachelor of Science in Computer Science, for CMSC 3: Introduction to Web Design.
+Abisha Ong 
+1st Year, Bachelor of Science in Computer Science
  
