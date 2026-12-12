@@ -90,6 +90,6 @@ No open-source license has been applied to this repository yet. Content, images,
  
 ## Author
  
-Abisha Ong 
+Abisha Ong  
 1st Year, Bachelor of Science in Computer Science
  
